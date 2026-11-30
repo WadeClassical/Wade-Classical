@@ -1043,6 +1043,183 @@ const SQUIZ={
   {t:'ex',q:'A friend says a fire is alive because it moves and grows. Tell why a fire is not alive.',m:'A fire does not eat food, make babies or grow the way living things do. It only burns what is there, and when the fuel is gone it stops.'}
  ]]}
 };
+(function(){
+const mc=(q,o,a)=>({t:'mc',q:q,o:o,a:a}),sh=(q,a)=>({t:'short',q:q,a:a}),ex=(q,m)=>({t:'ex',q:q,m:m});
+Object.assign(SQUIZ.ryder,{
+2:[[
+ mc(`Which tool measures the volume of a liquid?`,[`Balance`,`Thermometer`,`Graduated cylinder`,`Meter stick`],2),
+ mc(`Which tool measures the mass of an object?`,[`Balance`,`Ruler`,`Beaker`,`Thermometer`],0),
+ mc(`Which unit is best for measuring the length of a classroom?`,[`Meters`,`Millimeters`,`Kilometers`,`Grams`],0),
+ mc(`Which unit is best for measuring the mass of a paper clip?`,[`Kilograms`,`Grams`,`Liters`,`Meters`],1),
+ sh(`3000 meters is the same as how many kilometers? (number only)`,[`3`,`three`]),
+ sh(`How many millimeters are in 1 centimeter? (number only)`,[`10`,`ten`]),
+ mc(`How many grams are in 4 kilograms?`,[`40`,`400`,`4000`,`40000`],2),
+ mc(`How should you read the liquid level in a graduated cylinder?`,[`From above, at the top of the curve`,`At eye level, at the bottom of the curve`,`From below, at the edge`,`Any way you like; it does not matter`],1),
+ mc(`At what temperature on the Celsius scale does pure water freeze?`,[`32 degrees`,`100 degrees`,`0 degrees`,`10 degrees`],2),
+ mc(`A ruler marked in centimeters has 10 small marks between each numbered mark. What is the distance between two small marks?`,[`1 millimeter`,`1 centimeter`,`1 meter`,`10 millimeters`],0),
+ mc(`Which unit is the most sensible for the volume of water in a bathtub?`,[`Milliliters`,`Liters`,`Centimeters`,`Kilograms`],1),
+ mc(`Which is the longest length?`,[`1500 millimeters`,`150 centimeters`,`1 meter`,`2 meters`],3),
+ ex(`Explain how to change 450 centimeters into meters. Give the answer.`,`There are 100 centimeters in 1 meter, so divide by 100. 450 cm = 4.5 m.`),
+ ex(`A student measures a pencil and writes "15". Explain why this is not a complete measurement and what is missing.`,`A number alone does not say what was measured or in what unit. 15 could be 15 cm or 15 mm. A measurement needs a number and a unit, such as 15 cm.`),
+ ex(`Describe how you would find the volume of a small rock with an uneven shape.`,`Water displacement: put water in a graduated cylinder and read it, lower the rock in, read the new level, and subtract the first reading from the second. The difference is the rock's volume.`)
+]],
+3:[[
+ mc(`Which kind of graph is best for showing how temperature changes over time?`,[`Bar graph`,`Line graph`,`Pie chart`,`Picture graph`],1),
+ mc(`Which kind of graph is best for comparing the height of five different kinds of plant, each measured once?`,[`Bar graph`,`Line graph`,`A table with no numbers`,`A map`],0),
+ mc(`On a graph, the independent variable (the one you change) usually goes on the:`,[`y-axis (vertical)`,`x-axis (horizontal)`,`Title`,`Key`],1),
+ mc(`On a graph, the dependent variable (the one you measure) usually goes on the:`,[`x-axis (horizontal)`,`Key`,`y-axis (vertical)`,`Title`],2),
+ sh(`Find the mean of 4, 6 and 8. (number only)`,[`6`,`six`]),
+ sh(`Find the range of 3, 9, 5 and 12. (number only)`,[`9`,`nine`]),
+ mc(`What is the mean of 10, 20, 30 and 40?`,[`20`,`25`,`30`,`100`],1),
+ mc(`Which of these should every graph have?`,[`Colors and pictures only`,`The scientist's name`,`Labels with units on both axes, and a title`,`A very long caption`],2),
+ mc(`A graph line goes up steadily from left to right. What does that show?`,[`The data are random`,`The measurement never changes`,`As the x value increases, the y value decreases`,`As the x value increases, the y value increases`],3),
+ mc(`What should the top of each column in a data table have?`,[`Only numbers`,`A heading that says what is measured, with its unit`,`Nothing yet`,`The answers`],1),
+ mc(`Which set of numbers has a range of 10?`,[`2, 5, 9`,`3, 8, 13`,`4, 6, 8`,`1, 5, 20`],1),
+ mc(`A plant is 2 cm tall on Day 1, 4 cm on Day 2, 6 cm on Day 3 and 8 cm on Day 4. If the pattern continues, how tall will it be on Day 5?`,[`9 cm`,`10 cm`,`12 cm`,`16 cm`],1),
+ ex(`A cup of water is heated. Time in minutes: 0, 2, 4, 6. Temperature in degrees Celsius: 20, 30, 40, 50. Describe the pattern and say what kind of graph you would draw.`,`The temperature rises by 10 degrees every 2 minutes (5 degrees per minute). A line graph with time on the x-axis and temperature on the y-axis shows the change over time.`),
+ ex(`Explain how to find the mean of a set of measurements, and why scientists like to use it.`,`Add all the measurements and divide by how many there are. The mean gives a typical value and evens out small errors in single measurements.`),
+ ex(`A student's graph has no title and no labels on the axes. Explain why that is a problem and what to add.`,`Without a title and labeled axes (with units) nobody can tell what was measured or what the numbers mean. Add a title and label each axis with the variable and its unit.`)
+]],
+4:[[
+ mc(`Matter is anything that:`,[`Can be seen`,`Has mass and takes up space`,`Is a solid`,`Has color`],1),
+ mc(`Which is a physical property?`,[`Flammability`,`Melting point`,`Reacts with acid`,`Rusting`],1),
+ mc(`Which is a chemical property?`,[`Color`,`Density`,`Ability to burn`,`Mass`],2),
+ mc(`Mass is:`,[`The amount of matter in an object`,`The pull of gravity on an object`,`How much space an object takes up`,`How hot an object is`],0),
+ mc(`An astronaut goes from Earth to the Moon. Which one changes?`,[`Her mass`,`Her weight`,`Her number of atoms`,`None of these changes`],1),
+ sh(`Density equals mass divided by ______. (one word)`,[`volume`]),
+ sh(`A block has a mass of 20 grams and a volume of 5 cubic centimeters. What is its density in grams per cubic centimeter? (number only)`,[`4`,`four`]),
+ mc(`Water has a density of 1 gram per cubic centimeter. A wooden block has a density of 0.6 gram per cubic centimeter. What happens when the block is put in water?`,[`It sinks`,`It dissolves`,`It floats`,`It becomes lighter`],2),
+ mc(`A rock has a density of 3 grams per cubic centimeter. What happens when it is put in water?`,[`It floats`,`It sinks`,`It floats halfway`,`It melts`],1),
+ mc(`Two blocks are exactly the same size. Block A has more mass than Block B. Which has the greater density?`,[`Block B`,`They are the same`,`It cannot be told`,`Block A`],3),
+ mc(`Which is a unit of volume?`,[`Liter`,`Gram`,`Kilogram`,`Degree`],0),
+ mc(`A block of iron is cut in half. What happens to its density?`,[`It doubles`,`It is cut in half`,`It stays the same`,`It becomes zero`],2),
+ ex(`Explain the difference between mass and weight. Why does weight change on the Moon but mass does not?`,`Mass is the amount of matter in an object. Weight is the pull of gravity on that matter. The Moon's gravity is weaker, so weight is less, but the amount of matter (mass) is the same.`),
+ ex(`A solid cube has a mass of 24 grams and a volume of 8 cubic centimeters. Show how to find its density, and say whether it will sink or float in water (density 1 gram per cubic centimeter).`,`Density = mass divided by volume = 24 divided by 8 = 3 grams per cubic centimeter. That is more than water's density of 1, so it sinks.`),
+ ex(`A steel ship floats even though steel is denser than water. Explain how.`,`The ship's hull is shaped to hold a lot of air. The average density of the whole ship (steel plus air) is less than the density of water, so it floats.`)
+]],
+5:[[
+ mc(`How do particles move in a gas?`,[`They move freely and spread far apart`,`They slide past each other`,`They are packed tightly and vibrate in place`,`They do not move at all`],0),
+ mc(`Which state of matter has a definite volume but takes the shape of its container?`,[`Solid`,`Liquid`,`Gas`,`None of them`],1),
+ mc(`Which describes a gas?`,[`Fixed shape and fixed volume`,`Fixed volume but no fixed shape`,`No fixed shape and no fixed volume`,`Fixed shape but no fixed volume`],2),
+ mc(`What is the change from a solid to a liquid called?`,[`Melting`,`Freezing`,`Condensation`,`Sublimation`],0),
+ mc(`What is the change from a liquid to a gas at its surface called?`,[`Condensation`,`Freezing`,`Evaporation`,`Melting`],2),
+ sh(`The change from a gas to a liquid is called ______. (one word)`,[`condensation`,`condensing`]),
+ sh(`The change from a solid directly to a gas, skipping the liquid state, is called ______. (one word)`,[`sublimation`,`sublimating`]),
+ mc(`During melting, heat energy is:`,[`Given off`,`Destroyed`,`Not involved`,`Taken in`],3),
+ mc(`On a heating curve for water, what does the temperature do while ice is melting at 0 degrees Celsius?`,[`Rises quickly`,`Stays the same until the ice has melted`,`Falls slowly`,`Jumps to 100 degrees`],1),
+ mc(`Why can a gas be squeezed into a smaller space but a liquid cannot?`,[`Gas particles are far apart with lots of empty space between them`,`Gas particles are bigger`,`Liquid particles are heavier`,`Gases have no particles`],0),
+ mc(`At what temperature does pure water boil at sea level?`,[`0 degrees Celsius`,`50 degrees Celsius`,`212 degrees Celsius`,`100 degrees Celsius`],3),
+ mc(`Dew forms on grass in the early morning by:`,[`Melting`,`Evaporation`,`Condensation`,`Sublimation`],2),
+ ex(`Describe how the particles of water are arranged and how they move in ice, in liquid water and in steam.`,`Ice: packed tightly in a fixed pattern, vibrating in place. Liquid water: close together but sliding past each other. Steam: far apart and moving fast and freely in all directions.`),
+ ex(`Water is boiling in a pot and you keep heating it. Explain why its temperature stays at 100 degrees Celsius.`,`The added heat energy goes into pulling the particles apart so the liquid can become a gas (changing state) instead of making the particles move faster, so the temperature does not rise until all the water has boiled away.`),
+ ex(`Explain why a puddle disappears on a sunny day.`,`Evaporation: particles at the surface gain enough energy to escape as water vapor, a gas. Warm sunny weather gives particles more energy so the puddle evaporates faster.`)
+]],
+6:[[
+ mc(`Which particle in an atom has a positive charge?`,[`Electron`,`Proton`,`Neutron`,`Photon`],1),
+ mc(`Where are the neutrons in an atom?`,[`Orbiting outside the nucleus`,`Only in metals`,`In the nucleus`,`Between atoms`],2),
+ mc(`Which describes an electron?`,[`Negative charge, moves around the nucleus`,`Positive charge, in the nucleus`,`No charge, in the nucleus`,`Negative charge, in the nucleus`],0),
+ mc(`The atomic number of an element is the number of its:`,[`Neutrons`,`Protons`,`Electrons plus neutrons`,`Compounds`],1),
+ sh(`What is the chemical symbol for oxygen? (letters only)`,[`O`]),
+ mc(`What is the chemical symbol for sodium?`,[`So`,`Na`,`S`,`Sd`],1),
+ mc(`What is the chemical symbol for iron?`,[`Ir`,`I`,`Fe`,`In`],2),
+ mc(`On the periodic table, a vertical column is called a:`,[`Period`,`Group (or family)`,`Row`,`Series`],1),
+ mc(`On the periodic table, a horizontal row is called a:`,[`Group`,`Family`,`Period`,`Column`],2),
+ mc(`Most of the elements are:`,[`Gases`,`Nonmetals`,`Liquids`,`Metals`],3),
+ mc(`Which is a property of most metals?`,[`They conduct heat and electricity well`,`They are dull and brittle`,`They are poor conductors`,`They are always gases`],0),
+ sh(`An atom has 3 protons and 3 electrons. Is it positive, negative or neutral? (one word)`,[`neutral`,`zero`]),
+ ex(`Name the three particles in an atom. For each one, give its charge and where it is found.`,`Protons: positive charge, in the nucleus. Neutrons: no charge, in the nucleus. Electrons: negative charge, moving around outside the nucleus.`),
+ ex(`Explain why the number of protons, not the number of electrons, identifies an element.`,`The number of protons is the atomic number and is different for every element, and it never changes in an element. An atom can gain or lose electrons (and neutrons can vary) and it is still the same element.`),
+ ex(`Name one metal and one nonmetal from the periodic table. Give its symbol and one property of each.`,`Any correct pair, such as iron (Fe), which is shiny and conducts electricity, and oxygen (O), which is a gas that does not conduct electricity well.`)
+]]
+});
+Object.assign(SQUIZ.hadley,{
+2:[[
+ mc(`What do plants need to grow?`,[`Candy and juice`,`Sunlight, water and air`,`Toys and paint`,`Plastic and metal`],1),
+ mc(`What do animals need to live?`,[`Games and music`,`Only food`,`Paper and glue`,`Food, water, air and shelter`],3),
+ mc(`What is shelter?`,[`Food an animal eats`,`Water an animal drinks`,`A place to be safe from weather and danger`,`A game animals play`],2),
+ mc(`A plant sits in a dark closet for two weeks. What will probably happen?`,[`It will grow tall and green`,`It will turn pale and weak`,`It will make lots of food`,`It will grow faster`],1),
+ mc(`A plant gets no water for a long time. What happens?`,[`It grows bigger`,`It turns purple`,`It dries out and wilts`,`It makes seeds fast`],2),
+ mc(`What do plants get from the Sun?`,[`Water`,`Light`,`Soil`,`Shelter`],1),
+ mc(`Which one do both plants and animals need?`,[`Legs`,`Fur`,`Leaves`,`Water`],3),
+ mc(`A dog needs a place to sleep that keeps it warm and safe. What need is that?`,[`Food`,`Water`,`Shelter`,`Air`],2),
+ mc(`What do plants make using sunlight?`,[`Milk`,`Their own food`,`Fur`,`Bones`],1),
+ mc(`True or false: Animals can live without any water.`,[`True`,`False`],1),
+ sh(`Type one thing you give a pet to keep it alive. (one word)`,[`food`,`water`,`shelter`,`home`,`house`,`bed`]),
+ sh(`Plants need sunlight, air, soil and ______. (one word)`,[`water`]),
+ mc(`Which one is NOT needed by a living thing?`,[`Food`,`Water`,`A video game`,`Air`],2),
+ ex(`What happens to a plant that does not get any sunlight? Tell why.`,`It turns pale, gets weak and may die, because plants use sunlight to make their food.`),
+ ex(`Pick a pet or a plant at home. Tell how it gets food, water, air and shelter (or sunlight for a plant).`,`Any answer that names each need correctly for the chosen pet or plant.`)
+]],
+3:[[
+ mc(`How many senses do we usually count?`,[`3`,`5`,`7`,`10`],1),
+ mc(`Which sense do you use to see the color of a leaf?`,[`Smell`,`Taste`,`Sight`,`Hearing`],2),
+ mc(`Which tool makes tiny things look bigger?`,[`Magnifying glass`,`Ruler`,`Thermometer`,`Scale`],0),
+ mc(`Which tool tells how hot or cold something is?`,[`Ruler`,`Magnifying glass`,`Stopwatch`,`Thermometer`],3),
+ mc(`Which tool measures how long a pencil is?`,[`Thermometer`,`Ruler`,`Magnifying glass`,`Clock`],1),
+ mc(`Which one is an observation?`,[`The leaf is green and has smooth edges`,`The leaf is probably from a maple tree`,`The leaf will turn red soon`,`The leaf wants water`],0),
+ mc(`Which one is a guess and not an observation?`,[`The rock is gray`,`The rock is rough`,`The rock is heavy`,`The rock is probably very old`],3),
+ mc(`You find a berry outside. Which of these is NOT safe to do?`,[`Look at it`,`Taste it`,`Draw it`,`Measure it`],1),
+ mc(`Why does a scientist write in a notebook?`,[`To look busy`,`To hide the results`,`To remember what they saw and measured`,`To use up paper`],2),
+ mc(`What do you do when you label a drawing?`,[`Color the whole thing`,`Write the names next to the parts`,`Rip it up`,`Erase the lines`],1),
+ sh(`Which sense do you use with your nose? (one word)`,[`smell`,`smelling`]),
+ sh(`A magnifying glass helps your sense of ______. (one word)`,[`sight`,`vision`,`seeing`,`eyes`]),
+ mc(`Which sense tells you a rock feels rough?`,[`Smell`,`Sight`,`Hearing`,`Touch`],3),
+ ex(`Pick a leaf or a rock. Tell three things you notice using your senses. (Do not use taste.)`,`Three observations that use senses, such as color (sight), rough or smooth (touch), and a smell. They should describe what she notices, not guesses.`),
+ ex(`Tell the difference between an observation and a guess. Give one example of each.`,`An observation is something you notice with your senses or measure. A guess is what you think but did not see. Example: "The rock is gray" (observation) and "The rock is probably old" (guess).`)
+]],
+4:[[
+ mc(`An animal with a backbone is called a:`,[`Invertebrate`,`Vertebrate`,`Insect`,`Producer`],1),
+ mc(`An animal without a backbone is called an:`,[`Invertebrate`,`Vertebrate`,`Mammal`,`Bird`],0),
+ mc(`Which one is a vertebrate?`,[`Butterfly`,`Snail`,`Dog`,`Spider`],2),
+ mc(`Which one is an invertebrate?`,[`Frog`,`Fish`,`Bird`,`Worm`],3),
+ mc(`Which one is NOT a group of vertebrates?`,[`Birds`,`Fish`,`Insects`,`Mammals`],2),
+ mc(`Where is your backbone?`,[`In your foot`,`In your back`,`In your arm`,`In your hand`],1),
+ mc(`Does a jellyfish have a backbone?`,[`Yes`,`No`],1),
+ mc(`Which pair has two vertebrates?`,[`Snail and worm`,`Fish and bird`,`Ant and bee`,`Spider and crab`],1),
+ mc(`Which pair has two invertebrates?`,[`Spider and ant`,`Cat and dog`,`Frog and fish`,`Bird and snake`],0),
+ mc(`How many main groups of vertebrates do we learn about?`,[`3`,`4`,`5`,`8`],2),
+ sh(`Name one group of vertebrates. (one word)`,[`mammal`,`mammals`,`bird`,`birds`,`reptile`,`reptiles`,`amphibian`,`amphibians`,`fish`,`fishes`]),
+ sh(`An animal with a backbone is a ______. (one word)`,[`vertebrate`,`vertebrates`]),
+ mc(`What does a backbone do?`,[`Helps animals fly`,`Keeps animals warm`,`Makes food`,`Holds the body up and protects the nerves inside`],3),
+ ex(`How can you tell a vertebrate from an invertebrate? Give one example of each.`,`A vertebrate has a backbone and an invertebrate does not. Any correct examples, such as a dog (vertebrate) and a spider (invertebrate).`),
+ ex(`Name the five groups of vertebrates and give one animal for each.`,`Mammals, birds, reptiles, amphibians and fish, each with a correct animal, such as dog, robin, turtle, frog, trout.`)
+]],
+5:[[
+ mc(`Which feature do all mammals have?`,[`Feathers`,`Hair or fur`,`Scales`,`Shells`],1),
+ mc(`Baby mammals drink what from their mothers?`,[`Juice`,`Only water`,`Milk`,`Nectar`],2),
+ mc(`Most mammals are born:`,[`In eggs`,`In shells`,`As seeds`,`Alive`],3),
+ mc(`Mammals are warm-blooded. What does that mean?`,[`Their body stays about the same warm temperature`,`They feel hot all the time`,`They only live in hot places`,`Their blood is only red in summer`],0),
+ mc(`Which one is a mammal that lives in Georgia?`,[`Alligator`,`Black bear`,`Bald eagle`,`Rattlesnake`],1),
+ mc(`Which one is also a mammal that lives in Georgia?`,[`Cardinal`,`Copperhead`,`White-tailed deer`,`Bullfrog`],2),
+ mc(`A bat flies. Is a bat a mammal?`,[`No, it flies so it is a bird`,`No, it lays eggs`,`Yes, because it has wings`,`Yes, it has fur and feeds its babies milk`],3),
+ mc(`A whale lives in the ocean. Is it a fish or a mammal?`,[`A fish, because it swims`,`A mammal, because it breathes air and feeds its babies milk`,`A bird`,`A reptile`],1),
+ mc(`Which one is NOT a mammal?`,[`Dolphin`,`Horse`,`Penguin`,`Rabbit`],2),
+ mc(`How do mammals breathe?`,[`With gills`,`With lungs`,`Through their feathers`,`Only through their skin`],1),
+ sh(`Most mammals have hair or ______. (one word)`,[`fur`]),
+ sh(`Name one mammal that lives in Georgia.`,[`bear`,`black bear`,`deer`,`white-tailed deer`,`whitetail`,`fox`,`gray fox`,`red fox`,`raccoon`,`squirrel`,`opossum`,`possum`,`coyote`,`bobcat`,`beaver`,`otter`,`river otter`,`rabbit`,`cottontail`,`chipmunk`,`skunk`,`bat`,`armadillo`,`groundhog`,`woodchuck`,`mouse`,`muskrat`,`wild hog`,`wild boar`,`feral hog`,`hog`]),
+ mc(`Which animal is a mammal?`,[`Shark`,`Eagle`,`Elephant`,`Snake`],2),
+ ex(`Tell three things that make an animal a mammal.`,`Any three of: has hair or fur, is warm-blooded, breathes air with lungs, feeds its babies milk, has a backbone, and most are born alive.`),
+ ex(`A friend says a whale is a fish because it lives in water. Explain why a whale is a mammal.`,`A whale breathes air with lungs, is warm-blooded, has some hair, is born alive and feeds its baby milk. Those are mammal features, not fish features.`)
+]],
+6:[[
+ mc(`Which feature do all birds have?`,[`Fur`,`Scales`,`Feathers`,`Gills`],2),
+ mc(`Birds lay:`,[`Live babies`,`Eggs`,`Seeds`,`Spores`],1),
+ mc(`Which is true of every bird?`,[`Four legs and fur`,`Gills and fins`,`Eight legs`,`Two wings and two legs`],3),
+ mc(`Which bird has a long, thin beak that is good for sipping nectar from flowers?`,[`Eagle`,`Hummingbird`,`Duck`,`Owl`],1),
+ mc(`A hawk has a sharp, hooked beak. What is it good for?`,[`Sipping nectar`,`Cracking seeds`,`Tearing meat`,`Filtering mud`],2),
+ mc(`A cardinal has a short, strong, cone-shaped beak. What is it good for?`,[`Catching fish`,`Sipping nectar`,`Catching mice`,`Cracking seeds`],3),
+ mc(`Which bird cannot fly?`,[`Robin`,`Penguin`,`Sparrow`,`Crow`],1),
+ mc(`Which one is a flying bird?`,[`Ostrich`,`Penguin`,`Cardinal`,`Emu`],2),
+ mc(`What do feathers help a bird do?`,[`Dig holes`,`Stay warm and fly`,`Breathe underwater`,`Make milk`],1),
+ mc(`Why does a duck have webbed feet?`,[`To climb trees`,`To dig holes`,`To perch on a thin branch`,`To swim`],3),
+ sh(`Birds hatch from ______. (one word)`,[`eggs`,`egg`]),
+ sh(`Name one bird that lives near your home.`,[`cardinal`,`robin`,`sparrow`,`crow`,`blue jay`,`bluejay`,`jay`,`bluebird`,`mockingbird`,`woodpecker`,`hawk`,`owl`,`chickadee`,`wren`,`finch`,`goldfinch`,`dove`,`mourning dove`,`turkey`,`wild turkey`,`hummingbird`,`titmouse`,`vulture`,`heron`,`duck`,`goose`,`eagle`,`killdeer`,`nuthatch`,`junco`,`thrasher`,`brown thrasher`,`chicken`]),
+ mc(`Which animal is a bird?`,[`Bat`,`Owl`,`Dragonfly`,`Flying squirrel`],1),
+ ex(`Tell three things that make an animal a bird.`,`Any three of: has feathers, has wings, has a beak, lays eggs, has two legs, is warm-blooded, has a backbone.`),
+ ex(`Pick one bird. Tell how its beak and feet fit the way it lives.`,`Any correct match, such as a woodpecker's strong chisel beak and gripping feet for climbing trees, a duck's flat bill and webbed feet for swimming, or a hawk's hooked beak and sharp talons for catching prey.`)
+]]
+});
+})();
 let SQZ=null;
 function sciHasTest(kid,n){return !!(SQUIZ[kid]&&SQUIZ[kid][n]);}
 function sciAttempts(kid,n){return entries(getIn('sci/quiz/'+kid+'/w'+n)).sort((a,b)=>a.ts-b.ts);}
