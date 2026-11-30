@@ -354,6 +354,9 @@ function badge(a){
 }
 function itemHtml(kid,a,showDate){
   const u=safeUrl(a.link);
+  if(a.sciq&&!a.done&&typeof sciHasTest==='function'&&sciHasTest(kid,a.sciq)){
+    return '<div class="row"><div class="rt"><div class="t">'+esc(a.title)+'</div><div class="small muted">15 questions · 13 to pass</div><button class="btn sm k" style="margin-top:6px" onclick="sciOpenTest(\''+kid+'\','+a.sciq+')">Start test-out</button></div></div>';
+  }
   if(a.quiz&&!a.done&&hasQuiz(kid,a.quiz)){
     return '<div class="row"><div class="rt"><div class="t">'+esc(a.title)+'</div><div class="small muted">15 questions · 13 to pass</div><button class="btn sm k" style="margin-top:6px" onclick="openQuiz(\''+kid+'\','+a.quiz+',\''+(a.qk||'test')+'\')">'+((a.qk||'test')==='test'?'Start test-out':'Start quiz')+'</button></div></div>';
   }
@@ -751,8 +754,10 @@ function render(force){
   const keep=document.activeElement&&document.activeElement.tagName==='TEXTAREA'&&document.activeElement.id==='sendtext';
   if(keep)return; // do not clobber typing
   if(h[0]==='kid'&&h[2]==='quiz'&&QZ&&!QZ.result&&QZ.kid===h[1]&&String(QZ.n)===h[3]&&force!==true)return; // keep quiz answers while typing
+  if(h[0]==='sci'&&SQZ&&!SQZ.result&&SQZ.kid===h[1]&&String(SQZ.n)===h[2]&&document.getElementById('sqzroot')&&force!==true)return;
   document.body.classList.remove('kpon');
   if(h[0]!=='mom')momOK=false;
+  if(h[0]==='sci'&&SCI[h[1]]){app.innerHTML=sciQuizView(h[1],+h[2]);window.scrollTo(0,0);return;}
   if(h[0]==='kid'&&KIDS[h[1]]){app.innerHTML=kidView(h[1],h[2]||'today',h[3],h[4]);window.scrollTo(0,0);return;}
   if(h[0]==='mom'){
     if(!pinOk()){app.innerHTML=pinView();setTimeout(()=>{const p=document.getElementById('pin');if(p)p.focus();},50);return;}
@@ -949,20 +954,21 @@ function sciToggle(kid,n,i){
 function sciView(kid){
   const K=SCI[kid];const n=SSEL[kid]||sciNext(kid)||1;const foc=sciFocus(kid),nxt=sciNext(kid);
   const strands=['P','L','E','I'].filter(s=>K.weeks.some(w=>w[2]===s));
-  let h='<div class="'+K.cls+'"><div class="tog" style="margin-bottom:12px">'
+  let h=sciGradeCard()+'<div class="'+K.cls+'"><div class="tog" style="margin-bottom:12px">'
    +Object.keys(SCI).map(k=>'<a class="tab '+(k===kid?'on':'')+'" style="--kc:'+(k==='ryder'?'var(--teal)':'var(--rose)')+'" href="#/mom/sci/'+k+'">'+SCI[k].name+'</a>').join('')+'</div>';
   h+='<div class="ladder"><div class="card"><h3 style="font-size:22px;margin-bottom:4px">'+K.name+'\'s science ladder</h3>'
    +'<div class="small muted" style="margin-bottom:6px">'+K.grade+'. Bottom is Week 1. Tap a rung. Tests, lessons and quizzes get added one week at a time, like math.</div>'
    +'<div class="small" style="margin-bottom:10px"><b>'+sciMastered(kid)+' of 30 mastered.</b> '+strands.map(s=>STRAND[s]+' '+K.weeks.filter(w=>w[2]===s&&sciSt(kid,w[0])==='mastered').length+'/'+K.weeks.filter(w=>w[2]===s).length).join(' · ')+'</div>';
   for(let i=30;i>=1;i--){
     const w=sciW(kid,i);const st=sciSt(kid,i);let cls='',lab='Open';
-    if(st==='mastered'){cls='mastered';lab='Mastered ✓';}
+    if(st==='mastered'){cls='mastered';const gg=getIn('sci/grade/'+kid+'/w'+i);lab='Mastered ✓'+(gg?' · '+gg.letter:'');}
     else if(st==='skipped'){cls='skipped';lab='Skipped for now';}
     else if(i===foc){cls='current';lab='This week';}
     else if(i===nxt){cls='next';lab='Up next';}
     const got=sciCans(kid,i).filter((x,j)=>sciCanOn(kid,i,j)).length;
     if(!cls&&got)lab='In progress';
-    h+='<button class="rung '+cls+' '+(i===n?'sel':'')+'" onclick="sciPick(\''+kid+'\','+i+')"><span class="n">'+i+'</span><span class="f">'+esc(w[1])+' <span class="small" style="opacity:.7">· '+STRAND[w[2]]+'</span></span><span class="s">'+lab+'</span></button>';
+    if(st!=='mastered'&&st!=='skipped'&&getIn('sci/stage/'+kid+'/w'+i)==='lesson')lab='Needs lesson';
+    h+='<button class="rung '+cls+' '+(i===n?'sel':'')+'" onclick="sciPick(\''+kid+'\','+i+')"><span class="n">'+i+'</span><span class="f">'+esc(w[1])+' <span class="small" style="opacity:.7">· '+STRAND[w[2]]+'</span>'+(sciHasTest(kid,i)?' <span class="small" style="opacity:.7">· test</span>':'')+'</span><span class="s">'+lab+'</span></button>';
   }
   h+='</div><div>';
   const w=sciW(kid,n);const st=sciSt(kid,n);const L=sciCans(kid,n);const locked=st==='mastered';
@@ -981,12 +987,169 @@ function sciView(kid){
    +'<button class="btn sm ok" onclick="sciSet(\''+kid+'\','+n+',\'mastered\')">Mark mastered</button>'
    +'<button class="btn sm warn" onclick="sciSet(\''+kid+'\','+n+',\'skipped\')">Skip for now</button>'
    +(st?'<button class="btn sm alt" onclick="sciSet(\''+kid+'\','+n+',\'\')">Reopen</button>':'')
-   +'</div></div></div></div></div>';
+   +'</div></div>'+sciTestCard(kid,n)+'</div></div></div>';
   return h;
 }
 
+/* ---------- science test-outs ---------- */
+const SQUIZ={
+ ryder:{1:[[
+  {t:'mc',q:'Which best describes a hypothesis?',o:['A testable prediction about what will happen and why','A fact everyone already agrees on','The final answer written in the conclusion','A list of the materials used'],a:0},
+  {t:'mc',q:'Which list puts the steps of a fair test in the right order?',o:['Hypothesis, question, conclusion, test','Question, hypothesis, test, collect data, conclusion','Test, conclusion, question, hypothesis','Conclusion, test, collect data, question'],a:1},
+  {t:'mc',q:'A student tests how the amount of sunlight affects how tall bean plants grow. What is the independent variable?',o:['How tall the plants grow','The kind of bean seed','The amount of sunlight','The size of the pots'],a:2},
+  {t:'mc',q:'In the same experiment, what is the dependent variable?',o:['The amount of sunlight','How tall the plants grow','The amount of water','The temperature of the room'],a:1},
+  {t:'mc',q:'In the same experiment, which one should be a controlled variable (kept the same for every plant)?',o:['The amount of sunlight','The height of the plants at the end','The amount of water each plant gets','The day the student writes the conclusion'],a:2},
+  {t:'short',q:'In an experiment, the group that is left unchanged so you can compare it with the others is called the ______ group. (one word)',a:['control','control group']},
+  {t:'mc',q:'Why should you change only one variable at a time in a fair test?',o:['It makes the experiment faster','Because the rules say so','So the results are always what you predicted','So you know which change caused the result'],a:3},
+  {t:'mc',q:'Which of these is a question a scientist could test?',o:['Which color of paper airplane is the prettiest?','Does adding salt to water change the temperature at which it freezes?','Is winter better than summer?','Should everyone like science?'],a:1},
+  {t:'mc',q:'Why do scientists repeat their trials several times?',o:['To make sure the first result was not just luck or a mistake','To make the experiment last longer','Because one trial is never allowed','To change the hypothesis after each trial'],a:0},
+  {t:'mc',q:'Which of these is an observation (not an inference)?',o:['The ice cube is 3 cm wide.','Someone left the freezer open.','The ice cube must be very old.','The ice cube will melt faster outside.'],a:0},
+  {t:'short',q:'What do you wear over your eyes during an experiment that could splash or spray? (two words)',a:['safety goggles','goggles','splash goggles','safety glasses']},
+  {t:'mc',q:'You spill a chemical on your hand in the lab. What do you do first?',o:['Rinse it with water and tell an adult right away','Wipe it on your shirt and keep working','Wait to see if it hurts','Wash it only after the experiment is finished'],a:0},
+  {t:'ex',q:'A student tested three brands of paper towel, but used a different amount of water for each brand. Explain what is wrong with this experiment and how to fix it.',m:'The amount of water is a second variable, so the student cannot tell whether the brand or the water caused the difference. Fix: use the same amount of water for every brand (make it a controlled variable) and change only the brand.'},
+  {t:'ex',q:'Write one testable question about paper airplanes. Then write a hypothesis for it.',m:'Any testable question with something that can be measured, such as "Does adding a paper clip to the nose make a plane fly farther?" and a prediction with a reason, such as "If I add a paper clip, the plane will fly farther because the extra weight at the front helps it keep going."'},
+  {t:'ex',q:'Explain the difference between the variable you change and the variable you measure. Use any example.',m:'The independent variable is the one the scientist changes on purpose (like the amount of light). The dependent variable is the one that is measured to see the result (like how tall the plant grows). Any correct example is fine.'}
+ ]]},
+ hadley:{1:[[
+  {t:'mc',q:'Which of these is living?',o:['A rock','A dog','A spoon','A cloud'],a:1},
+  {t:'mc',q:'Which of these is nonliving?',o:['A cat','A flower','A bicycle','A fish'],a:2},
+  {t:'mc',q:'Which thing do ALL living things do?',o:['Talk','Fly','Grow and change','Run fast'],a:2},
+  {t:'mc',q:'What do living things need to stay alive?',o:['Toys and games','Food, water and air','Paint and glue','Sticks and stones'],a:1},
+  {t:'mc',q:'A dried leaf on the ground used to be part of a tree. We call it:',o:['Living','Nonliving','Once living','A baby tree'],a:2},
+  {t:'mc',q:'Which one was once living?',o:['A puddle','A marble','A dead log','A plastic cup'],a:2},
+  {t:'mc',q:'Which pair has two living things?',o:['A cloud and a bird','A frog and an oak tree','A tree and a chair','A rock and a toy'],a:1},
+  {t:'mc',q:'A car moves and uses fuel. Is it alive?',o:['Yes, because it moves','Yes, because it uses fuel','No, because it does not grow or make more cars by itself','No, because it is big'],a:2},
+  {t:'mc',q:'Which living thing makes its own food using sunlight?',o:['A dog','A bird','A worm','A plant'],a:3},
+  {t:'mc',q:'True or false: A fire is alive because it grows and needs air.',o:['True','False'],a:1},
+  {t:'short',q:'Type one thing a living thing needs. (one word)',a:['food','water','air','shelter','space']},
+  {t:'short',q:'A dog is living. A rock is ______. (one word)',a:['nonliving','non-living','non living','not living']},
+  {t:'mc',q:'Which of these is nonliving?',o:['A snail','A toy robot','An ant','A rose'],a:1},
+  {t:'ex',q:'Pick one living thing and one nonliving thing you can see at home. Tell one way they are different.',m:'Any correct pair with a real difference, such as the plant grows and needs water but the table does not.'},
+  {t:'ex',q:'A friend says a fire is alive because it moves and grows. Tell why a fire is not alive.',m:'A fire does not eat food, make babies or grow the way living things do. It only burns what is there, and when the fuel is gone it stops.'}
+ ]]}
+};
+let SQZ=null;
+function sciHasTest(kid,n){return !!(SQUIZ[kid]&&SQUIZ[kid][n]);}
+function sciAttempts(kid,n){return entries(getIn('sci/quiz/'+kid+'/w'+n)).sort((a,b)=>a.ts-b.ts);}
+const sciNorm=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'');
+function sciShortOk(q,resp){const r=sciNorm(resp);return !!r&&q.a.some(x=>sciNorm(x)===r);}
+function sciScore(kid,n,a){
+  const qs=SQUIZ[kid][n][0];let ans=[];try{ans=JSON.parse(a.ans||'[]')||[];}catch(e){}
+  const ex=a.ex||{};let right=0,pending=0;
+  const marks=qs.map((q,i)=>{
+    if(q.t==='ex'){const v=ex[i];if(v===1){right++;return true;}if(v===0)return false;pending++;return null;}
+    const ok=q.t==='mc'?ans[i]===q.a:sciShortOk(q,ans[i]);if(ok)right++;return ok;
+  });
+  return {right:right,pending:pending,marks:marks,ans:ans,qs:qs};
+}
+function sciGiveTest(kid,n){
+  if(assignList(kid).some(a=>a.sciq===n&&!a.done)){toast('That is already on '+SCI[kid].name+'\'s list');return;}
+  const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  put('assign/'+kid+'/'+id,{title:'Science week '+n+' test-out: '+sciW(kid,n)[1],link:'',date:todayKey(),done:false,grade:'',note:'',sciq:n,ts:Date.now()});
+  toast('Test-out added to '+SCI[kid].name+'\'s Today');
+}
+function sciOpenTest(kid,n){SQZ=null;go('#/sci/'+kid+'/'+n);}
+function sqSet(i,v){if(SQZ)SQZ.ans[i]=v;}
+function sciFinalize(kid,n,id){
+  const a=getIn('sci/quiz/'+kid+'/w'+n+'/'+id);if(!a||a.final)return;
+  const r=sciScore(kid,n,a);if(r.pending)return;
+  const pass=r.right>=13;
+  put('sci/quiz/'+kid+'/w'+n+'/'+id+'/final',{score:r.right,pass:pass});
+  assignList(kid).filter(x=>x.sciq===n&&x.done&&!x.grade).forEach(x=>put('assign/'+kid+'/'+x.id,Object.assign({},x,{grade:pass?'got':'needs',note:'Test-out '+r.right+'/15'})));
+  if(pass){put('sci/grade/'+kid+'/w'+n,{letter:'A',how:'test',score:r.right,ts:Date.now()});sciSet(kid,n,'mastered');toast(SCI[kid].name+' tested out of week '+n+'. Grade A');}
+  else{put('sci/stage/'+kid+'/w'+n,'lesson');}
+}
+function sciMarkEx(kid,n,id,i,v){
+  put('sci/quiz/'+kid+'/w'+n+'/'+id+'/ex/'+i,v);
+  sciFinalize(kid,n,id);
+}
+function sciSubmit(){
+  if(!SQZ||SQZ.result)return;
+  const blanks=SQZ.qs.filter((q,i)=>SQZ.ans[i]==null||String(SQZ.ans[i]).trim()==='').length;
+  if(blanks&&!SQZ.warned){SQZ.warned=true;const m=document.getElementById('sqwarn');if(m)m.textContent='You skipped '+blanks+'. Tap Turn it in again to finish anyway.';return;}
+  const kid=SQZ.kid,n=SQZ.n,id='q'+Date.now().toString(36);
+  const rec={ts:Date.now(),kind:'test',ans:JSON.stringify(SQZ.ans)};
+  const r=sciScore(kid,n,rec);
+  SQZ.result={right:r.right,pending:r.pending,marks:r.marks};
+  assignList(kid).filter(a=>a.sciq===n&&!a.done).forEach(a=>put('assign/'+kid+'/'+a.id,Object.assign({},a,{done:true,note:r.pending?'Test-out: waiting for Mom to read the explanations':'Test-out '+r.right+'/15'})));
+  put('sci/quiz/'+kid+'/w'+n+'/'+id,rec);
+  sciFinalize(kid,n,id);
+}
+function sciQuizView(kid,n){
+  const K=SCI[kid];
+  if(!sciHasTest(kid,n))return '<div class="card"><h3>That test-out is not ready yet.</h3><a class="btn k" style="text-decoration:none;display:inline-block;margin-top:8px" href="#/kid/'+kid+'">Back to Today</a></div>';
+  if(!SQZ||SQZ.kid!==kid||SQZ.n!==n){
+    if(sciSt(kid,n)==='mastered')return '<div class="card"><h3>Week '+n+' is already mastered ✓</h3><a class="btn k" style="text-decoration:none;display:inline-block;margin-top:8px" href="#/kid/'+kid+'">Back to Today</a></div>';
+    if(sciAttempts(kid,n).length)return '<div class="card"><h3>You already tried the test-out for this week</h3><p class="muted">Time for the lesson with Mom.</p><a class="btn k" style="text-decoration:none;display:inline-block;margin-top:8px" href="#/kid/'+kid+'">Back to Today</a></div>';
+    SQZ={kid:kid,n:n,qs:SQUIZ[kid][n][0],ans:[],result:null,warned:false};
+  }
+  const w=sciW(kid,n);
+  let h='<div id="sqzroot"><div class="card focus"><div class="small muted">SCIENCE TEST OUT</div><h2 style="font-size:26px">Week '+n+': '+esc(w[1])+'</h2><div class="small muted">15 questions. You need 13 to pass. Take your time.</div></div>';
+  if(SQZ.result){
+    const r=SQZ.result;const pass=r.right>=13;
+    h+='<div class="card" style="text-align:center">';
+    if(r.pending)h+='<div class="score" style="color:var(--brass)">'+r.right+' so far</div><h3 style="font-size:24px">Turned in! Mom will read your explanations and add up your score.</h3>';
+    else{h+='<div class="score" style="color:'+(pass?'var(--ok)':'var(--warn)')+'">'+r.right+' / 15</div>';
+      h+=pass?'<h3 style="font-size:26px;color:var(--ok)">You tested out! Week '+n+' is mastered. Grade: A</h3>':'<h3 style="font-size:24px">Not this time, and that is okay. On to the lesson with Mom.</h3>';}
+    h+='<div style="margin-top:12px"><a class="btn k" style="text-decoration:none;display:inline-block" href="#/kid/'+kid+'" onclick="SQZ=null">Back to Today</a></div></div>';
+    h+='<h3 style="font-size:22px;margin:14px 0 8px">Your answers</h3>';
+    SQZ.qs.forEach((q,i)=>{
+      if(q.t==='ex'){h+='<div class="qcard"><div class="qnum">'+(i+1)+' · explain it</div><div class="qtext">'+esc(q.q)+'</div><div class="small fx">Your answer: <b>'+esc(SQZ.ans[i]||'(blank)')+'</b></div><div class="small muted">Mom checks this one.</div></div>';return;}
+      const ok=r.marks[i];const mine=q.t==='mc'?(SQZ.ans[i]!=null?q.o[SQZ.ans[i]]:''):(SQZ.ans[i]||'');const corr=q.t==='mc'?q.o[q.a]:q.a[0];
+      h+='<div class="qcard '+(ok?'good':'bad')+'"><div class="qnum">'+(i+1)+(ok?' ✓':' ✗')+'</div><div class="qtext">'+esc(q.q)+'</div><div class="small fx">Your answer: <b>'+esc(mine||'(blank)')+'</b>'+(ok?'':' · Correct answer: <b>'+esc(corr)+'</b>')+'</div></div>';
+    });
+    return h+'</div>';
+  }
+  SQZ.qs.forEach((q,i)=>{
+    h+='<div class="qcard"><div class="qnum">Question '+(i+1)+(q.t==='ex'?' · explain it':'')+'</div><div class="qtext">'+esc(q.q)+'</div>';
+    if(q.t==='mc')q.o.forEach((o,j)=>{h+='<label class="qopt"><input type="radio" name="sq'+i+'" '+(SQZ.ans[i]===j?'checked':'')+' onchange="sqSet('+i+','+j+')"> '+esc(o)+'</label>';});
+    else if(q.t==='short')h+='<input class="qans" type="text" autocomplete="off" placeholder="Type your answer" value="'+esc(SQZ.ans[i]||'')+'" oninput="sqSet('+i+',this.value)">';
+    else h+='<textarea class="qans" rows="4" placeholder="Write your answer in full sentences" style="width:100%" oninput="sqSet('+i+',this.value)">'+esc(SQZ.ans[i]||'')+'</textarea>';
+    h+='</div>';
+  });
+  return h+'<div id="sqwarn" class="small" style="color:var(--bad);min-height:20px;margin:6px 0"></div><button class="btn k" onclick="sciSubmit()">Turn it in</button></div>';
+}
+function sciPending(){
+  const L=[];Object.keys(SCI).forEach(kid=>SCI[kid].weeks.forEach(w=>{if(!sciHasTest(kid,w[0]))return;
+    sciAttempts(kid,w[0]).forEach(a=>{if(a.final)return;const r=sciScore(kid,w[0],a);if(r.pending)L.push({kid:kid,n:w[0],a:a,r:r});});}));
+  return L;
+}
+function sciGradeCard(){
+  const L=sciPending();if(!L.length)return '';
+  let h='<div class="card" style="border-left:6px solid var(--brass);margin-bottom:14px"><h3 style="font-size:22px">Explanations to mark ('+L.length+')</h3><div class="small muted">Read each answer against the model answer, then tap Right or Not yet. The score adds up once every one is marked.</div>';
+  L.forEach(p=>{
+    h+='<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>'+esc(SCI[p.kid].name)+' · Week '+p.n+': '+esc(sciW(p.kid,p.n)[1])+'</b> <span class="small muted">· '+p.r.right+' right so far</span>';
+    p.r.qs.forEach((q,i)=>{if(q.t!=='ex')return;const v=(p.a.ex||{})[i];
+      h+='<div class="fx" style="margin-top:8px"><div class="small muted">Question '+(i+1)+'</div><div>'+esc(q.q)+'</div><div style="margin-top:4px"><b>Answer:</b> '+esc(p.r.ans[i]||'(blank)')+'</div><div class="small muted" style="margin-top:4px"><b>Model:</b> '+esc(q.m)+'</div>'
+       +'<div style="margin-top:6px;display:flex;gap:6px"><button class="btn sm '+(v===1?'ok':'alt')+'" onclick="sciMarkEx(\''+p.kid+'\','+p.n+',\''+p.a.id+'\','+i+',1)">Right</button><button class="btn sm '+(v===0?'warn':'alt')+'" onclick="sciMarkEx(\''+p.kid+'\','+p.n+',\''+p.a.id+'\','+i+',0)">Not yet</button></div></div>';});
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+let SARM=null;
+function sciReset(kid,n){
+  if(SARM!==kid+n){SARM=kid+n;render();setTimeout(()=>{if(SARM===kid+n){SARM=null;render();}},4000);return;}
+  SARM=null;put('sci/quiz/'+kid+'/w'+n,null);put('sci/grade/'+kid+'/w'+n,null);put('sci/stage/'+kid+'/w'+n,null);
+  if(sciSt(kid,n)==='mastered')sciSet(kid,n,'');
+  toast('Test-out cleared. '+SCI[kid].name+' can try again.');
+}
+function sciTestCard(kid,n){
+  if(!sciHasTest(kid,n))return '';
+  const at=sciAttempts(kid,n),g=getIn('sci/grade/'+kid+'/w'+n),last=at[at.length-1];
+  const onList=assignList(kid).some(a=>a.sciq===n&&!a.done);
+  let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Test-out</h3><div class="small muted">15 questions · 13 to pass. Passing counts as an A and masters the week. Explain-it questions wait for you to mark them.</div>';
+  if(last){
+    const r=sciScore(kid,n,last);
+    h+='<div class="fx" style="margin-top:8px">'+(last.final?'Tried: <b>'+last.final.score+' of 15</b> · '+(last.final.pass?'passed (A)':'not yet, needs the lesson'):'Turned in. <b>'+r.right+'</b> right so far, '+r.pending+' explanation'+(r.pending>1?'s':'')+' waiting for you above or below.')+'</div>';
+  }
+  h+='<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
+  if(!last&&sciSt(kid,n)!=='mastered')h+=(onList?'<span class="small muted" style="align-self:center">On '+esc(SCI[kid].name)+'\'s Today list</span>':'<button class="btn sm k" onclick="sciGiveTest(\''+kid+'\','+n+')">Give to '+esc(SCI[kid].name)+'</button>')+'<button class="btn sm alt" onclick="sciOpenTest(\''+kid+'\','+n+')">Open it here</button>';
+  if(last)h+='<button class="btn sm '+(SARM===kid+n?'bad':'alt')+'" onclick="sciReset(\''+kid+'\','+n+')">'+(SARM===kid+n?'Tap again to clear':'Allow another try')+'</button>';
+  return h+'</div></div>';
+}
+
 function momView(tab,arg){
-  let h='<div class="tabs" style="margin-top:0"><a class="tab '+(tab==='home'?'on':'')+'" href="#/mom">Home</a><a class="tab '+(tab==='ladder'?'on':'')+'" href="#/mom/ladder/ryder">Ladder</a><a class="tab '+(tab==='sci'?'on':'')+'" href="#/mom/sci/ryder">Science</a><a class="tab '+(tab==='plan'?'on':'')+'" href="#/mom/plan">Assign</a><a class="tab '+(tab==='cal'?'on':'')+'" href="#/mom/cal">Plan ahead</a><a class="tab '+(tab==='facts'?'on':'')+'" href="#/mom/facts">Facts</a><a class="tab '+(tab==='check'?'on':'')+'" href="#/mom/check">Check work'+(pendingCount()?' ('+pendingCount()+')':'')+'</a><a class="tab '+(tab==='send'?'on':'')+'" href="#/mom/send">Send</a></div>';
+  let h='<div class="tabs" style="margin-top:0"><a class="tab '+(tab==='home'?'on':'')+'" href="#/mom">Home</a><a class="tab '+(tab==='ladder'?'on':'')+'" href="#/mom/ladder/ryder">Ladder</a><a class="tab '+(tab==='sci'?'on':'')+'" href="#/mom/sci/ryder">Science'+(sciPending().length?' ('+sciPending().length+')':'')+'</a><a class="tab '+(tab==='plan'?'on':'')+'" href="#/mom/plan">Assign</a><a class="tab '+(tab==='cal'?'on':'')+'" href="#/mom/cal">Plan ahead</a><a class="tab '+(tab==='facts'?'on':'')+'" href="#/mom/facts">Facts</a><a class="tab '+(tab==='check'?'on':'')+'" href="#/mom/check">Check work'+(pendingCount()?' ('+pendingCount()+')':'')+'</a><a class="tab '+(tab==='send'?'on':'')+'" href="#/mom/send">Send</a></div>';
   if(tab==='ladder')h+=ladderView(KIDS[arg]?arg:'ryder');
   else if(tab==='sci')h+=sciView(SCI[arg]?arg:'ryder');
   else if(tab==='plan')h+=planView();
