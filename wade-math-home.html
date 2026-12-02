@@ -1298,11 +1298,11 @@ function sprBest(kid,n,s){
   return best;
 }
 /* interactive lab pages attached to a science lesson */
-const SCILAB={ryder:{2:{f:'lessons/ryder-sci-w2-metric-lab.html',t:'Metric Lab',d:'An interactive page for Ryder to use with you: a draggable ruler, a metric staircase, a graduated cylinder with water displacement, a thermometer, a balance, and a short scored check. About 30 minutes. It does not change mastery or the test-out.'}}};
+const SCILAB={hadley:{4:{f:'lessons/hadley-sci-w4-vertebrate-sort.html',t:'Backbone Zoo',d:'A sorting game for Hadley: sort 15 animals into the five vertebrate groups, sort qualities like feathers, leathery-shelled eggs and cold-blooded, and guess mystery animals from clues. Cartoon animals, with real photos if you add them. About 20 minutes. It does not change mastery or the test-out.'}},ryder:{2:{f:'lessons/ryder-sci-w2-metric-lab.html',t:'Metric Lab',d:'An interactive page for Ryder to use with you: a draggable ruler, a metric staircase, a graduated cylinder with water displacement, a thermometer, a balance, and a short scored check. About 30 minutes. It does not change mastery or the test-out.'}}};
 function sciLabBtn(kid,n){const L=SCILAB[kid]&&SCILAB[kid][n];return L?'<div style="margin-top:8px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="'+L.f+'">Open the '+L.t+'</a></div>':'';}
 function sciLabCard(kid,n){const L=SCILAB[kid]&&SCILAB[kid][n];return L?'<div class="card" style="margin-top:12px;border-left:6px solid var(--kc)"><h3 style="font-size:20px">'+L.t+' (interactive)</h3><div class="small muted">'+L.d+'</div><div style="margin-top:10px"><a class="btn k" style="text-decoration:none;display:inline-block" href="'+L.f+'">Open the '+L.t+'</a></div></div>':'';}
 function sciLessonCard(kid,n){
-  if(!sciHasLesson(kid,n))return '';
+  if(!sciHasLesson(kid,n))return sciLabCard(kid,n);
   const P=SPRAC[kid]&&SPRAC[kid][n]||{};
   let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Lesson</h3><div class="small muted">A word-for-word teaching script, a real-life activity list, and three scored practice sets. Practice can be repeated and does not change mastery.</div>'
    +'<div style="margin-top:10px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="#/mom/lesson/'+kid+'/'+n+'">Open the lesson</a></div>'+sciLabBtn(kid,n);

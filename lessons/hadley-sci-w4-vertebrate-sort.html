@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadley · Science Week 4 · Backbone Zoo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4FA;--card:#fff;--ink:#5A3A6E;--soft:#8A6FA0;--pink:#FFA6C9;--pink-d:#E0709F;--lav:#CDB8FF;--lav-d:#9B7FE0;--mint:#A8EBD0;--mint-d:#4DBF92;--sky:#A9DDFF;--sky-d:#5BB3EE;--peach:#FFC7A0;--peach-d:#E8955A;--ok:#3BB98A;--oops:#F07A9A;
+ --g-mammal:#FFA6C9;--g-bird:#A9DDFF;--g-reptile:#A8EBD0;--g-amphibian:#CDB8FF;--g-fish:#FFC7A0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fredoka',ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);min-height:100vh;font-size:19px;line-height:1.35;background:radial-gradient(circle at 8% 12%,#FFD9EA 0 70px,transparent 71px),radial-gradient(circle at 92% 18%,#E4D8FF 0 90px,transparent 91px),radial-gradient(circle at 12% 88%,#D3F6E8 0 80px,transparent 81px),radial-gradient(circle at 90% 85%,#D8EEFF 0 75px,transparent 76px),var(--bg);background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.back{color:var(--lav-d);text-decoration:none;font-weight:600;font-size:16px;background:#fff;border:3px solid var(--lav);border-radius:999px;padding:6px 14px;font-family:inherit;cursor:pointer}
+.title{font-weight:700;font-size:22px;color:var(--pink-d);text-align:center;flex:1}
+.prog{height:16px;background:#fff;border:3px solid var(--pink);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));border-radius:999px;transition:width .4s}
+.card{background:var(--card);border:4px solid var(--pink);border-radius:30px;padding:20px 18px;box-shadow:0 8px 0 #FFD0E3;margin-bottom:16px}
+.card.lav{border-color:var(--lav);box-shadow:0 8px 0 #E6DBFF}.card.mint{border-color:var(--mint);box-shadow:0 8px 0 #D3F6E8}.card.sky{border-color:var(--sky);box-shadow:0 8px 0 #D8EEFF}
+h1{font-size:34px;line-height:1.1;color:var(--pink-d)}h2{font-size:26px;line-height:1.15;color:var(--lav-d);margin-bottom:6px}h3{font-size:20px;color:var(--lav-d);margin:10px 0 4px}
+p{margin:8px 0}.small{font-size:15px;color:var(--soft)}.center{text-align:center}
+.btn{font-family:inherit;font-weight:700;font-size:21px;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;color:#fff;background:var(--pink-d);box-shadow:0 6px 0 #B94B7B;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B94B7B}
+.btn.lav{background:var(--lav-d);box-shadow:0 6px 0 #6F54B8}.btn.sky{background:var(--sky-d);box-shadow:0 6px 0 #3586BC}.btn.mint{background:var(--mint-d);box-shadow:0 6px 0 #2F8F6A}
+.btn.ghost{background:#fff;color:var(--lav-d);border:3px solid var(--lav);box-shadow:0 4px 0 #E6DBFF;font-size:17px;padding:8px 18px}
+.btn[disabled]{opacity:.45;cursor:default}
+.say{width:44px;height:44px;border-radius:50%;border:3px solid var(--sky);background:#fff;font-size:20px;cursor:pointer;flex:none}
+.mochi{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
+.bubble{background:#FFF0F7;border:3px solid var(--pink);border-radius:22px 22px 22px 6px;padding:12px 16px;flex:1}
+.bubble b{color:var(--pink-d)}.who{font-size:44px;flex:none;line-height:1}
+.fb{min-height:30px;margin-top:8px;font-weight:600;text-align:center}.fb.good{color:var(--ok)}.fb.bad{color:var(--oops)}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.wob{animation:wob .4s}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+/* art */
+.art{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#F8F3FF}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.art.ph img{display:block}.art.ph svg{visibility:hidden}
+/* groups */
+.gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.gcard{border:4px solid;border-radius:22px;padding:10px 12px;background:#fff}
+.gcard h3{margin:0;font-size:24px;color:var(--ink)}
+.gcard .row1{display:flex;gap:10px;align-items:center}.gcard .row1 .art{width:78px;flex:none}
+.chip{display:inline-block;background:#fff;border:2px solid var(--lav);border-radius:999px;padding:3px 10px;margin:3px 3px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
+.chip b{color:var(--lav-d)}
+.qlist{margin:6px 0 6px 22px}.qlist li{margin:4px 0}
+/* sorting */
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.cd{font-family:inherit;background:#fff;border:4px solid var(--lav);border-radius:20px;padding:6px 6px 8px;cursor:pointer;color:var(--ink);font-weight:600;font-size:17px;text-align:center}
+.cd.sel{border-color:var(--pink-d);background:#FFF0F7;transform:scale(1.06);box-shadow:0 6px 0 #FFD0E3}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.bin{font-family:inherit;color:var(--ink);border:4px dashed;border-radius:22px;padding:8px 6px 10px;text-align:center;cursor:pointer;min-height:130px;background:#fff}
+.bin .hd{font-weight:700;font-size:20px}.bin .em{font-size:30px;display:block}
+.bin.hot{outline:4px solid var(--pink-d)}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.bin .got span{background:#fff;border-radius:12px;padding:2px 8px;font-size:15px;font-weight:600;border:2px solid #fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.opt{font-family:inherit;font-weight:700;font-size:20px;padding:12px 8px;border-radius:20px;border:4px solid;background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{background:#FFF0F7;border-color:var(--pink-d)!important;transform:scale(1.04)}
+.opt.right{background:#DFF8EC;border-color:var(--ok)!important}.opt.wrong{background:#FFE3EB;border-color:var(--oops)!important}
+.trait{font-weight:700;font-size:28px;text-align:center;background:#F8F3FF;border:4px dashed var(--lav);border-radius:22px;padding:18px 10px;margin:10px 0;color:var(--lav-d)}
+.rule{background:#F1EAFF;border-left:6px solid var(--lav-d);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+.stars{font-size:38px;letter-spacing:4px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;border-radius:26px;padding:12px 26px;font-weight:700;font-size:24px;border:4px solid #fff;box-shadow:0 0 0 4px var(--pink)}
+table.k{border-collapse:collapse;width:100%;font-size:16px}table.k th,table.k td{border:2px solid var(--lav);padding:6px 8px;text-align:left;background:#fff;vertical-align:top}table.k th{background:#F1EAFF;color:var(--lav-d)}
+details{background:#fff;border:3px solid var(--sky);border-radius:20px;padding:10px 16px;margin-top:6px}summary{font-weight:600;color:var(--sky-d);cursor:pointer}
+details p,details li{font-size:16px}details ul{margin:6px 0 6px 20px}
+@media(max-width:520px){body{font-size:17px}h1{font-size:28px}.trait{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/sci/hadley">← Science</a><div class="title">Backbone Zoo</div><a class="back" id="modeLink" href="#">Mom view</a></div>
+  <div class="prog"><i id="bar"></i></div>
+  <main id="stage"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function speak(t){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.88;u.pitch=1.15;window.speechSynthesis.speak(u);}catch(e){}}
+function spk(t){return '<button class="say" aria-label="Read to me" onclick="speak(this.dataset.t)" data-t="'+esc(t)+'">🔊</button>';}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mochi(text){return '<div class="mochi"><div class="who">🦉</div><div class="bubble">'+text+'</div>'+spk(text.replace(/<[^>]+>/g,''))+'</div>';}
+
+/* ===== the five groups ===== */
+const G={
+ mammal:{n:'Mammals',em:'🐻',col:'#FFA6C9',tint:'#FFF0F7',art:'rabbit',
+  skin:'Fur or hair',heat:'Warm-blooded',babies:'Most are born alive. Babies drink mother\'s milk.',breath:'Lungs (air)',extra:'Mammals have hair or fur and make milk for their babies.'},
+ bird:{n:'Birds',em:'🐦',col:'#A9DDFF',tint:'#EEF8FF',art:'owl',
+  skin:'Feathers',heat:'Warm-blooded',babies:'Lay hard-shelled eggs',breath:'Lungs (air)',extra:'Birds have feathers, two wings and a beak.'},
+ reptile:{n:'Reptiles',em:'🐍',col:'#A8EBD0',tint:'#EAFBF4',art:'turtle',
+  skin:'Dry, scaly skin',heat:'Cold-blooded',babies:'Most lay eggs with leathery shells on land',breath:'Lungs (air)',extra:'Reptiles sun themselves to get warm.'},
+ amphibian:{n:'Amphibians',em:'🐸',col:'#CDB8FF',tint:'#F6F1FF',art:'frog',
+  skin:'Smooth, wet skin',heat:'Cold-blooded',babies:'Jelly-like eggs laid in water',breath:'Gills as babies, lungs and skin as adults',extra:'Amphibian means "two lives": first in water, then on land.'},
+ fish:{n:'Fish',em:'🐟',col:'#FFC7A0',tint:'#FFF3EA',art:'goldfish',
+  skin:'Scales and fins',heat:'Cold-blooded',babies:'Most lay jelly-like eggs in water',breath:'Gills (water)',extra:'Fish live in water and breathe with gills.'}
+};
+const GK=Object.keys(G);
+
+/* ===== animals ===== */
+const AN=[
+ {id:'rabbit',n:'Rabbit',g:'mammal',why:'A rabbit has soft fur and its babies drink milk. Mammals have fur or hair.',hint:'Think about fur and milk for babies.'},
+ {id:'elephant',n:'Elephant',g:'mammal',why:'An elephant has thick skin with a little hair, is warm-blooded, and its calf drinks milk.',hint:'It is warm-blooded and its babies drink milk.'},
+ {id:'dolphin',n:'Dolphin',g:'mammal',why:'A dolphin lives in the sea, but it breathes air, is warm-blooded, and its baby drinks milk.',hint:'It lives in water, but it breathes air and feeds its baby milk.'},
+ {id:'owl',n:'Owl',g:'bird',why:'An owl has feathers, wings and a beak, and lays hard-shelled eggs.',hint:'Look for feathers and a beak.'},
+ {id:'penguin',n:'Penguin',g:'bird',why:'A penguin cannot fly, but it has feathers and a beak and lays eggs. That makes it a bird.',hint:'It cannot fly, but it has feathers and a beak.'},
+ {id:'duck',n:'Duck',g:'bird',why:'A duck has feathers, wings and a beak, and lays eggs.',hint:'Look for feathers and a beak.'},
+ {id:'turtle',n:'Turtle',g:'reptile',why:'A turtle is cold-blooded with dry, scaly skin and a hard shell. It lays eggs with leathery shells.',hint:'Cold-blooded, dry skin, leathery eggs on land.'},
+ {id:'snake',n:'Snake',g:'reptile',why:'A snake has dry scales and is cold-blooded. Most snakes lay eggs with leathery shells.',hint:'Dry scales and cold-blooded.'},
+ {id:'lizard',n:'Lizard',g:'reptile',why:'A lizard has dry, scaly skin, is cold-blooded, and lays leathery-shelled eggs on land.',hint:'Dry scaly skin and cold-blooded.'},
+ {id:'frog',n:'Frog',g:'amphibian',why:'A frog has smooth, wet skin. It starts as a tadpole in water, then lives on land too.',hint:'Smooth wet skin, and it starts as a tadpole.'},
+ {id:'salamander',n:'Salamander',g:'amphibian',why:'A salamander has smooth, wet skin and lays jelly-like eggs in water. It looks like a lizard, but it is an amphibian.',hint:'Smooth wet skin, jelly-like eggs in water.'},
+ {id:'toad',n:'Toad',g:'amphibian',why:'A toad has bumpy but moist skin, starts life in water as a tadpole, and is cold-blooded.',hint:'It starts as a tadpole in water.'},
+ {id:'goldfish',n:'Goldfish',g:'fish',why:'A goldfish has scales and fins and breathes with gills. It is cold-blooded.',hint:'Scales, fins and gills.'},
+ {id:'shark',n:'Shark',g:'fish',why:'A shark has fins and breathes with gills. It is a fish, not a mammal.',hint:'Fins and gills.'},
+ {id:'seahorse',n:'Seahorse',g:'fish',why:'A seahorse looks different, but it has fins and gills and lives in water. It is a fish.',hint:'It has fins and gills.'}
+];
+
+/* ===== qualities ===== */
+const TR=[
+ {t:'Has a backbone',g:GK,why:'All five groups are vertebrates. Every vertebrate has a backbone.'},
+ {t:'Has feathers',g:['bird'],why:'Only birds have feathers.'},
+ {t:'Has fur or hair',g:['mammal'],why:'Mammals are the animals with fur or hair.'},
+ {t:'Has dry, scaly skin',g:['reptile'],why:'Reptiles have dry, scaly skin.'},
+ {t:'Has smooth, wet skin',g:['amphibian'],why:'Amphibians have smooth, wet skin.'},
+ {t:'Has fins',g:['fish'],why:'Only fish have fins for swimming.'},
+ {t:'Babies drink mother\'s milk',g:['mammal'],why:'Only mammals make milk for their babies.'},
+ {t:'Lays eggs with leathery shells on land',g:['reptile'],why:'Reptile eggs have soft, leathery shells.'},
+ {t:'Lays eggs with hard shells',g:['bird'],why:'Bird eggs have hard shells.'},
+ {t:'Lays jelly-like eggs in water',g:['amphibian','fish'],why:'Amphibians and fish both lay jelly-like eggs in water.'},
+ {t:'Warm-blooded (makes its own body heat)',g:['mammal','bird'],why:'Mammals and birds are warm-blooded.'},
+ {t:'Cold-blooded (gets heat from outside, like the sun)',g:['reptile','amphibian','fish'],why:'Reptiles, amphibians and fish are cold-blooded.'},
+ {t:'Has scales',g:['reptile','fish'],why:'Reptiles have dry scales. Fish have wet scales.'},
+ {t:'Breathes with gills at some time in its life',g:['amphibian','fish'],why:'Fish use gills all their lives. Amphibians use gills as babies.'},
+ {t:'Has wings and a beak',g:['bird'],why:'Birds have two wings and a beak.'}
+];
+
+/* ===== mystery clues ===== */
+const CL=[
+ {t:'I have feathers. I have wings and a beak. I lay hard-shelled eggs.',g:'bird',why:'Feathers, wings and a beak mean bird.'},
+ {t:'I am cold-blooded. My skin is dry and scaly. I lay eggs with leathery shells.',g:'reptile',why:'Dry scales and leathery eggs mean reptile.'},
+ {t:'My skin is smooth and wet. I start life in water with gills. I am cold-blooded.',g:'amphibian',why:'Smooth wet skin and a start in water mean amphibian.'},
+ {t:'I have fur. I am warm-blooded. My babies drink milk.',g:'mammal',why:'Fur and milk mean mammal.'},
+ {t:'I live in water. I have fins and gills. I am cold-blooded.',g:'fish',why:'Fins and gills mean fish.'},
+ {t:'I live in the ocean, but I breathe air. I am warm-blooded and my baby drinks milk.',g:'mammal',why:'Living in the water does not make it a fish. Warm-blooded with milk means mammal, like a dolphin or a whale.'},
+ {t:'I am cold-blooded and I have scales. I breathe air with lungs. I sun myself on a rock.',g:'reptile',why:'Fish have scales too, but they breathe with gills. Lungs, dry scales and sunbathing mean reptile.'},
+ {t:'I am cold-blooded. I lay jelly-like eggs in water. My skin is wet and I can live on land and in water.',g:'amphibian',why:'Wet skin and two lives, in water and on land, mean amphibian.'}
+];
+
+/* ===== art (original cartoon animals) ===== */
+const ST='#7A5C96';
+function eyes(x1,x2,y,r){r=r||3.4;return [x1,x2].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#4A3560"/><circle cx="'+(x-.9)+'" cy="'+(y-1)+'" r="'+(r*.33)+'" fill="#fff"/>').join('');}
+function blush(x1,x2,y){return [x1,x2].map(x=>'<ellipse cx="'+x+'" cy="'+y+'" rx="4.2" ry="2.6" fill="#FF8FB5" opacity=".6"/>').join('');}
+function smile(x,y,w){return '<path d="M'+(x-w)+' '+y+'q'+w+' '+(w*.9)+' '+(2*w)+' 0" fill="none" stroke="#4A3560" stroke-width="2.2" stroke-linecap="round"/>';}
+const sw=' stroke="'+ST+'" stroke-width="2.5" stroke-linejoin="round"';
+const ART={
+ rabbit:()=>'<ellipse cx="36" cy="26" rx="8" ry="21" fill="#fff"'+sw+'/><ellipse cx="36" cy="27" rx="3.5" ry="13" fill="#FFB8D3"/><ellipse cx="64" cy="26" rx="8" ry="21" fill="#fff"'+sw+'/><ellipse cx="64" cy="27" rx="3.5" ry="13" fill="#FFB8D3"/><circle cx="50" cy="64" r="29" fill="#fff"'+sw+'/>'+eyes(40,60,60)+blush(33,67,70)+'<ellipse cx="50" cy="68" rx="3.4" ry="2.4" fill="#FF8FB5"/>'+smile(50,72,5)+'<g stroke="'+ST+'" stroke-width="1.5"><path d="M30 68l-12-2M30 72l-12 3M70 68l12-2M70 72l12 3"/></g>',
+ elephant:()=>'<ellipse cx="20" cy="54" rx="14" ry="20" fill="#A7B6C9"'+sw+'/><ellipse cx="80" cy="54" rx="14" ry="20" fill="#A7B6C9"'+sw+'/><circle cx="50" cy="52" r="26" fill="#BDCAD9"'+sw+'/><path d="M50 62q-1 24-14 26" fill="none" stroke="'+ST+'" stroke-width="14" stroke-linecap="round"/><path d="M50 62q-1 24-14 26" fill="none" stroke="#BDCAD9" stroke-width="10" stroke-linecap="round"/>'+eyes(40,60,48)+blush(34,66,58)+'<path d="M32 70q-4 10 2 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M68 70q4 10-2 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ dolphin:()=>'<path d="M8 62Q26 26 62 34Q82 38 92 14Q94 52 70 68Q38 88 8 62Z" fill="#8EC5E8"'+sw+'/><path d="M16 66Q40 80 66 64Q40 70 16 66Z" fill="#E3F4FF"/><path d="M42 36l8-18 8 20z" fill="#7AB4DA"'+sw+'/><path d="M50 66l-6 14 14-8z" fill="#7AB4DA"'+sw+'/>'+eyes(30,30,52,3.6)+'<path d="M12 62q8 3 16 0" fill="none" stroke="#4A3560" stroke-width="2" stroke-linecap="round"/>'+blush(40,40,60)+'<circle cx="84" cy="80" r="3" fill="#fff" stroke="#A9DDFF"/><circle cx="90" cy="72" r="2" fill="#fff" stroke="#A9DDFF"/>',
+ owl:()=>'<path d="M26 34l8-18 12 14z" fill="#B7957A"'+sw+'/><path d="M74 34l-8-18-12 14z" fill="#B7957A"'+sw+'/><ellipse cx="50" cy="58" rx="29" ry="32" fill="#B7957A"'+sw+'/><ellipse cx="50" cy="68" rx="18" ry="20" fill="#F3E3D0"/><g fill="none" stroke="#CDB09A" stroke-width="2" stroke-linecap="round"><path d="M42 66q3 3 6 0M52 66q3 3 6 0M44 76q3 3 6 0M54 76q3 3 6 0"/></g><circle cx="38" cy="46" r="12" fill="#fff"'+sw+'/><circle cx="62" cy="46" r="12" fill="#fff"'+sw+'/><circle cx="38" cy="47" r="5.5" fill="#4A3560"/><circle cx="62" cy="47" r="5.5" fill="#4A3560"/><circle cx="36.5" cy="45" r="1.8" fill="#fff"/><circle cx="60.5" cy="45" r="1.8" fill="#fff"/><path d="M45 54l5 9 5-9z" fill="#FFC7A0"'+sw+'/><ellipse cx="42" cy="91" rx="7" ry="3.5" fill="#FFC7A0"/><ellipse cx="58" cy="91" rx="7" ry="3.5" fill="#FFC7A0"/>',
+ penguin:()=>'<ellipse cx="22" cy="62" rx="7" ry="18" fill="#4A5A78"'+sw+' transform="rotate(14 22 62)"/><ellipse cx="78" cy="62" rx="7" ry="18" fill="#4A5A78"'+sw+' transform="rotate(-14 78 62)"/><ellipse cx="50" cy="56" rx="27" ry="36" fill="#4A5A78"'+sw+'/><ellipse cx="50" cy="64" rx="18" ry="27" fill="#fff"/>'+eyes(41,59,38,3.6)+'<path d="M44 44l6 9 6-9z" fill="#FFC7A0"'+sw+'/>'+blush(36,64,48)+'<ellipse cx="40" cy="92" rx="9" ry="4" fill="#FFC7A0"'+sw+'/><ellipse cx="60" cy="92" rx="9" ry="4" fill="#FFC7A0"'+sw+'/>',
+ duck:()=>'<path d="M14 62q-4-10 4-14l8 12z" fill="#FFE070"'+sw+'/><ellipse cx="46" cy="66" rx="32" ry="22" fill="#FFE98A"'+sw+'/><ellipse cx="44" cy="68" rx="15" ry="10" fill="#FFDA5E"'+sw+'/><circle cx="66" cy="36" r="17" fill="#FFE98A"'+sw+'/><ellipse cx="84" cy="42" rx="11" ry="5.5" fill="#FFB27A"'+sw+'/>'+eyes(70,70,32,3.4)+blush(62,62,42)+'<path d="M32 88q-2 6 4 6M52 88q-2 6 4 6" fill="none" stroke="#FFB27A" stroke-width="4" stroke-linecap="round"/>',
+ turtle:()=>'<ellipse cx="28" cy="74" rx="9" ry="7" fill="#A8EBD0"'+sw+'/><ellipse cx="64" cy="74" rx="9" ry="7" fill="#A8EBD0"'+sw+'/><path d="M12 72q0-42 36-42t36 42z" fill="#7FCDA8"'+sw+'/><g fill="none" stroke="'+ST+'" stroke-width="2" opacity=".6"><path d="M48 32v40M24 72q4-24 24-26M72 72q-4-24-24-26M30 54h36"/></g><circle cx="86" cy="60" r="11" fill="#A8EBD0"'+sw+'/>'+eyes(88,88,57,2.8)+smile(89,64,4)+blush(84,84,64)+'<path d="M12 70l-8 4 10 2z" fill="#A8EBD0"'+sw+'/>',
+ snake:()=>'<path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="'+ST+'" stroke-width="18" stroke-linecap="round"/><path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="#7FCDA8" stroke-width="13" stroke-linecap="round"/><path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="#4DBF92" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="78" cy="28" r="13" fill="#7FCDA8"'+sw+'/>'+eyes(74,84,24,3.2)+blush(72,86,32)+'<path d="M90 30l8 2m-8-2l8-5" stroke="#F06A8A" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+ lizard:()=>'<path d="M26 60Q8 62 10 80Q12 86 20 84" fill="none" stroke="'+ST+'" stroke-width="11" stroke-linecap="round"/><path d="M26 60Q8 62 10 80Q12 86 20 84" fill="none" stroke="#9EDB85" stroke-width="7" stroke-linecap="round"/><g stroke="'+ST+'" stroke-width="9" stroke-linecap="round"><path d="M38 64l-8 14M62 64l8 14M40 54l-8-14M64 54l6-14"/></g><g stroke="#9EDB85" stroke-width="5" stroke-linecap="round"><path d="M38 64l-8 14M62 64l8 14M40 54l-8-14M64 54l6-14"/></g><ellipse cx="50" cy="58" rx="27" ry="12" fill="#9EDB85"'+sw+'/><circle cx="80" cy="54" r="12" fill="#9EDB85"'+sw+'/>'+eyes(84,84,50,3)+smile(84,60,4)+'<g fill="#6FB85A"><circle cx="40" cy="57" r="3"/><circle cx="52" cy="62" r="3"/><circle cx="62" cy="56" r="3"/></g>',
+ frog:()=>'<circle cx="50" cy="62" r="30" fill="#8EDB8E"'+sw+'/><ellipse cx="50" cy="74" rx="17" ry="12" fill="#D4F4C8"/><circle cx="32" cy="36" r="12" fill="#8EDB8E"'+sw+'/><circle cx="68" cy="36" r="12" fill="#8EDB8E"'+sw+'/><circle cx="32" cy="36" r="8" fill="#fff"/><circle cx="68" cy="36" r="8" fill="#fff"/><circle cx="33" cy="37" r="4.5" fill="#4A3560"/><circle cx="67" cy="37" r="4.5" fill="#4A3560"/><circle cx="31.5" cy="35" r="1.4" fill="#fff"/><circle cx="65.5" cy="35" r="1.4" fill="#fff"/>'+blush(30,70,62)+'<path d="M32 62Q50 78 68 62" fill="none" stroke="#4A3560" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="52" r="1.4" fill="#4A3560"/><circle cx="54" cy="52" r="1.4" fill="#4A3560"/>',
+ salamander:()=>'<g stroke="'+ST+'" stroke-width="9" stroke-linecap="round"><path d="M34 62l-10 12M58 66l-8 12M40 50l-10-10M62 54l-6-12"/></g><g stroke="#FFA66E" stroke-width="5" stroke-linecap="round"><path d="M34 62l-10 12M58 66l-8 12M40 50l-10-10M62 54l-6-12"/></g><path d="M90 74Q78 58 56 60Q34 62 24 52" fill="none" stroke="'+ST+'" stroke-width="16" stroke-linecap="round"/><path d="M90 74Q78 58 56 60Q34 62 24 52" fill="none" stroke="#FFA66E" stroke-width="11" stroke-linecap="round"/><circle cx="20" cy="50" r="13" fill="#FFA66E"'+sw+'/>'+eyes(15,25,46,3.2)+smile(20,56,4)+blush(12,28,53)+'<g fill="#FFE0A0"><circle cx="46" cy="60" r="2.6"/><circle cx="62" cy="62" r="2.6"/><circle cx="76" cy="64" r="2.6"/></g>',
+ toad:()=>'<ellipse cx="22" cy="82" rx="12" ry="5" fill="#A9B98A"'+sw+'/><ellipse cx="78" cy="82" rx="12" ry="5" fill="#A9B98A"'+sw+'/><ellipse cx="50" cy="62" rx="33" ry="26" fill="#B8C795"'+sw+'/><g fill="#98A878"><circle cx="30" cy="62" r="3.5"/><circle cx="68" cy="58" r="3.5"/><circle cx="58" cy="74" r="3.5"/><circle cx="38" cy="74" r="3"/><circle cx="74" cy="70" r="3"/></g><circle cx="34" cy="38" r="10" fill="#B8C795"'+sw+'/><circle cx="66" cy="38" r="10" fill="#B8C795"'+sw+'/><circle cx="34" cy="38" r="6.5" fill="#fff"/><circle cx="66" cy="38" r="6.5" fill="#fff"/><circle cx="35" cy="39" r="3.8" fill="#4A3560"/><circle cx="65" cy="39" r="3.8" fill="#4A3560"/><path d="M30 64Q50 78 70 64" fill="none" stroke="#4A3560" stroke-width="2.4" stroke-linecap="round"/>'+blush(28,72,60),
+ goldfish:()=>'<path d="M70 52L94 32Q88 52 94 72z" fill="#FF9A5E"'+sw+'/><path d="M38 34Q52 14 64 36z" fill="#FF9A5E"'+sw+'/><ellipse cx="46" cy="54" rx="30" ry="22" fill="#FFA96B"'+sw+'/><g fill="none" stroke="#E8895A" stroke-width="1.8"><path d="M44 42q6 6 0 12M54 44q6 6 0 12M64 48q5 4 0 10"/></g><path d="M48 62q8 14 0 18q-8-4 0-18z" fill="#FF9A5E"'+sw+'/><circle cx="28" cy="48" r="6" fill="#fff"/><circle cx="27" cy="49" r="3.4" fill="#4A3560"/>'+smile(24,60,4)+'<circle cx="8" cy="30" r="4" fill="#fff" stroke="#A9DDFF" stroke-width="2"/><circle cx="14" cy="18" r="2.6" fill="#fff" stroke="#A9DDFF" stroke-width="2"/>',
+ shark:()=>'<path d="M8 56Q38 26 76 46L94 28L90 54L96 78L74 66Q40 84 8 56Z" fill="#9FB4CC"'+sw+'/><path d="M14 60Q40 76 70 64Q40 64 14 60Z" fill="#E9F0F7"/><path d="M42 40L52 14L62 44z" fill="#8CA3BE"'+sw+'/><path d="M50 66l-8 14 16-8z" fill="#8CA3BE"'+sw+'/>'+eyes(24,24,50,3.4)+'<g stroke="'+ST+'" stroke-width="1.8" stroke-linecap="round"><path d="M44 52q3 5 0 10M50 52q3 5 0 10"/></g><path d="M12 60q12 8 24 0" fill="none" stroke="#4A3560" stroke-width="2.2" stroke-linecap="round"/><path d="M18 62l2 4 2-4M24 64l2 4 2-4M30 64l2 4 2-4" fill="#fff"/>'+blush(30,30,56),
+ seahorse:()=>'<path d="M46 34Q30 50 44 66Q58 80 46 90Q40 94 36 88" fill="none" stroke="'+ST+'" stroke-width="18" stroke-linecap="round"/><path d="M46 34Q30 50 44 66Q58 80 46 90Q40 94 36 88" fill="none" stroke="#FFC7A0" stroke-width="13" stroke-linecap="round"/><g stroke="#E8955A" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M38 48h10M36 58h10M40 68h10"/></g><path d="M62 50q16 6 6 22q-8-6-6-22z" fill="#CDB8FF"'+sw+'/><circle cx="46" cy="24" r="14" fill="#FFC7A0"'+sw+'/><path d="M56 22l20 3q2 5-1 8l-19 0z" fill="#FFC7A0"'+sw+'/><path d="M36 14l4-8 4 6 5-8 3 9" fill="#CDB8FF"'+sw+'/>'+eyes(46,46,22,3.2)+blush(40,40,30)+'<circle cx="84" cy="14" r="4" fill="#fff" stroke="#A9DDFF" stroke-width="2"/>'
+};
+function art(id){
+  return '<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true">'+ART[id]()+'</svg>'
+   +'<img alt="" src="img/vertebrates/'+id+'.jpg" onload="this.parentNode.classList.add(\'ph\')" onerror="photoErr(this)"></div>';
+}
+function photoErr(im){
+  if(!im.dataset.t){im.dataset.t=1;im.src=im.src.replace(/\.jpg$/,'.png');}
+  else if(im.dataset.t==='1'){im.dataset.t=2;im.src=im.src.replace(/\.png$/,'.jpeg');}
+  else im.remove();
+}
+
+/* ===== flow ===== */
+const ST_=[{k:'welcome'},{k:'key'},{k:'sort'},{k:'trait'},{k:'clue'},{k:'done'}];
+let I=0;const SC={a:0,t:0,c:0};
+function go(i){I=i;$('bar').style.width=Math.round(I/(ST_.length-1)*100)+'%';R[ST_[I].k]();window.scrollTo(0,0);}
+function next(){go(Math.min(I+1,ST_.length-1));}
+
+const R={
+welcome(){
+  $('stage').innerHTML='<div class="card center"><div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px;max-width:420px;margin-left:auto;margin-right:auto">'+['rabbit','owl','turtle','frog','goldfish'].map(a=>'<div style="flex:1">'+art(a)+'</div>').join('')+'</div>'
+   +'<h1>Backbone Zoo!</h1><p>Animals with a <b>backbone</b> are called <b>vertebrates</b>. There are <b>five</b> groups. Each group has its own special qualities, like <b>feathers</b> or <b>cold blood</b>. Today you will sort animals and qualities into the right group.</p>'
+   +'<p class="small">About 20 minutes. Tap 🔊 to hear any words read out loud.</p><div style="margin-top:12px"><button class="btn" onclick="next()">Open the zoo!</button></div></div>'
+   +'<details><summary>For Mom</summary><p><b>Science week 4 · Animals with and without backbones.</b> Sorting the five vertebrate groups by their qualities: skin covering, body heat, eggs and babies, and breathing.</p><ul><li>Practice only. Nothing is graded or saved.</li><li>Real photos: put files like <b>rabbit.jpg</b> in <b>lessons/img/vertebrates/</b>. They replace the cartoon automatically. See Mom view.</li></ul></details>';
+},
+key(){
+  $('stage').innerHTML='<div class="card lav"><h2>The five groups</h2>'+mochi('Scientists sort vertebrates by their <b>qualities</b>. Look at each group. Notice what is the <b>same</b> and what is <b>different</b>.')
+   +'<div class="gk">'+GK.map(k=>{const g=G[k];return '<div class="gcard" style="border-color:'+g.col+';background:'+g.tint+'"><div class="row1"><div style="width:78px;flex:none">'+art(g.art)+'</div><div><h3>'+g.em+' '+g.n+'</h3><div class="small">'+g.extra+'</div></div></div>'
+     +'<span class="chip"><b>Skin:</b> '+g.skin+'</span><span class="chip"><b>Heat:</b> '+g.heat+'</span><span class="chip"><b>Babies:</b> '+g.babies+'</span><span class="chip"><b>Breathes:</b> '+g.breath+'</span></div>';}).join('')+'</div>'
+   +'<h3>Four sorting questions</h3><ol class="qlist"><li>Does it have <b>fur, feathers, scales</b> or <b>wet skin</b>?</li><li>Is it <b>warm-blooded</b> (makes its own heat) or <b>cold-blooded</b> (gets heat from the sun)?</li><li>Do the babies come from <b>eggs</b>? What kind of eggs, and where?</li><li>Does it breathe with <b>lungs</b> or <b>gills</b>?</li></ol>'
+   +'<div class="center" style="margin-top:12px"><button class="btn lav" onclick="next()">I am ready to sort!</button></div></div>';
+},
+sort(){
+  const cards=shuffle(AN.map(a=>a.id));let sel=null,left=AN.length,tries={};
+  $('stage').innerHTML='<div class="card"><h2>Sort the animals</h2><div id="mc"></div><div class="tray" id="tray"></div><div class="bins" id="bins"></div><div class="fb" id="fb"></div><div class="center" id="nx"></div></div>';
+  function msg(t){$('mc').innerHTML=mochi(t);}
+  msg('Tap an animal. Then tap its <b>home</b>. Think about its <b>qualities</b>: skin, body heat, eggs.');
+  function drawTray(){$('tray').innerHTML=cards.map(id=>{const a=AN.find(x=>x.id===id);return '<button class="cd'+(sel===id?' sel':'')+'" data-id="'+id+'">'+art(id)+a.n+'</button>';}).join('');
+    $('tray').querySelectorAll('.cd').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const a=AN.find(x=>x.id===sel);msg('Where does the <b>'+a.n.toLowerCase()+'</b> go? Think about its qualities.');drawTray();});}
+  $('bins').innerHTML=GK.map(k=>'<button class="bin" data-g="'+k+'" style="border-color:'+G[k].col+'"><span class="em">'+G[k].em+'</span><span class="hd">'+G[k].n+'</span><div class="got" id="got-'+k+'"></div></button>').join('');
+  $('bins').querySelectorAll('.bin').forEach(b=>b.onclick=()=>{
+    if(!sel){$('fb').className='fb bad';$('fb').textContent='Tap an animal first.';return;}
+    const a=AN.find(x=>x.id===sel),g=b.dataset.g;
+    function place(){$('got-'+a.g).insertAdjacentHTML('beforeend','<span class="pop" style="border-color:'+G[a.g].col+'">'+a.n+'</span>');cards.splice(cards.indexOf(a.id),1);sel=null;left--;drawTray();
+      if(!left){SC.a=AN.filter(x=>!tries[x.id]).length;msg('You sorted all 15 animals!');$('fb').textContent='';$('nx').innerHTML='<button class="btn lav" onclick="next()">Next: sort the qualities</button>';}}
+    if(g===a.g){tries[a.id]=tries[a.id]||0;$('fb').className='fb good pop';$('fb').innerHTML='Yes! '+esc(a.why);place();}
+    else{tries[a.id]=(tries[a.id]||0)+1;
+      if(tries[a.id]>=2){$('fb').className='fb bad';$('fb').innerHTML='The '+a.n.toLowerCase()+' is a <b>'+G[a.g].n.toLowerCase().replace(/s$/,'')+'</b>. '+esc(a.why);place();}
+      else{b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),450);$('fb').className='fb bad';$('fb').innerHTML='Not quite. Clue: '+esc(a.hint)+' Try again.';}}
+  });
+  drawTray();
+},
+trait(){
+  const list=shuffle(TR.slice(1));list.unshift(TR[0]);let i=0,good=0;
+  $('stage').innerHTML='<div class="card sky"><h2>Sort the qualities</h2><div id="tq"></div></div>';
+  function show(){
+    if(i>=list.length){SC.t=good;$('tq').innerHTML='<h3>'+good+' of '+list.length+' on the first try</h3><div class="rule">Some qualities belong to <b>more than one</b> group. Cold-blooded fits three groups. Warm-blooded fits two. Feathers fit only one!</div><div class="center" style="margin-top:10px"><button class="btn lav" onclick="next()">Next: mystery animals</button></div>';return;}
+    const t=list[i],pick=new Set();
+    $('tq').innerHTML='<div class="small">Quality '+(i+1)+' of '+list.length+'</div>'+mochi('Which groups have this quality? Tap <b>every</b> group that has it. Some qualities fit more than one group.')+'<div class="trait">'+esc(t.t)+'</div>'
+     +'<div class="opts">'+GK.map(k=>'<button class="opt" data-g="'+k+'" style="border-color:'+G[k].col+'">'+G[k].em+' '+G[k].n+'</button>').join('')+'</div><div class="center"><button class="btn sky" id="tc">Check</button></div><div class="fb" id="tf"></div><div class="center" id="tn"></div>';
+    $('tq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(pick.has(g)){pick.delete(g);b.classList.remove('on');}else{pick.add(g);b.classList.add('on');}});
+    $('tc').onclick=()=>{
+      if(!pick.size){$('tf').className='fb bad';$('tf').textContent='Tap at least one group.';return;}
+      const ok=pick.size===t.g.length&&t.g.every(g=>pick.has(g));if(ok)good++;
+      $('tq').querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.remove('on');const inSet=t.g.includes(b.dataset.g);if(inSet)b.classList.add('right');else if(pick.has(b.dataset.g))b.classList.add('wrong');});
+      $('tf').className='fb '+(ok?'good pop':'bad');$('tf').innerHTML=(ok?'Yes! ':'Not quite. ')+esc(t.why);$('tc').style.display='none';
+      $('tn').innerHTML='<button class="btn lav" id="tnx">'+(i+1<list.length?'Next quality':'Finish')+'</button>';$('tnx').onclick=()=>{i++;show();};
+    };
+  }
+  show();
+},
+clue(){
+  const list=shuffle(CL);let i=0,good=0;
+  $('stage').innerHTML='<div class="card mint"><h2>Mystery animal</h2><div id="cq"></div></div>';
+  function show(){
+    if(i>=list.length){SC.c=good;$('cq').innerHTML='<h3>'+good+' of '+list.length+' on the first try</h3><div class="center" style="margin-top:10px"><button class="btn lav" onclick="next()">Finish</button></div>';return;}
+    const c=list[i];
+    $('cq').innerHTML='<div class="small">Clue '+(i+1)+' of '+list.length+'</div>'+mochi(esc(c.t))+'<p class="center"><b>Which group am I?</b></p><div class="opts">'+GK.map(k=>'<button class="opt" data-g="'+k+'" style="border-color:'+G[k].col+'">'+G[k].em+' '+G[k].n+'</button>').join('')+'</div><div class="fb" id="cf"></div><div class="center" id="cn"></div>';
+    $('cq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.g===c.g;if(ok)good++;
+      $('cq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.g===c.g)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+      $('cf').className='fb '+(ok?'good pop':'bad');$('cf').innerHTML=(ok?'Yes! ':'Not quite. ')+esc(c.why);
+      $('cn').innerHTML='<button class="btn lav" id="cnx">'+(i+1<list.length?'Next clue':'Finish')+'</button>';$('cnx').onclick=()=>{i++;show();};
+    });
+  }
+  show();
+},
+done(){
+  const tot=SC.a+SC.t+SC.c,max=AN.length+TR.length+CL.length;
+  $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">Zoo Keeper</span></div><h1>You know the five groups!</h1><div class="stars">⭐ '+tot+' / '+max+'</div>'
+   +'<table class="k" style="margin-top:10px"><tr><th>Part</th><th>First try</th></tr><tr><td>Sort the animals</td><td>'+SC.a+' of '+AN.length+'</td></tr><tr><td>Sort the qualities</td><td>'+SC.t+' of '+TR.length+'</td></tr><tr><td>Mystery animals</td><td>'+SC.c+' of '+CL.length+'</td></tr></table>'
+   +'<p class="small">Stars are for answers right on the first try.</p></div>'
+   +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Pick a group, like <b>reptiles</b>. Tell Mom three qualities of a reptile. Then name one animal that has them.')+'<div class="center" style="margin-top:12px"><button class="btn" onclick="SC.a=SC.t=SC.c=0;go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a></div></div>';
+}
+};
+
+function momView(){
+  let h='<div class="card lav"><h2>Mom view</h2><p>The whole activity with every answer. Nothing is scored or saved. Click Student view to give it to Hadley.</p><p class="small"><b>Science week 4 · Animals with and without backbones.</b> Sort the five vertebrate groups by their qualities.</p></div>';
+  h+='<div class="card lav"><h2>The five groups</h2><table class="k"><tr><th>Group</th><th>Skin</th><th>Body heat</th><th>Eggs / babies</th><th>Breathes</th></tr>'+GK.map(k=>'<tr><td><b>'+G[k].em+' '+G[k].n+'</b></td><td>'+G[k].skin+'</td><td>'+G[k].heat+'</td><td>'+G[k].babies+'</td><td>'+G[k].breath+'</td></tr>').join('')+'</table></div>';
+  h+='<div class="card"><h2>Animals (answer key)</h2>'+AN.map(a=>'<div style="display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:6px 0"><div style="width:70px;flex:none">'+art(a.id)+'</div><div><b>'+a.n+'</b>: <b style="color:#3BB98A">'+G[a.g].n+'</b><div class="small">'+esc(a.why)+'</div></div></div>').join('')+'</div>';
+  h+='<div class="card sky"><h2>Qualities (answer key)</h2>'+TR.map(t=>'<div style="padding:6px 0;border-top:1px solid #eee"><b>'+esc(t.t)+'</b>: <b style="color:#3BB98A">'+(t.g.length===5?'all five groups':t.g.map(g=>G[g].n).join(', '))+'</b><div class="small">'+esc(t.why)+'</div></div>').join('')+'</div>';
+  h+='<div class="card mint"><h2>Mystery animals (answer key)</h2>'+CL.map((c,i)=>'<div style="padding:6px 0;border-top:1px solid #eee"><b>'+(i+1)+'.</b> '+esc(c.t)+' <b style="color:#3BB98A">'+G[c.g].n+'</b><div class="small">'+esc(c.why)+'</div></div>').join('')+'</div>';
+  h+='<div class="card"><h2>Add real photos</h2><p>Each animal shows a cartoon until a photo is added. Put a photo in the folder <b>lessons/img/vertebrates/</b> named exactly like this (jpg, png or jpeg), and it shows up instead, with no other changes:</p><p class="small">'+AN.map(a=>'<b>'+a.id+'</b>.jpg').join(' · ')+'</p><p class="small">Use square or near-square photos. Photos you take yourself or ones from a free source such as Wikimedia Commons are good choices. You can also attach photos in chat and I will add them.</p></div>';
+  h+='<div class="card"><h2>Check her out loud</h2><ul class="qlist"><li>Pick a group and name three of its qualities.</li><li>A whale lives in water. Why is it not a fish?</li><li>Which two groups are warm-blooded? Which three are cold-blooded?</li><li>How can you tell a frog from a lizard?</li></ul></div>';
+  $('stage').innerHTML=h;$('bar').style.width='100%';
+}
+const MOM=/[?&]mom=1/.test(location.search);
+(function(){const ml=$('modeLink');
+  if(MOM){ml.textContent='Student view';ml.href=location.pathname;momView();}
+  else{ml.href=location.pathname+'?mom=1';go(0);}
+})();
+</script>
+</body>
+</html>
