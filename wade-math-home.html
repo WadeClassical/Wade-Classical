@@ -322,6 +322,8 @@ function curWeek(kid){const pd=getIn('pending/'+kid);if(pd&&pd.n&&pd.start&&pd.s
 function suggested(kid){
   const cur=curWeek(kid);
   const ws=KIDS[kid].weeks;
+  const pd=getIn('pending/'+kid);
+  if(pd&&pd.n&&pd.start>todayKey()){return (cur&&weekStatus(kid,cur)!=='mastered'&&weekStatus(kid,cur)!=='skipped')?cur:null;} /* next week is set for a later day: show nothing until then */
   if(cur&&weekStatus(kid,cur)!=='mastered')return cur;
   for(const w of ws){const st=weekStatus(kid,w[0]);if(st!=='mastered'&&st!=='skipped')return w[0];}
   for(const w of ws){if(weekStatus(kid,w[0])!=='mastered')return w[0];}
@@ -1690,7 +1692,7 @@ function lessonCard(kid,n){
   }
   return h+'</div>';
 }
-function selWeek(kid){return sel[kid]||suggested(kid)||1;}
+function selWeek(kid){const pd=getIn('pending/'+kid);return sel[kid]||suggested(kid)||(pd&&pd.n)||1;}
 const PACE={
  ryder:[0,5,4,6,4,5,6,7,8,7,5,4,6,5,5,5,5,6,5,6,8,4,5,4,5,4,5,5,4,6,6],
  hadley:[0,3,3,3,5,5,3,5,5,5,6,6,4,5,5,3,5,6,5,4,4,3,5,4,6,4,4,3,3,3,4]};
