@@ -49,7 +49,7 @@ table.t th{background:var(--tint);color:var(--teal-d)}
 .flip .ff b{font-size:30px;color:var(--teal-d);display:block}
 .flip .ff span{font-size:14px;color:var(--muted)}
 .flip .fk{display:none;font-size:16px}
-.flip.on .fk{display:block}.flip.on .ff span{display:none}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
 svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
 .ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
@@ -198,6 +198,7 @@ function s1(){
   </div>
   <div class="rule">1 m = 100 cm = 1,000 mm &nbsp;·&nbsp; 1 km = 1,000 m</div></div>
   <div class="card"><div id="qz"></div></div>`;
+  stage.querySelectorAll('.flip').forEach(f=>{f.setAttribute('role','button');f.setAttribute('tabindex','0');const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};});
   runQuiz($('qz'),[
    {t:'mc',q:'Which prefix means one <b>thousandth</b>?',o:['kilo-','centi-','milli-'],a:2,why:'Milli comes from Latin <i>mille</i>, thousand. A millimeter is a thousandth of a meter.'},
    {t:'mc',q:'A century is 100 years and a cent is 1/100 of a dollar. Which prefix means one <b>hundredth</b>?',o:['milli-','centi-','kilo-'],a:1,why:'Centi comes from Latin <i>centum</i>, hundred.'},
