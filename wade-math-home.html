@@ -1297,11 +1297,15 @@ function sprBest(kid,n,s){
   sprAttempts(kid,n,s).forEach(a=>{const r=sqsScore(P.qs,a);if(!best||r.right>best.right)best={right:r.right,pending:r.pending};});
   return best;
 }
+/* interactive lab pages attached to a science lesson */
+const SCILAB={ryder:{2:{f:'lessons/ryder-sci-w2-metric-lab.html',t:'Metric Lab',d:'An interactive page for Ryder to use with you: a draggable ruler, a metric staircase, a graduated cylinder with water displacement, a thermometer, a balance, and a short scored check. About 30 minutes. It does not change mastery or the test-out.'}}};
+function sciLabBtn(kid,n){const L=SCILAB[kid]&&SCILAB[kid][n];return L?'<div style="margin-top:8px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="'+L.f+'">Open the '+L.t+'</a></div>':'';}
+function sciLabCard(kid,n){const L=SCILAB[kid]&&SCILAB[kid][n];return L?'<div class="card" style="margin-top:12px;border-left:6px solid var(--kc)"><h3 style="font-size:20px">'+L.t+' (interactive)</h3><div class="small muted">'+L.d+'</div><div style="margin-top:10px"><a class="btn k" style="text-decoration:none;display:inline-block" href="'+L.f+'">Open the '+L.t+'</a></div></div>':'';}
 function sciLessonCard(kid,n){
   if(!sciHasLesson(kid,n))return '';
   const P=SPRAC[kid]&&SPRAC[kid][n]||{};
   let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Lesson</h3><div class="small muted">A word-for-word teaching script, a real-life activity list, and three scored practice sets. Practice can be repeated and does not change mastery.</div>'
-   +'<div style="margin-top:10px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="#/mom/lesson/'+kid+'/'+n+'">Open the lesson</a></div>';
+   +'<div style="margin-top:10px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="#/mom/lesson/'+kid+'/'+n+'">Open the lesson</a></div>'+sciLabBtn(kid,n);
   Object.keys(P).forEach(s=>{const b=sprBest(kid,n,s);
     h+='<div class="small" style="margin-top:8px">Day '+P[s].day+' · '+esc(P[s].title)+(b?' · best '+b.right+' of '+P[s].qs.length+(b.pending?' (explanations waiting)':''):' · not tried')+'</div>';});
   return h+'</div>';
@@ -1310,6 +1314,7 @@ function sciLessonView(kid,n){
   if(!sciHasLesson(kid,n))return '<div class="card"><h3>That lesson is not written yet.</h3><a class="btn k" style="text-decoration:none;display:inline-block;margin-top:8px" href="#/mom/sci/'+(SCI[kid]?kid:'ryder')+'">Back to the ladder</a></div>';
   const w=sciW(kid,n),P=SPRAC[kid][n];
   let h='<div class="'+SCI[kid].cls+'"><div class="card" style="border-top:6px solid var(--kc)"><a class="small" href="#/mom/sci/'+kid+'" onclick="SSEL[\''+kid+'\']='+n+'">← Back to '+esc(SCI[kid].name)+'\'s ladder</a><div class="small muted" style="margin-top:8px">MOM VIEW · '+esc(SCI[kid].name.toUpperCase())+' SCIENCE · WEEK '+n+'</div><h2 style="font-size:28px">'+esc(w[1])+'</h2><div class="les">'+SLESSON[kid][n]+'</div></div>';
+  h+=sciLabCard(kid,n);
   h+='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Practice sets</h3><div class="small muted">Hand the device to '+esc(SCI[kid].name)+'. Multiple choice and fill-in score themselves. You mark the explain-it answers. She can try again any time.</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
   Object.keys(P).forEach(s=>{const b=sprBest(kid,n,s);h+='<button class="btn k" onclick="sprOpen(\''+kid+'\','+n+',\''+s+'\')">Day '+P[s].day+': Practice '+s+(b?' (best '+b.right+')':'')+'</button>';});
   return h+'</div></div></div>';

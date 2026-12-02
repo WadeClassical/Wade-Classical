@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Science Week 2 · Metric Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/2">← Lesson</a><div class="title">Metric Lab</div><span style="width:70px"></span></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/,/g,'').replace(/[a-zA-Z°³]+/g,'').trim();if(s===''||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';return (+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};
+function fin(){done[cur]=true;updNav();}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+/* ============ STEP 0: measure it ============ */
+function s0(){
+  stage.innerHTML=`<div class="card"><h1>Metric Lab</h1><p>Scientists in every country measure in <b>metric</b>, so everyone gets the same answer. Today you will measure with a ruler, a cylinder, a thermometer and a balance, and you will learn why metric is easy: it is all built on <b>tens</b>.</p>
+  <div class="rule">A number alone is not a measurement. A measurement is a number <b>and</b> a unit.</div>
+  <h3>Try it: your pencil is 19 ___ long.</h3>
+  <div class="ctrl" id="pu"><button data-u="mm">19 mm</button><button data-u="cm">19 cm</button><button data-u="m">19 m</button></div>
+  <div class="small" id="pmsg">Tap one to see what it would mean.</div></div>
+  <div class="card"><h2>The four base units</h2>
+  <table class="t"><tr><th>You measure</th><th>Base unit</th><th>Tool</th></tr>
+  <tr><td>Length</td><td>meter (m)</td><td>ruler, meter stick, tape measure</td></tr>
+  <tr><td>Mass</td><td>gram (g)</td><td>balance or kitchen scale</td></tr>
+  <tr><td>Liquid volume</td><td>liter (L)</td><td>graduated cylinder, measuring cup</td></tr>
+  <tr><td>Temperature</td><td>degrees Celsius (°C)</td><td>thermometer</td></tr></table>
+  <h3>Where metric is used for real</h3>
+  <div class="chips"><div class="chip"><b>Science labs</b>Every lab in the world records data in metric.</div><div class="chip"><b>Medicine</b>A dose is measured in mL or mg, because a tiny mistake matters.</div><div class="chip"><b>Sports</b>The Olympic 100 m dash. A 5K race is 5 kilometers.</div><div class="chip"><b>Your kitchen</b>A 2-liter soda bottle. Ingredients in grams and mL.</div></div>
+  <div class="rule">In 1999 NASA lost a $125 million Mars spacecraft because one team's numbers were in metric and another team's were not. Units matter.</div></div>`;
+  const msgs={mm:'19 mm is about the width of your thumb. That is a tiny pencil!',cm:'19 cm is a normal new pencil. That is the one.',m:'19 m is longer than a school bus. Not a pencil!'};
+  stage.querySelectorAll('#pu button').forEach(b=>b.onclick=()=>{$('pmsg').textContent=msgs[b.dataset.u];});
+  fin();
+}
+
+/* ============ STEP 1: prefix roots ============ */
+function s1(){
+  stage.innerHTML=`<div class="card"><h2>Three prefixes. Learn them once.</h2><p class="small">Tap each card to flip it. These prefixes come from Greek and Latin, the same roots you are using in vocabulary.</p>
+  <div class="flips">
+  <div class="flip"><div class="ff"><b>kilo-</b><span>tap to flip</span></div><div class="fk">From Greek <i>chilioi</i>, “thousand.”<br><b>1 kilometer = 1,000 meters.</b><br>1 kilogram = 1,000 grams.</div></div>
+  <div class="flip"><div class="ff"><b>centi-</b><span>tap to flip</span></div><div class="fk">From Latin <i>centum</i>, “hundred.” Think <i>century</i> (100 years) and <i>cent</i> (1/100 of a dollar).<br><b>1 centimeter = 1/100 of a meter.</b></div></div>
+  <div class="flip"><div class="ff"><b>milli-</b><span>tap to flip</span></div><div class="fk">From Latin <i>mille</i>, “thousand.” Think <i>millennium</i> (1,000 years).<br><b>1 millimeter = 1/1,000 of a meter.</b></div></div>
+  </div>
+  <div class="rule">1 m = 100 cm = 1,000 mm &nbsp;·&nbsp; 1 km = 1,000 m</div></div>
+  <div class="card"><div id="qz"></div></div>`;
+  runQuiz($('qz'),[
+   {t:'mc',q:'Which prefix means one <b>thousandth</b>?',o:['kilo-','centi-','milli-'],a:2,why:'Milli comes from Latin <i>mille</i>, thousand. A millimeter is a thousandth of a meter.'},
+   {t:'mc',q:'A century is 100 years and a cent is 1/100 of a dollar. Which prefix means one <b>hundredth</b>?',o:['milli-','centi-','kilo-'],a:1,why:'Centi comes from Latin <i>centum</i>, hundred.'},
+   {t:'mc',q:'The Greek prefix <b>kilo-</b> means 1,000. So 1 kilometer is how many meters?',o:['10 m','100 m','1,000 m','10,000 m'],a:2},
+   {t:'num',q:'How many <b>millimeters</b> are in 1 meter?',a:1000,unit:'mm'},
+   {t:'num',q:'How many <b>centimeters</b> are in 1 meter?',a:100,unit:'cm'}
+  ],r=>{SC.roots=r.filter(x=>x.ok).length+'/'+r.length;$('qz').innerHTML='<h2>Roots done: '+SC.roots+'</h2><p>You know the three prefixes. Now use them with a real ruler.</p>';fin();});
+}
+
+/* ============ STEP 2: ruler lab ============ */
+const OBJ=[
+ {name:'paper clip',len:33,h:11,svg:'<rect x=".5" y=".5" width="32" height="10" rx="5" fill="none" stroke="#51606b" stroke-width="1"/><rect x="3.5" y="3" width="23" height="5" rx="2.5" fill="none" stroke="#51606b" stroke-width="1"/>'},
+ {name:'coin',len:24,h:24,svg:'<circle cx="12" cy="12" r="12" fill="#c5ccd4" stroke="#7b8894" stroke-width=".8"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#9aa6b0" stroke-width=".6"/>'},
+ {name:'trading card',len:88,h:63,svg:'<rect x="0" y="0" width="88" height="63" rx="3.5" fill="#e6eef3" stroke="#17607A" stroke-width="1"/><rect x="5" y="5" width="78" height="53" rx="1.5" fill="none" stroke="#17607A" stroke-width=".6" stroke-dasharray="2 1.5"/><text x="44" y="34" text-anchor="middle" font-size="7" font-weight="700" fill="#17607A">TRADING CARD</text>'},
+ {name:'new pencil',len:190,h:7,svg:'<rect x="0" y="0" width="12" height="7" rx="1.5" fill="#b9c3cc"/><rect x="12" y="0" width="3" height="7" fill="#8c98a3"/><rect x="15" y="0" width="140" height="7" fill="#17607A"/><polygon points="155,0 155,7 190,3.5" fill="#d9dfe4"/><polygon points="184,2.1 184,4.9 190,3.5" fill="#38444f"/>'}
+];
+function rulerSVG(){
+  let s='<rect x="-6" y="0" width="214" height="14" fill="#dbe5ec" stroke="#17607A" stroke-width=".5"/>';
+  for(let i=0;i<=205;i++){const L=i%10===0?8:(i%5===0?5.5:3.2);s+='<line x1="'+i+'" y1="14" x2="'+i+'" y2="'+(14-L)+'" stroke="#1E2A24" stroke-width="'+(i%10===0?.45:.3)+'"/>';
+    if(i%10===0&&i<=200)s+='<text x="'+i+'" y="5" text-anchor="middle" font-size="3.4" font-weight="700" fill="#0F4A5F">'+(i/10)+'</text>';}
+  s+='<text x="203" y="9" font-size="3.2" font-weight="700" fill="#0F4A5F">cm</text>';
+  return s;
+}
+function s2(){
+  let k=0;const sc={};
+  function obj(){
+    const o=OBJ[k];const VH=o.h+24;let off=o.len>100?14:26,aligned=false,zoomed=false,est=null;
+    stage.innerHTML=`<div class="card"><div class="small">Object ${k+1} of ${OBJ.length}</div><h2>Measure the ${o.name}</h2>
+      <div id="p1"><p class="qt">First, estimate. About how long is it, in <b>centimeters</b>?</p><div class="row"><input class="num" id="est" inputmode="decimal" placeholder="my guess"><span class="small">cm</span><button class="btn" id="eb">Lock in my guess</button></div></div>
+      <div id="p2" style="display:none">
+        <div class="rule">1) Drag the ${o.name} so its <b>left edge sits exactly on 0</b>. 2) Zoom in on its right end and read the millimeters.</div>
+        <div class="svgbox"><svg id="rs" viewBox="-8 -1 218 ${VH}" style="aspect-ratio:218/${VH}"><g>${rulerSVG()}</g><g id="og" style="cursor:grab" transform="translate(${off},15)">${o.svg}</g><line id="zl" x1="0" y1="14" x2="0" y2="${VH-1}" stroke="#2E7D4F" stroke-width=".7" stroke-dasharray="1.5 1" visibility="hidden"/><line id="rl" x1="0" y1="0" x2="0" y2="${VH-1}" stroke="#A8323A" stroke-width=".25" visibility="hidden"/></svg></div>
+        <div class="ctrl"><button data-d="-10">◀◀ 10 mm</button><button data-d="-1">◀ 1 mm</button><button data-d="1">1 mm ▶</button><button data-d="10">10 mm ▶▶</button><button id="zb" style="border-color:var(--teal)">🔍 Zoom in on the right end</button></div>
+        <div class="small" id="al">Left edge is not on 0 yet.</div>
+        <h3>The length is:</h3>
+        <div class="row"><input class="num" id="mm" inputmode="decimal" placeholder="mm" style="width:120px"><span class="small">mm</span> <b>=</b> <input class="num" id="cm" inputmode="decimal" placeholder="cm" style="width:120px"><span class="small">cm</span><button class="btn" id="ck">Check</button></div>
+        <div id="fb"></div></div></div>`;
+    const svg=$('rs'),og=$('og');
+    function place(){og.setAttribute('transform','translate('+off+',15)');aligned=off===0;$('zl').setAttribute('visibility',aligned?'visible':'hidden');$('al').innerHTML=aligned?'<b style="color:var(--ok)">✓ Left edge is on 0.</b> Now zoom in on the right end.':'Left edge is at '+fmt(off)+' mm. Slide it to 0.';}
+    function setOff(v){v=Math.max(-6,Math.min(205-o.len,v));if(Math.abs(v)<1.2)v=0;off=Math.round(v*2)/2;place();}
+    $('eb').onclick=()=>{const v=parse($('est').value);if(isNaN(v)||v<=0){$('est').focus();return;}est=v;$('p1').innerHTML='<div class="small">Your estimate: <b>'+fmt(est)+' cm</b></div>';$('p2').style.display='block';place();};
+    $('est').onkeydown=e=>{if(e.key==='Enter')$('eb').click();};
+    let drag=null;
+    og.addEventListener('pointerdown',e=>{if(zoomed)return;drag={x:svgPt(svg,e).x,o:off};og.setPointerCapture(e.pointerId);og.style.cursor='grabbing';});
+    og.addEventListener('pointermove',e=>{if(!drag)return;setOff(drag.o+(svgPt(svg,e).x-drag.x));});
+    og.addEventListener('pointerup',()=>{drag=null;og.style.cursor='grab';});
+    stage.querySelectorAll('.ctrl button[data-d]').forEach(b=>b.onclick=()=>{if(zoomed)return;let v=off+Number(b.dataset.d);setOff(Math.abs(v)<1.2&&Math.abs(Number(b.dataset.d))>1?0:v);});
+    $('zb').onclick=()=>{
+      zoomed=!zoomed;
+      if(zoomed){const c=off+o.len;svg.setAttribute('viewBox',(c-20)+' -1 40 26');svg.style.aspectRatio='40/26';$('rl').setAttribute('x1',c);$('rl').setAttribute('x2',c);$('rl').setAttribute('visibility','visible');$('zb').textContent='↩ Back to full view';}
+      else{svg.setAttribute('viewBox','-8 -1 218 '+VH);svg.style.aspectRatio='218/'+VH;$('rl').setAttribute('visibility','hidden');$('zb').textContent='🔍 Zoom in on the right end';}
+    };
+    function chk(){
+      const mm=parse($('mm').value),cm=parse($('cm').value),fb=$('fb');
+      if(!aligned){fb.innerHTML='<div class="fb bad">Line up the left edge with 0 first. Otherwise the reading is wrong.</div>';return;}
+      if(isNaN(mm)||isNaN(cm)){fb.innerHTML='<div class="fb bad">Fill in both boxes.</div>';return;}
+      const okmm=near(mm,o.len,1),okcm=near(cm,o.len/10,0.15);
+      if(okmm&&okcm){sc[k]=true;const d=Math.abs(est-o.len/10);
+        fb.innerHTML='<div class="fb good">Yes. '+fmt(o.len)+' mm = '+fmt(o.len/10)+' cm.</div><div class="small">You guessed '+fmt(est)+' cm. You were off by '+fmt(Math.round(d*10)/10)+' cm. Your estimating gets better every time.</div><div style="margin-top:10px"><button class="btn" id="nx2">'+(k+1<OBJ.length?'Next object →':'Finish rulers')+'</button></div>';
+        $('ck').disabled=true;$('nx2').onclick=()=>{k++;if(k<OBJ.length)obj();else end();};}
+      else if(okmm&&!okcm)fb.innerHTML='<div class="fb bad">Your millimeters are right. To get centimeters, divide by 10 (10 mm = 1 cm).</div>';
+      else if(!okmm&&okcm)fb.innerHTML='<div class="fb bad">Your centimeters look right. To get millimeters, multiply by 10.</div>';
+      else fb.innerHTML='<div class="fb bad">Not yet. Zoom in and count the small marks past the last whole centimeter. Each small mark is 1 mm.</div>';
+    }
+    $('ck').onclick=chk;$('cm').onkeydown=$('mm').onkeydown=e=>{if(e.key==='Enter')chk();};
+  }
+  function end(){stage.innerHTML='<div class="card"><h2>Ruler lab done ✓</h2><p>You lined up zero, read millimeters, and changed them to centimeters by dividing by 10.</p><div class="rule">Going from mm to cm: ÷ 10 &nbsp;·&nbsp; cm to mm: × 10</div></div>';fin();}
+  obj();
+}
+
+/* ============ STEP 3: pick the unit ============ */
+function s3(){
+  stage.innerHTML='<div class="card"><h2>Pick the sensible unit</h2><p class="small">Choose the unit that gives a number you can picture.</p><div id="qz"></div></div>';
+  const L=['millimeters (mm)','centimeters (cm)','meters (m)','kilometers (km)'],M=['grams (g)','kilograms (kg)','liters (L)','meters (m)'],V=['milliliters (mL)','liters (L)','grams (g)','kilograms (kg)'];
+  runQuiz($('qz'),[
+   {t:'mc',q:'The length of an <b>ant</b>',o:L,a:0,why:'Tiny, so millimeters.'},
+   {t:'mc',q:'The length of a <b>classroom</b>',o:L,a:2,why:'Too long for centimeters, too short for kilometers.'},
+   {t:'mc',q:'The distance to the <b>next town</b>',o:L,a:3,why:'Far, so kilometers.'},
+   {t:'mc',q:'The mass of a <b>paper clip</b>',o:M,a:0,why:'About 1 gram.'},
+   {t:'mc',q:'The mass of a <b>person</b>',o:M,a:1,why:'In grams it would be a huge number, so kilograms.'},
+   {t:'mc',q:'The water in a <b>bathtub</b>',o:V,a:1,why:'In milliliters it would be a huge number, so liters.'},
+   {t:'mc',q:'A spoonful of <b>cough medicine</b>',o:V,a:0,why:'A small amount of liquid, so milliliters.'},
+   {t:'mc',q:'The width of your <b>thumb</b>',o:L,a:1,why:'About 2 centimeters.'}
+  ],r=>{SC.units=r.filter(x=>x.ok).length+'/'+r.length;$('qz').innerHTML='<h2>Units: '+SC.units+'</h2><p>Rule of thumb: pick the unit that makes a number you can picture, not a huge or a tiny one.</p>';fin();});
+}
+
+/* ============ STEP 4: staircase ============ */
+function ladderSVG(fam,from,to){
+  const U={length:[['km',0],['m',1000],['cm',100],['mm',10]],mass:[['kg',0],['g',1000]],volume:[['L',0],['mL',1000]]}[fam];
+  const w=84,h=34,n=U.length;let s='<svg viewBox="0 0 '+(n*w+30)+' '+(n*h+34)+'" style="max-width:'+(fam==='length'?460:300)+'px;margin:0 auto">';
+  U.forEach((u,i)=>{const x=i*w,y=14+i*h,isF=u[0]===from,isT=u[0]===to;
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(n*h+20-y+14)+'" fill="'+(isF?'#17607A':(isT?'#2E7D4F':'#E3F0F4'))+'" stroke="#17607A" stroke-width="1.5"/>';
+    s+='<text x="'+(x+w/2)+'" y="'+(y+22)+'" text-anchor="middle" font-size="18" font-weight="700" fill="'+((isF||isT)?'#fff':'#0F4A5F')+'">'+u[0]+'</text>';
+    if(i>0)s+='<text x="'+(x+3)+'" y="'+(y-3)+'" font-size="11" font-weight="700" fill="#A8323A">↓ ×'+fmt(u[1])+'</text>';});
+  return s+'</svg>';
+}
+const DRILL=[
+ {fam:'length',v:4.5,f:'m',t:'cm',a:450},{fam:'length',v:250,f:'cm',t:'m',a:2.5},{fam:'length',v:3,f:'km',t:'m',a:3000},
+ {fam:'length',v:60,f:'mm',t:'cm',a:6},{fam:'length',v:1.2,f:'m',t:'mm',a:1200},{fam:'length',v:7000,f:'m',t:'km',a:7},
+ {fam:'mass',v:3,f:'kg',t:'g',a:3000},{fam:'mass',v:2500,f:'g',t:'kg',a:2.5},{fam:'mass',v:0.5,f:'kg',t:'g',a:500},
+ {fam:'volume',v:4,f:'L',t:'mL',a:4000},{fam:'volume',v:750,f:'mL',t:'L',a:0.75},{fam:'volume',v:2.5,f:'L',t:'mL',a:2500}
+];
+function s4(){
+  stage.innerHTML=`<div class="card"><h2>Slide the meter stick</h2><p class="small">Drag the slider. Watch the same length in four units. Find all three targets.</p>
+  <input type="range" id="sl" min="0" max="2000" step="1" value="500">
+  <div class="read"><div><b id="r_mm">500</b><span>millimeters</span></div><div><b id="r_cm">50</b><span>centimeters</span></div><div><b id="r_m">0.5</b><span>meters</span></div><div><b id="r_km">0.0005</b><span>kilometers</span></div></div>
+  <div class="svgbox" style="padding:10px"><div style="height:18px;background:#E3F0F4;border-radius:9px;position:relative;overflow:hidden"><div id="barx" style="height:100%;background:var(--teal);width:25%"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#0F4A5F"></div></div><div class="small" style="display:flex;justify-content:space-between"><span>0</span><span>1 m</span><span>2 m</span></div></div>
+  <div id="tk"><div class="task" data-t="10"><i>✓</i>Find <b>1 cm</b> (and see how many mm that is)</div><div class="task" data-t="1000"><i>✓</i>Find <b>1 m</b> (how many cm? how many mm?)</div><div class="task" data-t="1500"><i>✓</i>Find <b>1.5 m</b></div></div>
+  <div class="rule">Bigger unit → smaller number. Smaller unit → bigger number. Same length!</div></div>
+  <div class="card" id="dr" style="display:none"></div>`;
+  const sl=$('sl');
+  function upd(){const mm=Number(sl.value);$('r_mm').textContent=fmt(mm);$('r_cm').textContent=fmt(mm/10);$('r_m').textContent=fmt(mm/1000);$('r_km').textContent=fmt(mm/1e6);$('barx').style.width=(mm/20)+'%';
+    stage.querySelectorAll('.task').forEach(t=>{if(Number(t.dataset.t)===mm)t.classList.add('ok');});
+    if(!$('dr').dataset.on&&stage.querySelectorAll('.task.ok').length===3){$('dr').dataset.on=1;$('dr').style.display='block';drill();}}
+  sl.oninput=upd;upd();
+  function drill(){
+    const set=shuffle(DRILL).slice(0,8);let i=0,first=0;
+    function prob(){
+      if(i>=set.length){SC.drill=first+'/'+set.length;$('dr').innerHTML='<h2>Converting: '+SC.drill+' on the first try</h2><div class="rule">Going to a <b>smaller</b> unit → the number gets <b>bigger</b> → multiply.<br>Going to a <b>bigger</b> unit → the number gets <b>smaller</b> → divide.<br>It is just moving the decimal point.</div>';fin();return;}
+      const p=set[i];let tries=0;const bigger=p.a>p.v;
+      $('dr').innerHTML='<div class="small">Problem '+(i+1)+' of '+set.length+'</div><div class="qt">Change <b>'+fmt(p.v)+' '+p.f+'</b> into <b>'+p.t+'</b>.</div><div class="svgbox">'+ladderSVG(p.fam,p.f,p.t)+'</div><div id="st1"><p><b>First:</b> will the number get bigger or smaller?</p><button class="opt inline" data-b="1">Bigger</button><button class="opt inline" data-b="0">Smaller</button></div><div id="st2"></div><div id="pf"></div>';
+      $('dr').querySelectorAll('#st1 button').forEach(b=>b.onclick=()=>{
+        const pick=b.dataset.b==='1';
+        if(pick!==bigger){$('pf').innerHTML='<div class="fb bad">Think about the size of the unit. '+(bigger?p.t+' is smaller than '+p.f+', so it takes more of them. The number gets bigger.':p.t+' is bigger than '+p.f+', so it takes fewer of them. The number gets smaller.')+'</div>';return;}
+        $('st1').innerHTML='<div class="fb good">Yes, the number gets '+(bigger?'bigger':'smaller')+'.</div>';
+        $('pf').innerHTML='';$('st2').innerHTML='<p><b>Now</b> '+(bigger?'multiply':'divide')+'. Type the new number:</p><div class="row"><input class="num" id="ai" inputmode="decimal"><span class="small">'+p.t+'</span><button class="btn" id="ac">Check</button></div>';
+        $('ai').focus();
+        function chk(){const v=parse($('ai').value);if(isNaN(v))return;
+          if(near(v,p.a,1e-6)){if(tries===0)first++;const places=Math.round(Math.log10(Math.max(p.a,p.v)/Math.min(p.a,p.v)));
+            $('pf').innerHTML='<div class="fb good">Right: '+fmt(p.a)+' '+p.t+'.</div><div class="small">The decimal point moved '+places+' place'+(places>1?'s':'')+' to the '+(bigger?'right':'left')+'.</div><div style="margin-top:8px"><button class="btn" id="pn">'+(i+1<set.length?'Next →':'Finish')+'</button></div>';
+            $('ac').disabled=true;$('ai').disabled=true;$('pn').onclick=()=>{i++;prob();};}
+          else{tries++;$('pf').innerHTML=tries<2?'<div class="fb bad">Not quite. Look at the staircase: how many times does the number change by ×10, ×100 or ×1,000 between '+p.f+' and '+p.t+'? Try again.</div>':'<div class="fb bad">The answer is '+fmt(p.a)+' '+p.t+'. Type it in to continue.</div>';}}
+        $('ac').onclick=chk;$('ai').onkeydown=e=>{if(e.key==='Enter')chk();};
+      });
+    }
+    prob();
+  }
+}
+
+/* ============ STEP 5: cylinder ============ */
+function cylSVG(level,o){
+  o=o||{};const Y=v=>330-3*v,yl=Y(level);
+  let s='<svg viewBox="0 0 230 370" style="max-width:300px;margin:0 auto"><rect x="66" y="344" width="88" height="10" rx="3" fill="#8c98a3"/><rect x="80" y="22" width="60" height="320" rx="3" fill="#F4F8FA" stroke="#17607A" stroke-width="2"/>';
+  s+='<path d="M80 '+(yl-4)+' Q110 '+(yl+4)+' 140 '+(yl-4)+' L140 340 L80 340 Z" fill="#7db4cb" opacity=".75"/><path d="M80 '+(yl-4)+' Q110 '+(yl+4)+' 140 '+(yl-4)+'" fill="none" stroke="#2f7f9d" stroke-width="2"/>';
+  if(o.rock)s+='<polygon points="92,340 97,322 110,314 126,320 132,340" fill="#6c7882" stroke="#46525c"/>';
+  for(let v=0;v<=100;v++){const L=v%10===0?16:(v%5===0?11:6);s+='<line x1="80" y1="'+Y(v)+'" x2="'+(80-L)+'" y2="'+Y(v)+'" stroke="#1E2A24" stroke-width="'+(v%10===0?1.2:.8)+'"/>';
+    if(v%10===0)s+='<text x="58" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" font-weight="700" fill="#0F4A5F">'+v+'</text>';}
+  s+='<text x="104" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#0F4A5F">mL</text>';
+  if(o.eye)s+='<line x1="148" y1="'+yl+'" x2="222" y2="'+yl+'" stroke="#A8323A" stroke-width="1.5" stroke-dasharray="4 3"/><text x="224" y="'+(yl-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="#A8323A">eye level</text>';
+  return s+'</svg>';
+}
+function s5(){
+  stage.innerHTML='<div class="card"><h2>The graduated cylinder</h2><div class="rule">Read it at <b>eye level</b>. The water surface curves. Read the <b>bottom of the curve</b>. That curve is called the <b>meniscus</b>.</div><div id="cy"></div></div>';
+  const cy=$('cy');partA();
+  function partA(){
+    const target=rnd(30,85);let L=0;
+    cy.innerHTML='<h3>Part 1: pour exactly <b>'+target+' mL</b></h3><div class="svgbox" id="sv"></div><div class="ctrl"><button data-d="-10">−10</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="10">+10</button><button class="btn sm" id="ck" style="color:#fff;background:var(--teal);border:0">Check</button></div><div id="fb"></div>';
+    function draw(){$('sv').innerHTML=cylSVG(L,{eye:true});}draw();
+    cy.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{L=Math.max(0,Math.min(100,L+Number(b.dataset.d)));draw();});
+    $('ck').onclick=()=>{if(L===target){$('fb').innerHTML='<div class="fb good">Exactly '+target+' mL, with the bottom of the curve on the line.</div><button class="btn" id="go" style="margin-top:8px">Part 2: read the cylinder →</button>';$('go').onclick=partB;}
+      else $('fb').innerHTML='<div class="fb bad">The bottom of the curve is at '+L+' mL. You need '+target+'. '+(L<target?'Pour more.':'Pour less.')+'</div>';};
+  }
+  function partB(){
+    const vals=shuffle([13,24,37,46,58,63,72,85,91]).slice(0,3);let i=0,ok=0;
+    function q(){
+      if(i>=vals.length){SC.cyl=ok+'/3';partC();return;}
+      cy.innerHTML='<h3>Part 2: read the volume ('+(i+1)+' of 3)</h3><div class="svgbox">'+cylSVG(vals[i],{})+'</div><div class="row"><input class="num" id="ai" inputmode="decimal"><span class="small">mL</span><button class="btn" id="ac">Check</button></div><div id="fb"></div>';
+      $('ai').focus();
+      function chk(){const v=parse($('ai').value);if(isNaN(v))return;const good=near(v,vals[i],0.01);if(good)ok++;
+        $('ac').disabled=true;$('ai').disabled=true;
+        $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'">'+(good?'Right: ':'Not quite. The bottom of the curve is at ')+vals[i]+' mL.</div><button class="btn" id="nn" style="margin-top:8px">'+(i+1<vals.length?'Next →':'Part 3: the rock →')+'</button>';$('nn').onclick=()=>{i++;q();};}
+      $('ac').onclick=chk;$('ai').onkeydown=e=>{if(e.key==='Enter')chk();};
+    }q();
+  }
+  function partC(){
+    const V=[14,23,31,19][rnd(0,3)],before=50;
+    cy.innerHTML='<h3>Part 3: the volume of a rock</h3><p>A rock has an odd shape, so you cannot use a ruler. Use <b>water displacement</b>: the rock pushes water aside, and the water level rises by the rock\'s volume.</p><div class="svgbox" id="sv">'+cylSVG(before,{})+'</div><div id="a1"><div class="row"><span>Water before the rock:</span><input class="num" id="i1" inputmode="decimal" style="width:110px"><span class="small">mL</span><button class="btn" id="c1">Check</button></div></div><div id="a2"></div><div id="fb"></div>';
+    function c1(){const v=parse($('i1').value);if(isNaN(v))return;
+      if(!near(v,before,0.01)){$('fb').innerHTML='<div class="fb bad">Look at the bottom of the curve again.</div>';return;}
+      $('a1').innerHTML='<div class="fb good">Before: '+before+' mL.</div><button class="btn" id="dr" style="margin-top:8px">Drop the rock in</button>';$('fb').innerHTML='';
+      $('dr').onclick=()=>{$('sv').innerHTML=cylSVG(before+V,{rock:true});$('dr').disabled=true;
+        $('a2').innerHTML='<div class="row" style="margin-top:8px"><span>Water after:</span><input class="num" id="i2" inputmode="decimal" style="width:110px"><span class="small">mL</span></div><div class="row" style="margin-top:8px"><span>Volume of the rock = after − before =</span><input class="num" id="i3" inputmode="decimal" style="width:110px"><span class="small">mL</span><button class="btn" id="c2">Check</button></div>';
+        function c2(){const a=parse($('i2').value),b=parse($('i3').value);if(isNaN(a)||isNaN(b)){$('fb').innerHTML='<div class="fb bad">Fill in both boxes.</div>';return;}
+          if(near(a,before+V,0.01)&&near(b,V,0.01)){$('fb').innerHTML='<div class="fb good">The rock has a volume of '+V+' mL.</div><div class="rule">1 mL is the same as 1 cubic centimeter (cm³), so the rock is also '+V+' cm³. And 1 mL of water has a mass of about 1 gram.</div>';$('c2').disabled=true;fin();}
+          else if(!near(a,before+V,0.01))$('fb').innerHTML='<div class="fb bad">Read the new water level again. Bottom of the curve.</div>';
+          else $('fb').innerHTML='<div class="fb bad">Volume = '+a+' − '+before+'. Subtract the first reading from the second.</div>';}
+        $('c2').onclick=c2;$('i3').onkeydown=e=>{if(e.key==='Enter')c2();};$('i2').focus();};}
+    $('c1').onclick=c1;$('i1').onkeydown=e=>{if(e.key==='Enter')c1();};$('i1').focus();
+  }
+}
+
+/* ============ STEP 6: thermometer ============ */
+function thermSVG(T,showLabels){
+  const Y=t=>30+(110-t)*4;
+  let s='<svg id="ts" viewBox="0 0 250 570" style="max-width:260px;margin:0 auto;cursor:ns-resize"><rect x="108" y="18" width="30" height="506" rx="15" fill="#F4F8FA" stroke="#17607A" stroke-width="2"/><circle cx="123" cy="534" r="22" fill="#c0392b" stroke="#17607A" stroke-width="2"/>';
+  s+='<rect x="117" y="'+Y(T)+'" width="12" height="'+(534-Y(T))+'" fill="#c0392b"/>';
+  for(let t=-10;t<=110;t++){const L=t%10===0?18:(t%5===0?12:6);s+='<line x1="108" y1="'+Y(t)+'" x2="'+(108-L)+'" y2="'+Y(t)+'" stroke="#1E2A24" stroke-width="'+(t%10===0?1.3:.8)+'"/>';
+    if(t%10===0)s+='<text x="84" y="'+(Y(t)+4)+'" text-anchor="end" font-size="13" font-weight="700" fill="#0F4A5F">'+t+'</text>';}
+  s+='<text x="60" y="12" font-size="12" font-weight="700" fill="#0F4A5F">°C</text></svg>';
+  return s;
+}
+function s6(){
+  stage.innerHTML='<div class="card"><h2>The thermometer</h2><div class="rule">Read the <b>top of the red liquid</b> against the scale. Each small mark is 1 °C, each longer mark is 5 °C, and the numbers are every 10 °C.</div><div id="th"></div></div>';
+  const th=$('th');
+  const tasks=[{q:'Set it to the temperature where <b>pure water freezes</b>.',a:0},{q:'Set it to the temperature where <b>pure water boils</b>.',a:100},{q:'Set it to normal <b>body temperature</b>.',a:37},{q:'Set it to a comfortable <b>room temperature</b>.',a:20}];
+  let i=0,T=10;
+  function task(){
+    if(i>=tasks.length){reads();return;}
+    th.innerHTML='<h3>Part 1: set the thermometer ('+(i+1)+' of '+tasks.length+')</h3><p class="qt">'+tasks[i].q+'</p><div class="svgbox">'+thermSVG(T)+'</div><div class="ctrl"><button data-d="-5">−5</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="5">+5</button><button class="btn sm" id="ck" style="color:#fff;background:var(--teal);border:0">Check</button></div><div class="small">Tap or drag on the thermometer, or use the buttons.</div><div id="fb"></div>';
+    wire();
+    $('ck').onclick=()=>{if(near(T,tasks[i].a,1)){$('fb').innerHTML='<div class="fb good">Yes, '+tasks[i].a+' °C.</div><button class="btn" id="go" style="margin-top:8px">Next →</button>';$('go').onclick=()=>{i++;task();};}
+      else $('fb').innerHTML='<div class="fb bad">Look at the numbers on the left. Your liquid is between marks, but not at '+tasks[i].a+' °C yet.</div>';};
+  }
+  function wire(){
+    const svg=$('ts');function redraw(){th.querySelector('.svgbox').innerHTML=thermSVG(T);wire2();}
+    function set(t){T=Math.max(-10,Math.min(110,Math.round(t)));redraw();}
+    function wire2(){const s=$('ts');let dn=false;const f=e=>{const y=svgPt(s,e).y;set(110-(y-30)/4);};
+      s.onpointerdown=e=>{dn=true;s.setPointerCapture(e.pointerId);f(e);};s.onpointermove=e=>{if(dn)f(e);};s.onpointerup=()=>{dn=false;};}
+    th.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>set(T+Number(b.dataset.d)));wire2();
+  }
+  function reads(){
+    const vals=shuffle([4,12,26,33,58,67,81,94]).slice(0,3);let j=0,ok=0;
+    function q(){
+      if(j>=vals.length){SC.therm=ok+'/3';th.innerHTML='<h2>Thermometer done ✓</h2><div class="rule">Water freezes at 0 °C and boils at 100 °C. Body temperature is about 37 °C. A comfortable room is about 20 °C.</div>';fin();return;}
+      th.innerHTML='<h3>Part 2: read it ('+(j+1)+' of 3)</h3><div class="svgbox">'+thermSVG(vals[j])+'</div><div class="row"><input class="num" id="ai" inputmode="decimal"><span class="small">°C</span><button class="btn" id="ac">Check</button></div><div id="fb"></div>';
+      $('ai').focus();$('ts').style.cursor='default';
+      function chk(){const v=parse($('ai').value);if(isNaN(v))return;const good=near(v,vals[j],0.01);if(good)ok++;$('ac').disabled=true;$('ai').disabled=true;
+        $('fb').innerHTML='<div class="fb '+(good?'good':'bad')+'">'+(good?'Right: ':'Not quite. The top of the liquid is at ')+vals[j]+' °C.</div><button class="btn" id="nn" style="margin-top:8px">'+(j+1<vals.length?'Next →':'Finish')+'</button>';$('nn').onclick=()=>{j++;q();};}
+      $('ac').onclick=chk;$('ai').onkeydown=e=>{if(e.key==='Enter')chk();};
+    }q();
+  }
+  task();
+}
+
+/* ============ STEP 7: balance ============ */
+function balSVG(L,counts){
+  const R=counts[0]*1000+counts[1]*100+counts[2]*10+counts[3];
+  const diff=R-L;const a=diff===0?0:Math.sign(diff)*(3+11*Math.min(1,Math.abs(diff)/(0.5*L+1)));
+  const rad=a*Math.PI/180,px=200,py=60,len=140;
+  const lx=px-len*Math.cos(rad),ly=py-len*Math.sin(rad),rx=px+len*Math.cos(rad),ry=py+len*Math.sin(rad);
+  let s='<svg viewBox="0 0 400 300" style="max-width:520px;margin:0 auto"><polygon points="200,60 170,270 230,270" fill="#dbe5ec" stroke="#17607A" stroke-width="2"/><rect x="150" y="270" width="100" height="10" rx="3" fill="#8c98a3"/>';
+  s+='<line x1="'+lx+'" y1="'+ly+'" x2="'+rx+'" y2="'+ry+'" stroke="#0F4A5F" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="60" r="8" fill="#0F4A5F"/>';
+  function pan(x,y,inner){return '<line x1="'+x+'" y1="'+y+'" x2="'+(x-38)+'" y2="'+(y+58)+'" stroke="#55604F"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+38)+'" y2="'+(y+58)+'" stroke="#55604F"/><path d="M'+(x-48)+' '+(y+58)+' H'+(x+48)+' Q'+(x+40)+' '+(y+72)+' '+x+' '+(y+72)+' Q'+(x-40)+' '+(y+72)+' '+(x-48)+' '+(y+58)+' Z" fill="#E3F0F4" stroke="#17607A" stroke-width="2"/>'+inner;}
+  s+=pan(lx,ly,'<rect x="'+(lx-20)+'" y="'+(ly+18)+'" width="40" height="40" rx="8" fill="#6c7882"/><text x="'+lx+'" y="'+(ly+46)+'" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">?</text>');
+  const tok=[];[1000,100,10,1].forEach((v,i)=>{for(let c=0;c<counts[i];c++)tok.push(v);});
+  let t='';tok.forEach((v,idx)=>{const col=idx%5,row=Math.floor(idx/5),tx=rx-46+col*19,ty=ry+54-row*17-14;
+    t+='<rect x="'+tx+'" y="'+ty+'" width="18" height="15" rx="3" fill="'+(v===1000?'#0F4A5F':v===100?'#17607A':v===10?'#4f8aa0':'#8fb5c4')+'"/><text x="'+(tx+9)+'" y="'+(ty+11)+'" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">'+(v===1000?'1k':v)+'</text>';});
+  s+=pan(rx,ry,t);
+  return s+'</svg>';
+}
+function s7(){
+  stage.innerHTML='<div class="card"><h2>The balance</h2><p>A balance compares an unknown mass to known masses. Add weights to the right pan until the beam is level. Then the weights add up to the mystery mass. <b>You</b> add them up.</p><div id="bl"></div></div>';
+  const items=[{n:'A',m:36},{n:'B',m:128},{n:'C',m:1250}];let k=0;
+  function round(){
+    if(k>=items.length){$('bl').innerHTML='<h2>Balance done ✓</h2><div class="rule">1,000 g = 1 kg. So 1,250 g = 1.25 kg. A liter of water has a mass of about 1 kg.</div>';fin();return;}
+    const m=items[k].m,counts=[0,0,0,0];let bal=false;
+    $('bl').innerHTML='<h3>Mystery object '+items[k].n+'</h3><div class="svgbox" id="sv"></div><table class="t" id="wt"></table><div id="bm" class="fb"></div><div id="ans"></div>';
+    const vs=[1000,100,10,1];
+    function draw(){$('sv').innerHTML=balSVG(m,counts);const R=counts[0]*1000+counts[1]*100+counts[2]*10+counts[3];bal=R===m;
+      $('wt').innerHTML='<tr><th>Weight</th><th>How many</th><th></th></tr>'+vs.map((v,i)=>'<tr><td>'+fmt(v)+' g</td><td><b>'+counts[i]+'</b></td><td><button class="btn sm alt" data-i="'+i+'" data-d="-1">−</button> <button class="btn sm" data-i="'+i+'" data-d="1">+</button></td></tr>').join('');
+      $('wt').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);counts[i]=Math.max(0,Math.min(12,counts[i]+Number(b.dataset.d)));draw();});
+      $('bm').className='fb '+(bal?'good':'note');$('bm').textContent=bal?'Balanced! The beam is level.':(R===0?'Add weights to the right pan.':(R<m?'The mystery object is heavier. Add more weight.':'Too much weight. Take some off.'));
+      if(bal&&!$('ans').firstChild){$('ans').innerHTML='<div class="row" style="margin-top:8px"><span>Mass of object '+items[k].n+':</span><input class="num" id="g" inputmode="decimal" style="width:120px"><span class="small">g</span>'+(m>=1000?' <b>=</b> <input class="num" id="kg" inputmode="decimal" style="width:110px"><span class="small">kg</span>':'')+'<button class="btn" id="ac">Check</button></div><div id="fb"></div>';
+        function chk(){const g=parse($('g').value),kg=m>=1000?parse($('kg').value):0;if(isNaN(g)||(m>=1000&&isNaN(kg)))return;
+          if(near(g,m,0.01)&&(m<1000||near(kg,m/1000,0.001))){$('fb').innerHTML='<div class="fb good">Yes. '+fmt(m)+' g'+(m>=1000?' = '+fmt(m/1000)+' kg':'')+'.</div><button class="btn" id="nn" style="margin-top:8px">'+(k+1<items.length?'Next object →':'Finish')+'</button>';$('ac').disabled=true;$('nn').onclick=()=>{k++;round();};}
+          else $('fb').innerHTML='<div class="fb bad">Add up the weights on the pan.'+(m>=1000?' Then divide the grams by 1,000 to get kilograms.':'')+'</div>';}
+        $('ac').onclick=chk;$('g').onkeydown=e=>{if(e.key==='Enter')chk();};}
+      if(!bal&&$('ans').firstChild&&!$('ac').disabled)$('ans').innerHTML='';}
+    draw();
+  }
+  round();
+}
+
+/* ============ STEP 8: lab check ============ */
+function s8(){
+  stage.innerHTML='<div class="card"><h2>Lab check</h2><p class="small">10 questions. One try each. Type the numbers.</p><div id="qz"></div></div>';
+  runQuiz($('qz'),[
+   {t:'mc',q:'Which unit is best for the length of a <b>school bus</b>?',o:['millimeters','centimeters','meters','kilometers'],a:2},
+   {t:'num',q:'<b>7 km</b> = how many meters?',a:7000,unit:'m'},
+   {t:'num',q:'<b>250 cm</b> = how many meters?',a:2.5,unit:'m'},
+   {t:'num',q:'<b>3.2 kg</b> = how many grams?',a:3200,unit:'g'},
+   {t:'num',q:'<b>4,500 mL</b> = how many liters?',a:4.5,unit:'L'},
+   {t:'mc',q:'How do you read the volume in a graduated cylinder?',o:['From above, at the top of the curve','At eye level, at the bottom of the curve','From below, at the edge of the cup','Any way, it does not matter'],a:1},
+   {t:'num',q:'A rock is lowered into a cylinder. The water goes from <b>40 mL</b> to <b>56 mL</b>. What is the rock\'s volume?',a:16,unit:'mL'},
+   {t:'mc',q:'1 mL of water has a mass of about:',o:['1 gram','1 kilogram','10 grams','1 liter'],a:0},
+   {t:'mc',q:'Pure water boils at ___ on the Celsius scale.',o:['0 degrees','37 degrees','100 degrees','212 degrees'],a:2},
+   {t:'ex',q:'Change <b>6.4 meters</b> into centimeters. Tell whether the number gets bigger or smaller, and why. Then give the answer.',m:'Centimeters are smaller than meters, so it takes more of them and the number gets bigger. There are 100 cm in 1 m, so multiply by 100 (move the decimal point 2 places to the right). 6.4 m = 640 cm.'}
+  ],r=>{SC.lab=r;const auto=r.filter(x=>!x.ex),good=auto.filter(x=>x.ok).length;SC.labScore=good+' of '+auto.length;
+    $('qz').innerHTML='<h2>Lab check: '+SC.labScore+' on the auto-scored questions</h2><p>The last question is explain-it. Mom reads it next.</p>';fin();});
+}
+
+/* ============ STEP 9: summary ============ */
+function s9(){
+  const r=SC.lab||[];const ex=r.find(x=>x.ex);const miss=r.filter(x=>!x.ex&&!x.ok);
+  stage.innerHTML='<div class="card"><h1>Metric Lab complete</h1>'
+   +'<table class="t"><tr><th>Part</th><th>Result</th></tr>'
+   +'<tr><td>Prefix roots quiz</td><td>'+(SC.roots||'-')+'</td></tr><tr><td>Sensible units</td><td>'+(SC.units||'-')+'</td></tr><tr><td>Converting (first try)</td><td>'+(SC.drill||'-')+'</td></tr><tr><td>Cylinder readings</td><td>'+(SC.cyl||'-')+'</td></tr><tr><td>Thermometer readings</td><td>'+(SC.therm||'-')+'</td></tr><tr><td><b>Lab check</b></td><td><b>'+(SC.labScore||'-')+'</b></td></tr></table>'
+   +(miss.length?'<h3>Missed on the lab check</h3>'+miss.map(m=>'<div class="ex">'+m.q+'<br><b>Answer:</b> '+esc(m.ans)+' &nbsp;<span class="small">(you wrote '+esc(m.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+   +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+   +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out. Next: the hands-on rock measurement from the lesson, the four practice sets, and the test-out when he is ready.</p>'
+   +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/2">Back to the lesson</a> <button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
+}
+
+const STEPS=[{t:'Measure it',f:s0},{t:'Prefix roots',f:s1},{t:'Ruler lab',f:s2},{t:'Pick the unit',f:s3},{t:'Staircase',f:s4},{t:'Cylinder',f:s5},{t:'Thermometer',f:s6},{t:'Balance',f:s7},{t:'Lab check',f:s8},{t:'Done',f:s9}];
+go(0);
+</script>
+</body>
+</html>
