@@ -303,17 +303,18 @@ const DRILL=[
 ];
 function s4(){
   stage.innerHTML=`<div class="card"><h2>Slide the meter stick</h2><p class="small">Drag the slider. Watch the same length in four units. Find all three targets.</p>
-  <input type="range" id="sl" min="0" max="2000" step="1" value="500">
+  <input type="range" id="sl" min="0" max="2000" step="10" value="500">
+  <div class="row" style="justify-content:center;gap:10px;margin:2px 0 6px"><button class="btn" id="slm" aria-label="smaller by 1 cm">− 1 cm</button><button class="btn" id="slp" aria-label="bigger by 1 cm">+ 1 cm</button></div>
   <div class="read"><div><b id="r_mm">500</b><span>millimeters</span></div><div><b id="r_cm">50</b><span>centimeters</span></div><div><b id="r_m">0.5</b><span>meters</span></div><div><b id="r_km">0.0005</b><span>kilometers</span></div></div>
   <div class="svgbox" style="padding:10px"><div style="height:18px;background:#E3F0F4;border-radius:9px;position:relative;overflow:hidden"><div id="barx" style="height:100%;background:var(--teal);width:25%"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#0F4A5F"></div></div><div class="small" style="display:flex;justify-content:space-between"><span>0</span><span>1 m</span><span>2 m</span></div></div>
   <div id="tk"><div class="task" data-t="10"><i>✓</i>Find <b>1 cm</b> (and see how many mm that is)</div><div class="task" data-t="1000"><i>✓</i>Find <b>1 m</b> (how many cm? how many mm?)</div><div class="task" data-t="1500"><i>✓</i>Find <b>1.5 m</b></div></div>
   <div class="rule">Bigger unit → smaller number. Smaller unit → bigger number. Same length!</div></div>
   <div class="card" id="dr" style="display:none"></div>`;
   const sl=$('sl');
-  function upd(){const mm=Number(sl.value);$('r_mm').textContent=fmt(mm);$('r_cm').textContent=fmt(mm/10);$('r_m').textContent=fmt(mm/1000);$('r_km').textContent=fmt(mm/1e6);$('barx').style.width=(mm/20)+'%';
+  function upd(){[10,1000,1500].forEach(g=>{if(Math.abs(Number(sl.value)-g)<=20)sl.value=g;});const mm=Number(sl.value);$('r_mm').textContent=fmt(mm);$('r_cm').textContent=fmt(mm/10);$('r_m').textContent=fmt(mm/1000);$('r_km').textContent=fmt(mm/1e6);$('barx').style.width=(mm/20)+'%';
     stage.querySelectorAll('.task').forEach(t=>{if(Number(t.dataset.t)===mm)t.classList.add('ok');});
     if(!$('dr').dataset.on&&stage.querySelectorAll('.task.ok').length===3){$('dr').dataset.on=1;$('dr').style.display='block';drill();}}
-  sl.oninput=upd;upd();
+  sl.oninput=upd;$('slm').onclick=()=>{sl.value=Math.max(0,Number(sl.value)-10);upd();};$('slp').onclick=()=>{sl.value=Math.min(2000,Number(sl.value)+10);upd();};upd();
   function drill(){
     const set=shuffle(DRILL).slice(0,8);let i=0,first=0;
     function prob(){
