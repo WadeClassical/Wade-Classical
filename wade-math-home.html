@@ -317,8 +317,10 @@ function safeUrl(u){u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.te
 function linkLabel(u){if(/youtu\.?be/i.test(u))return '▶ Watch video';if(/\.pdf(\?|$)/i.test(u))return '📄 Open PDF';return '🔗 Open link';}
 function entries(o){return o?Object.keys(o).map(k=>Object.assign({id:k},o[k])):[];}
 function weekStatus(kid,n){return getIn('progress/'+kid+'/w'+n)||'';}
+/* a focus week can be scheduled for a later start day: until then the old week stays current */
+function curWeek(kid){const pd=getIn('pending/'+kid);if(pd&&pd.n&&pd.start&&pd.start<=todayKey())return pd.n;return getIn('current/'+kid);}
 function suggested(kid){
-  const cur=getIn('current/'+kid);
+  const cur=curWeek(kid);
   const ws=KIDS[kid].weeks;
   if(cur&&weekStatus(kid,cur)!=='mastered')return cur;
   for(const w of ws){const st=weekStatus(kid,w[0]);if(st!=='mastered'&&st!=='skipped')return w[0];}
@@ -381,7 +383,7 @@ function toggleDone(kid,id){
 function toggleFactsToday(kid){const k='facts/'+kid+'/log/'+todayKey();put(k,getIn(k)?null:true);}
 function dismissMsg(kid,id){put('inbox/'+kid+'/'+id+'/seen',true);}
 function focusSegs(kid){
-  const s=entries(getIn('focus/'+kid));const cur=getIn('current/'+kid);
+  const s=entries(getIn('focus/'+kid));const cur=curWeek(kid);
   /* a focus week set before focus dates existed still gets labelled, starting this Monday */
   if(cur&&weekStatus(kid,cur)!=='mastered'&&weekStatus(kid,cur)!=='skipped'&&!s.some(x=>x.n===cur&&!x.end))s.push({id:'cur'+cur,n:cur,start:dkey(mondayOf(new Date()))});
   return s;
@@ -398,6 +400,8 @@ function startFocus(kid,n){
     const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
     put('focus/'+kid+'/'+id,{n:n,start:start});
   }
+  if(start>todayKey()){put('pending/'+kid,{n:n,start:start});toast('Week '+n+' will start '+fmtDay(parseKey(start))+'. Until then '+KIDS[kid].name+' stays on the current week.');return;}
+  put('pending/'+kid,null);
   setWeek(kid,n,'current');
 }
 function focusFor(kid,k){
@@ -1629,7 +1633,7 @@ function planAheadView(){
 /* ---------- I can gaps (what to teach) ---------- */
 function planGap(kid,n,i){const t=canList(kid,n)[i]||'';sel[kid]=n;ldSync(kid,n);LD.title=t;go('#/mom/ladder/'+kid);}
 function gapsView(kid){
-  const K=KIDS[kid];const cur=getIn('current/'+kid);
+  const K=KIDS[kid];const cur=curWeek(kid);
   const wk=K.weeks.map(w=>w[0]).filter(n=>{const st=weekStatus(kid,n);if(st==='mastered'||st==='skipped')return false;
     return n===cur||!!stageOf(kid,n)||!!getIn('can/'+kid+'/w'+n)||assignList(kid).some(a=>a.week===n);});
   let h='<div class="card '+K.cls+'" style="border-top:6px solid var(--kc);margin-top:14px"><h3 style="font-size:22px">Still to teach · '+esc(K.name)+'</h3><div class="small muted" style="margin:2px 0 6px">Every "I can" not checked yet, for the focus week and any week in progress. Tap Plan a lesson to put it on a day.</div>';
@@ -1721,6 +1725,7 @@ function ladderView(kid){
     +pathCard(kid,n,true)
     +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">'
     +'<span class="small muted" style="align-self:center">Starting</span><input type="date" id="fd'+kid+'" value="'+todayKey()+'" style="width:auto;padding:6px 8px"><button class="btn sm k" onclick="startFocus(\''+kid+'\','+n+')">Make this week\'s focus</button>'
+    +(function(){const pd=getIn('pending/'+kid);return pd&&pd.n===n&&pd.start>todayKey()?'<span class="small" style="align-self:center;color:var(--forest);font-weight:600">Starts '+fmtDay(parseKey(pd.start))+'</span>':'';})()
     +'<button class="btn sm ok" onclick="setWeek(\''+kid+'\','+n+',\'mastered\')">Mark mastered</button>'
     +'<button class="btn sm warn" onclick="setWeek(\''+kid+'\','+n+',\'skipped\')">Skip for now</button>'
     +(st?'<button class="btn sm alt" onclick="setWeek(\''+kid+'\','+n+',\'\')">Reopen</button>':'')
@@ -1803,7 +1808,7 @@ function planView(){
 function fillWeeks(kid){
   const sl=document.getElementById('pw'),nt=document.getElementById('pwn');if(!sl)return;
   if(kid==='both'){sl.innerHTML='<option value="">Pick one child to choose a ladder week</option>';sl.disabled=true;if(nt)nt.textContent='Ryder and Hadley are on different weeks, so choose one child first.';return;}
-  sl.disabled=false;const K=KIDS[kid],cur=getIn('current/'+kid);
+  sl.disabled=false;const K=KIDS[kid],cur=curWeek(kid);
   let o='<option value="">None (just a day on their list)</option>';
   K.weeks.forEach(w=>{const n=w[0],st=weekStatus(kid,n);if(st==='mastered'||st==='skipped')return;
     o+='<option value="'+n+'">Week '+n+' · '+esc(w[1])+(n===cur?' (this week)':'')+(lessonList(kid,n).length?' · lesson built':'')+'</option>';});
