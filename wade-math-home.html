@@ -338,7 +338,14 @@ function nextAfter(kid,cur){
 function weekObj(kid,n){return KIDS[kid].weeks.find(w=>w[0]===n);}
 function masteredCount(kid){return KIDS[kid].weeks.filter(w=>weekStatus(kid,w[0])==='mastered').length;}
 function factsStage(kid){const sp=KIDS[kid].spine;for(let i=0;i<sp.length;i++){if(!getIn('facts/'+kid+'/done/'+sp[i][0]))return i;}return -1;}
-function assignList(kid){return entries(getIn('assign/'+kid));}
+/* a test-out or quiz that was opened again by accident for a week that is already mastered shows as finished, not open */
+function staleTest(kid,a){
+  if(a.done)return false;
+  if(a.quiz&&typeof weekStatus==='function'&&weekStatus(kid,a.quiz)==='mastered')return true;
+  if(a.sciq&&typeof sciSt==='function'&&sciSt(kid,a.sciq)==='mastered')return true;
+  return false;
+}
+function assignList(kid){return entries(getIn('assign/'+kid)).map(a=>staleTest(kid,a)?Object.assign({},a,{done:true,title:a.title+' · already passed',grade:a.grade&&a.grade!=='redo'&&a.grade!=='needs'?a.grade:'got'}):a);}
 function dayTxt(a){return a.date?fmtDay(parseKey(a.date)):'No day yet';}
 function schedUn(kid,id){
   const el=document.getElementById('su'+kid+id);const v=el&&el.value;if(!v){toast('Pick a day first');return;}
@@ -545,6 +552,7 @@ function ansText(q){
 }
 function giveQuiz(kid,n,kind){
   kind=kind||'test';
+  if(weekStatus(kid,n)==='mastered'){toast('Week '+n+' is already mastered, so there is nothing to give');return;}
   const dup=assignList(kid).some(a=>a.quiz===n&&(a.qk||'test')===kind&&!a.done);
   if(dup){toast('That is already on '+KIDS[kid].name+'\'s list');return;}
   const w=weekObj(kid,n);
