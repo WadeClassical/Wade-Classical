@@ -139,6 +139,32 @@ details ul{margin:6px 0 6px 20px}
 .bnd .hl{fill:var(--butter);stroke:var(--butter-d);stroke-width:5}
 .tri{display:flex;gap:8px;justify-content:center;margin:8px 0}
 .tri button{font-family:inherit;font-weight:700;font-size:20px;padding:10px 14px;border-radius:16px;border:4px solid var(--mint);background:#fff;color:var(--ink);cursor:pointer}
+/* ===== stacked subtraction ===== */
+.st{display:grid;grid-template-columns:76px 92px 92px;justify-content:center;font-weight:700;font-size:54px;line-height:1;margin:8px auto;color:var(--ink)}
+.st .hd{font-size:14px;font-weight:600;color:var(--soft);text-align:center;height:20px}
+.st .c{position:relative;height:78px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+.st .c.hl{background:#F1EAFF}
+.st .c.sign{color:var(--pink-d)}
+.st .c.sm{font-size:15px;font-weight:600;color:var(--soft)}
+.st .rule{grid-column:1/4;height:6px;background:var(--ink);border-radius:3px;margin:4px 0}
+.st .nw{position:absolute;top:-2px;left:8px;font-size:30px;color:var(--pink-d);animation:pop .4s}
+.st s{color:var(--soft);text-decoration-thickness:5px;text-decoration-color:var(--pink-d);opacity:.7}
+.st .tap{cursor:pointer;background:#FFF0F7;outline:4px dashed var(--pink);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.st input{width:74px;height:68px;text-align:center;font-family:inherit;font-weight:700;font-size:42px;border-radius:18px;border:4px solid var(--sky);background:#F3FAFF;color:var(--ink)}
+.st input:focus{outline:0;border-color:var(--sky-d);background:#E3F4FF}
+.st input.sc{width:54px;height:40px;font-size:22px;border-radius:12px;border:3px dashed var(--lav);background:#fff;color:var(--lav-d)}
+.st .ok{color:var(--ok)}
+.tr{display:flex;gap:10px;margin:10px 0}
+.tc{flex:1;min-width:0;border:3px dashed var(--lav);border-radius:20px;padding:6px 6px 8px;background:#FBF8FF}
+.tc:first-child{border-color:var(--mint);background:#F2FCF8}
+.tl{font-size:14px;font-weight:600;color:var(--soft);text-align:center}
+.tw{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:flex-end;min-height:50px;margin-top:4px}
+.it2{position:relative;line-height:0}
+.it2.tk{opacity:.3}
+.it2.tk::after{content:"\2715";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#E0586E;line-height:1}
+.it2.new{background:#E7FBF2;outline:3px solid var(--mint);border-radius:12px;animation:pop .4s}
+@media(max-width:520px){.st{grid-template-columns:60px 78px 78px;font-size:46px}.st input{width:62px}}
 </style>
 </head>
 <body>
@@ -249,104 +275,173 @@ function rDoneGeneric(badge,title,msgs,showMom,again){
    +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
 }
 
-const SUBS=[{a:67,b:24},{a:52,b:27},{a:83,b:46},{a:71,b:35},{a:90,b:48},{a:64,b:29}];
+const SUBS=[[67,24],[83,46],[75,41],[71,35],[90,48],[64,29]].map(p=>({a:p[0],b:p[1]}));
 const WORDS=[
  {t:'The shop had 82 squishies. Hadley sold 37 of them. How many are left?',a:82,b:37},
  {t:'A shelf has 65 squishies. 28 of them are blue. How many are NOT blue?',a:65,b:28}
 ];
-const EXPL=[
- {t:'Mochi wants to do 52 − 27. There are only 2 singles, but she must take away 7. What can she do?',o:['Take away 2 instead','Unpack 1 bag into 10 singles','Swap the numbers'],c:1,why:'Unpacking 1 bag gives 10 more singles. Now there are 12 singles, and 7 can come off.'},
- {t:'Which subtraction needs an unpacked bag?',o:['78 − 35','64 − 29','86 − 52'],c:1,why:'In 64 − 29 there are only 4 singles but 9 to take away, so a bag must be unpacked.'}
-];
-const STEPS=[{k:'welcome'},{k:'teach'},{k:'sub',i:0},{k:'sub',i:1},{k:'sub',i:2},{k:'sub',i:3},{k:'sub',i:4},{k:'sub',i:5},{k:'expl',i:0},{k:'expl',i:1},{k:'word',i:0},{k:'word',i:1},{k:'done'}];
-const GRADED=SUBS.length+EXPL.length+WORDS.length;
-function hint(a,b){
-  if(ones(a)>=ones(b))return 'Take away the singles first: '+ones(a)+' − '+ones(b)+' = '+(ones(a)-ones(b))+'. Then the bags: '+tens(a)+' − '+tens(b)+' = '+(tens(a)-tens(b))+'.';
-  return 'Not enough singles. Unpack 1 bag: '+ones(a)+' singles + 10 = '+(ones(a)+10)+' singles. Take away '+ones(b)+' to leave '+(ones(a)+10-ones(b))+'. Now there are '+(tens(a)-1)+' bags. Take away '+tens(b)+' bags to leave '+(tens(a)-1-tens(b))+'.';
-}
-let M=null;
-function mInit(a,b,prac){M={a:a,b:b,prac:!!prac,items:[],unp:0};for(let i=0;i<tens(a);i++)M.items.push({t:'b',x:0});for(let i=0;i<ones(a);i++)M.items.push({t:'o',x:0});}
-function mTake(i){M.items[i].x=M.items[i].x?0:1;mDraw();}
-function mUnpack(){const k=M.items.findIndex(it=>it.t==='b'&&!it.x);if(k<0)return;M.items.splice(k,1);for(let j=0;j<10;j++)M.items.push({t:'o',x:0,n:1});M.unp++;mDraw();}
-function mReset(){mInit(M.a,M.b,M.prac);mDraw();}
-function mDraw(){
-  const a=M.a,b=M.b;let tk=0,tkB=0,tkO=0,lB=0,lO=0;
-  M.items.forEach(it=>{if(it.x){tk+=it.t==='b'?10:1;if(it.t==='b')tkB++;else tkO++;}else{if(it.t==='b')lB++;else lO++;}});
-  let h='';M.items.forEach((it,i)=>{h+='<button class="it'+(it.x?' tk':'')+(it.n?' nw':'')+'" onclick="mTake('+i+')" aria-label="'+(it.t==='b'?'bag of 10':'one squishy')+'">'+(it.t==='b'?bag(36):blob(COLORS[i%6],20))+'</button>';});
-  $('mt').innerHTML=h;
-  $('ms').innerHTML='<span>Taken away: '+tk+' of '+b+'</span><span>Left: '+lB+' bag'+(lB===1?'':'s')+' and '+lO+' single'+(lO===1?'':'s')+'</span>';
-  const needO=ones(b)-tkO,needB=tens(b)-tkB;let msg;
-  if(tk>b)msg='That is more than '+b+'. Tap one to put it back.';
-  else if(tk===b)msg=M.prac?'You took away '+b+'. How many are left? Count the bags and singles, then type your answer.':'You took away '+b+'. What is left? <b>'+lB+' bags and '+lO+' singles = '+(lB*10+lO)+'</b>.';
-  else if(needO>0&&lO<needO)msg='You need to take away '+needO+' more single'+(needO===1?'':'s')+', but only '+lO+' are left. Tap <b>Unpack a bag</b> to get 10 more singles.';
-  else if(needO>0)msg='Take away the singles first. Tap '+needO+' more single'+(needO===1?'':'s')+'.';
-  else if(needB>0)msg='Now tap '+needB+' bag'+(needB===1?'':'s')+' to take away.';
-  else msg='Look at what is left.';
-  $('mm').innerHTML=mochi(msg);
-  $('up').disabled=lB===0;
-}
-function manipHTML(a,b){return '<div class="eq">'+a+' − '+b+' = ?</div><div class="tray"><div class="stack" id="mt"></div></div><div class="mstat" id="ms"></div><div id="mm"></div><div class="sbtns"><button class="btn sky" id="up" onclick="mUnpack()">📦 Unpack a bag</button><button class="btn lav" onclick="mReset()">Start over</button></div>';}
+const SORT=[{a:64,b:29},{a:78,b:35},{a:90,b:38},{a:86,b:52}];
+const WATCH=[[78,35],[52,27]];
+const GUIDE=[[63,18],[41,26],[85,32]];
+const ADDS=[{a:52,b:27},{a:63,b:18}];
+const STEPS=[{k:'welcome'},{k:'watch',i:0},{k:'watch',i:1},{k:'guide',i:0},{k:'guide',i:1},{k:'guide',i:2},
+ {k:'sort',i:0},{k:'sort',i:1},{k:'sort',i:2},{k:'sort',i:3},
+ {k:'sub',i:0},{k:'sub',i:1},{k:'sub',i:2},{k:'sub',i:3},{k:'sub',i:4},{k:'sub',i:5},
+ {k:'chk',i:0},{k:'chk',i:1},{k:'word',i:0},{k:'word',i:1},{k:'done'}];
+const GRADED=SORT.length+SUBS.length+ADDS.length+WORDS.length;
 
-function tSet(a,b){mInit(a,b);$('tv').innerHTML=manipHTML(a,b);mDraw();[].slice.call(document.querySelectorAll('[data-p]')).forEach(x=>x.className=(x.dataset.p===a+'-'+b?'on':''));}
+/* ===== the stacked problem ===== */
+let P=null;
+function newP(top,bot,mode,op){P={a:top,b:bot,op:op||'-',mode:mode,bor:false,oDone:false,tDone:false,oAns:'',tAns:'',st:'ask',tries:0,note:''};return P;}
+function stackHTML(P,o){
+  o=o||{};
+  const a=P.a,b=P.b,ta=tens(a),oa=ones(a),tb=tens(b),ob=ones(b),sub=P.op==='-';
+  let tT=''+ta,tO=''+oa;
+  if(sub&&P.bor){tT='<span class="nw">'+(ta-1)+'</span><s>'+ta+'</s>';tO='<span class="nw">1</span>'+oa;}
+  const hl=c=>o.hl===c?' hl':'';
+  let h='<div class="st"><div class="hd"></div><div class="hd">tens</div><div class="hd">ones</div>';
+  if(o.scratch)h+='<div class="c sm">'+(sub?'borrow':'carry')+'</div><div class="c"><input class="sc" id="sct" maxlength="2" inputmode="numeric" aria-label="scratch box over the tens"></div><div class="c"><input class="sc" id="sco" maxlength="2" inputmode="numeric" aria-label="scratch box over the ones"></div>';
+  h+='<div class="c"></div><div class="c'+hl('t')+(o.tapTens?' tap':'')+'"'+(o.tapTens?' onclick="doBorrow()" role="button" aria-label="Borrow from the tens"':'')+'>'+tT+'</div><div class="c'+hl('o')+'">'+tO+'</div>';
+  h+='<div class="c sign">'+(sub?'−':'+')+'</div><div class="c'+hl('t')+'">'+tb+'</div><div class="c'+hl('o')+'">'+ob+'</div>';
+  h+='<div class="rule"></div><div class="c"></div>';
+  h+=o.inT?'<div class="c"><input id="ai_t" maxlength="1" inputmode="numeric" aria-label="tens answer"></div>':'<div class="c ok'+hl('t')+'">'+(P.tDone?P.tAns:'')+'</div>';
+  h+=o.inO?'<div class="c"><input id="ai_o" maxlength="1" inputmode="numeric" aria-label="ones answer"></div>':'<div class="c ok'+hl('o')+'">'+(P.oDone?P.oAns:'')+'</div>';
+  return h+'</div>';
+}
+function trayHTML(P){
+  const ta=tens(P.a),oa=ones(P.a),tb=tens(P.b),ob=ones(P.b);
+  const bags=ta-(P.bor?1:0),sing=oa+(P.bor?10:0);
+  let h='<div class="tr"><div class="tc"><div class="tl">Bags (tens)</div><div class="tw">';
+  for(let i=0;i<bags;i++)h+='<span class="it2'+(P.tDone&&i>=bags-tb?' tk':'')+'">'+bag(40)+'</span>';
+  h+='</div></div><div class="tc"><div class="tl">Singles (ones)</div><div class="tw">';
+  for(let i=0;i<sing;i++)h+='<span class="it2'+(P.bor&&i>=oa?' new':'')+(P.oDone&&i>=sing-ob?' tk':'')+'">'+blob(COLORS[i%6],24)+'</span>';
+  return h+'</div></div></div>';
+}
+function hint2(a,b){
+  const ta=tens(a),oa=ones(a),tb=tens(b),ob=ones(b);
+  if(oa>=ob)return 'Ones first: '+oa+' − '+ob+' = '+(oa-ob)+'. Then the tens: '+ta+' − '+tb+' = '+(ta-tb)+'.';
+  return 'Ones first: '+oa+' is less than '+ob+', so borrow! The '+ta+' in the tens becomes '+(ta-1)+', and the ones become '+(oa+10)+'. Then '+(oa+10)+' − '+ob+' = '+(oa+10-ob)+'. Tens: '+(ta-1)+' − '+tb+' = '+(ta-1-tb)+'.';
+}
+function hintAdd(a,b){
+  const ta=tens(a),oa=ones(a),tb=tens(b),ob=ones(b),s=oa+ob;
+  return 'Ones first: '+oa+' + '+ob+' = '+s+'. '+(s>=10?'Write '+(s%10)+' and carry 1 to the tens. ':'Write '+s+'. ')+'Tens: '+ta+' + '+tb+(s>=10?' + 1':'')+' = '+(ta+tb+(s>=10?1:0))+'.';
+}
+
+/* ===== guided / watch machine ===== */
+function btn(label,fn,cls){return '<button class="btn '+(cls||'sky')+'" onclick="'+fn+'">'+label+'</button>';}
+function gDraw(){
+  const a=P.a,b=P.b,ta=tens(a),oa=ones(a),tb=tens(b),ob=ones(b),watch=P.mode==='watch',need=oa<ob;
+  const O=oa+(P.bor?10:0),T=ta-(P.bor?1:0);
+  let msg='',ctl='',o={};
+  if(P.st==='ask'){o.hl='o';
+    if(watch){msg=need?'Start with the ones. We have <b>'+oa+'</b> singles and need to take away <b>'+ob+'</b>. We cannot take '+ob+' from '+oa+'. Not enough!':'Start with the ones. We have <b>'+oa+'</b> singles and take away <b>'+ob+'</b>. There are enough singles, so no borrowing is needed.';ctl=btn('Next','gNext()');}
+    else{msg='Look at the ones column. Can we take away <b>'+ob+'</b> from <b>'+oa+'</b>?';ctl='<div class="sbtns">'+btn('Yes, enough','gAsk(1)','mint')+btn('No, not enough','gAsk(0)','lav')+'</div>';}}
+  else if(P.st==='borrow'){o.hl='t';o.tapTens=true;msg='Not enough singles, so we <b>borrow</b>! Take 1 bag from the tens and open it. Tap the tens digit, or tap the button.';ctl=btn('📦 Borrow 1 ten','doBorrow()','sky');}
+  else if(P.st==='borrowed'){o.hl='o';msg='We borrowed! The tens went from '+ta+' down to <b>'+T+'</b>. The ones went from '+oa+' up to <b>'+O+'</b> because the bag opened into 10 singles. Now there are enough.';ctl=btn('Next','gNext()');}
+  else if(P.st==='ones'){o.hl='o';msg='Subtract the ones: <b>'+O+' − '+ob+'</b> = ?';if(watch)ctl=btn('Show me','gNext()');else{o.inO=true;ctl=btn('Check','gCheck()');}}
+  else if(P.st==='tens'){o.hl='t';msg='Now the tens: <b>'+T+' − '+tb+'</b> = ?';if(watch)ctl=btn('Show me','gNext()');else{o.inT=true;ctl=btn('Check','gCheck()');}}
+  else{msg=a+' − '+b+' = <b>'+(a-b)+'</b>. '+(P.bor?'We borrowed 1 ten to make it work.':'No borrowing was needed.');
+    ctl=P.demo?btn('Watch again','momSet('+a+','+b+')','lav'):btn('Next','next()','lav');}
+  $('gv').innerHTML=stackHTML(P,o)+trayHTML(P)+mochi(msg)+'<div class="center" style="margin-top:8px">'+ctl+'</div><div class="fb'+(P.note?' good':'')+'" id="fb">'+P.note+'</div>';
+  P.note='';
+  const i=$('ai_o')||$('ai_t');if(i){i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(0,1);});i.addEventListener('keydown',e=>{if(e.key==='Enter')gCheck();});i.focus();}
+}
+function gAsk(yes){
+  const need=ones(P.a)<ones(P.b);
+  if((yes===1)===!need){P.st=need?'borrow':'ones';P.tries=0;P.note=need?'Right! Not enough singles.':'Right! Enough singles.';gDraw();}
+  else{bad(need?'Look again. '+ones(P.a)+' is smaller than '+ones(P.b)+'. Can we take '+ones(P.b)+' away from only '+ones(P.a)+'?':'Look again. We have '+ones(P.a)+' and only take away '+ones(P.b)+'. Is that enough?');}
+}
+function doBorrow(){if(P.st!=='borrow')return;P.bor=true;P.st='borrowed';gDraw();}
+function gNext(){
+  const a=P.a,b=P.b,oa=ones(a),ob=ones(b),O=oa+(P.bor?10:0),T=tens(a)-(P.bor?1:0);
+  if(P.st==='ask')P.st=oa<ob?'borrow':'ones';
+  else if(P.st==='borrowed')P.st='ones';
+  else if(P.st==='ones'){P.oDone=true;P.oAns=O-ob;P.st='tens';}
+  else if(P.st==='tens'){P.tDone=true;P.tAns=T-tens(b);P.st='fin';}
+  gDraw();
+}
+function gCheck(){
+  const a=P.a,b=P.b,ob=ones(b),oa=ones(a),O=oa+(P.bor?10:0),T=tens(a)-(P.bor?1:0);
+  const isO=P.st==='ones',el=$(isO?'ai_o':'ai_t');
+  if(!el||el.value===''){bad('Type a digit.');return;}
+  const exp=isO?O-ob:T-tens(b);
+  if(+el.value===exp){P.tries=0;P.note='Yes! '+(isO?O+' − '+ob:T+' − '+tens(b))+' = '+exp+'.';gNext();return;}
+  P.tries++;
+  if(P.tries>=2){P.tries=0;P.note='The answer is '+exp+': '+(isO?O+' − '+ob:T+' − '+tens(b))+' = '+exp+'.';gNext();return;}
+  bad('Not quite. Try again. '+(isO?'Count back '+ob+' from '+O+'.':'Count back '+tens(b)+' from '+T+'.'));
+}
+function momSet(a,b){newP(a,b,'watch');P.demo=true;$('gv').innerHTML='';gDraw();[].slice.call(document.querySelectorAll('[data-p]')).forEach(x=>x.className=(x.dataset.p===a+'-'+b?'on':''));}
+
+/* ===== free practice (stacked, type the digits) ===== */
+function freeCard(h2,cls,intro,a,b,op){
+  newP(a,b,'free',op);
+  $('stage').innerHTML='<div class="card '+cls+'"><h2>'+h2+'</h2>'+intro+stackHTML(P,{scratch:true,inT:true,inO:true})
+   +'<div class="center"><button class="btn ghost" onclick="togTray()">🍬 Need squishies?</button></div><div id="trv"></div>'
+   +'<div class="center" style="margin-top:8px"><button class="btn sky" onclick="chkF()">Check</button></div><div class="fb" id="fb"></div><div class="center"><button class="btn lav" id="nx" style="display:none" onclick="next()">Next</button></div></div>';
+  [].slice.call(document.querySelectorAll('.st input')).forEach(el=>{
+    el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,el.classList.contains('sc')?2:1);if(el.id==='ai_o'&&el.value)$('ai_t').focus();});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')chkF();});});
+  $('ai_o').focus();
+}
+function togTray(){const t=$('trv');if(t.innerHTML){t.innerHTML='';return;}const q={a:P.a,b:P.b,bor:false,oDone:false,tDone:false};t.innerHTML=trayHTML(q)+'<p class="small center">This is the top number: '+tens(P.a)+' bags and '+ones(P.a)+' singles. Do you have enough singles?</p>';}
+function chkF(){
+  const t=$('ai_t'),o=$('ai_o');
+  if(t.value===''||o.value===''){bad('Type a digit in each answer box.');return;}
+  const sub=P.op==='-',exp=sub?P.a-P.b:P.a+P.b,got=+t.value*10+ +o.value;
+  const h=sub?hint2(P.a,P.b):hintAdd(P.a,P.b);
+  if(got===exp){award();good('Yes! '+P.a+' '+(sub?'−':'+')+' '+P.b+' = '+exp+'.');$('nx').style.display='inline-block';t.disabled=o.disabled=true;return;}
+  S.tries++;
+  if(S.tries>=2){t.value=tens(exp);o.value=ones(exp);t.disabled=o.disabled=true;bad('The answer is <b>'+exp+'</b>. '+h);$('nx').style.display='inline-block';return;}
+  bad('Not quite. '+h);
+}
+
 const R={
 welcome(){
   $('stage').innerHTML='<div class="card center"><div style="display:flex;justify-content:center;gap:6px;margin-bottom:6px">'+bag(70)+blob('#FFA6C9',60)+blob('#CDB8FF',60)+blob('#A8EBD0',60)+'</div>'
-   +'<h1>Sold Out!</h1><p>Customers are buying squishies. We take them off the shelf and count what is left.</p>'
-   +'<p class="small">About 15 minutes. Tap 🔊 to hear any words read out loud. You can tap the squishies to take them away!</p>'
+   +'<h1>Sold Out!</h1><p>Customers are buying squishies. We write the problem standing up, and sometimes we have to <b>borrow</b>.</p>'
+   +'<p class="small">About 15 minutes. Tap 🔊 to hear any words read out loud.</p>'
    +'<div style="margin-top:12px"><button class="btn" onclick="next()">Open the shop!</button></div></div>'
-   +'<details><summary>For Mom</summary><p><b>Week 5 · Subtracting within 100.</b> Hadley subtracts two-digit numbers, with and without regrouping.</p>'
-   +'<ul><li>She taps squishies to take them away. A bag is 10 singles. When there are not enough singles, tap <b>Unpack a bag</b> to get 10 more. That is regrouping in subtraction.</li>'
-   +'<li>Practice only. Nothing is graded or saved. Stars show first-try answers.</li>'
-   +'<li>The squishies stay on every question so she can use them or just type.</li></ul></details>';
+   +'<details><summary>For Mom</summary><p><b>Week 5 · Subtracting within 100.</b> Hadley subtracts two-digit numbers in stacked form, with and without borrowing.</p>'
+   +'<ul><li>Watch it (2 problems), do it with Mochi (3 problems), decide when to borrow (4), then practice on her own (6), check by adding (2), and two stories.</li>'
+   +'<li>Borrowing: when the top ones digit is smaller than the bottom one, borrow 1 ten. The bag opens into 10 singles, the tens digit goes down by 1, and the ones go up by 10.</li>'
+   +'<li>Practice only. Nothing is graded or saved. Stars show first-try answers.</li></ul></details>';
 },
-teach(){
-  const P=[[67,24],[52,27],[83,46],[71,35]];
-  $('stage').innerHTML='<div class="card lav"><h2>Take away squishies</h2><p class="small center">Pick a problem. Tap squishies to take them away. Tap again to put one back.</p>'
-   +'<div class="chips">'+P.map(p=>'<button data-p="'+p[0]+'-'+p[1]+'" onclick="tSet('+p[0]+','+p[1]+')">'+p[0]+' − '+p[1]+'</button>').join('')+'</div>'
-   +'<div id="tv"></div><div class="center" style="margin-top:10px"><button class="btn lav" onclick="next()">Ready to practice</button></div></div>';
-  tSet(52,27);
+watch(st){const p=WATCH[st.i];newP(p[0],p[1],'watch');
+  $('stage').innerHTML='<div class="card lav"><h2>Watch Mochi '+(st.i+1)+' of '+WATCH.length+'</h2><div id="gv"></div></div>';gDraw();},
+guide(st){const p=GUIDE[st.i];newP(p[0],p[1],'guide');
+  $('stage').innerHTML='<div class="card mint"><h2>Do it with Mochi '+(st.i+1)+' of '+GUIDE.length+'</h2><div id="gv"></div></div>';gDraw();},
+sort(st){
+  const it=SORT[st.i],need=ones(it.a)<ones(it.b);newP(it.a,it.b,'sort');
+  S.q={c:need?0:1,o:['Yes, borrow','No borrow'],why:need?ones(it.a)+' is smaller than '+ones(it.b)+', so we borrow.':ones(it.a)+' is big enough to take away '+ones(it.b)+', so no borrowing.'};
+  $('stage').innerHTML='<div class="card butter"><h2>Borrow or not? '+(st.i+1)+' of '+SORT.length+'</h2>'+mochi('Look at the ones column. Do we need to borrow?')+stackHTML(P,{hl:'o'})
+   +'<div class="opts"><button class="opt w" onclick="pickE(this,0)">Yes, borrow</button><button class="opt w" onclick="pickE(this,1)">No borrow</button></div><div class="fb" id="fb"></div><div class="center"><button class="btn lav" id="nx" style="display:none" onclick="next()">Next</button></div></div>';
 },
-sub(st){
-  const it=SUBS[st.i];mInit(it.a,it.b,true);
-  $('stage').innerHTML='<div class="card"><h2>Order '+(st.i+1)+' of '+SUBS.length+'</h2>'
-   +manipHTML(it.a,it.b)
-   +'<div class="ans">'+it.a+' − '+it.b+' = <input id="in" inputmode="numeric" maxlength="3" aria-label="answer"></div>'
-   +'<div class="center"><button class="btn sky" onclick="chkS('+st.i+')">Check</button></div><div class="fb" id="fb"></div><div class="center"><button class="btn lav" id="nx" style="display:none" onclick="next()">Next order</button></div></div>';
-  mDraw();numIn(()=>chkS(st.i));
-},
-expl(st){const q=EXPL[st.i];mcq('butter','Explain it '+(st.i+1)+' of '+EXPL.length,q,'pickE');S.q=q;},
-word(st){
-  const it=WORDS[st.i];
-  $('stage').innerHTML='<div class="card mint"><h2>Story '+(st.i+1)+' of '+WORDS.length+'</h2>'+mochi(it.t)
-   +'<div class="ans"><input id="in" inputmode="numeric" maxlength="3" aria-label="answer"></div>'
-   +'<div class="center"><button class="btn sky" onclick="chkW('+st.i+')">Check</button></div><div class="fb" id="fb"></div><div class="center"><button class="btn lav" id="nx" style="display:none" onclick="next()">Next</button></div></div>';
-  numIn(()=>chkW(st.i));
-},
-done(){rDoneGeneric('Sold Out Star','The shelves are counted!',['You are an amazing shopkeeper!','Great work, shopkeeper!','You kept trying. That is how shopkeepers get great!'],'Pick one problem, like <b>64 − 29</b>. Tell Mom how you take it away. When do you unpack a bag?');}
+sub(st){const it=SUBS[st.i];S.tries=0;
+  freeCard('Order '+(st.i+1)+' of '+SUBS.length,'','<p class="small center">Type the answer digits. The small dashed boxes are for your borrowing notes.</p>',it.a,it.b,'-');},
+chk(st){const it=ADDS[st.i];S.tries=0;const d=it.a-it.b;
+  freeCard('Check it '+(st.i+1)+' of '+ADDS.length,'lav',mochi('We found <b>'+it.a+' − '+it.b+' = '+d+'</b>. To check, add it back: <b>'+d+' + '+it.b+'</b> should make '+it.a+'. Try it!'),d,it.b,'+');},
+word(st){const it=WORDS[st.i];S.tries=0;
+  freeCard('Story '+(st.i+1)+' of '+WORDS.length,'mint',mochi(it.t)+'<p class="small center">Write the problem standing up: '+it.a+' − '+it.b+'.</p>',it.a,it.b,'-');},
+done(){rDoneGeneric('Sold Out Star','The shelves are counted!',['You are an amazing shopkeeper!','Great work, shopkeeper!','You kept trying. That is how shopkeepers get great!'],'Pick one problem, like <b>64 − 29</b>. Write it standing up and tell Mom how you borrow. When do you borrow?');}
 };
-function pickE(btn,j){pickGeneric(btn,j,S.q,'Think about the singles. Are there enough to take away?');}
-function chkGen(it,ans){
-  const el=$('in');if(el.value===''){bad('Type your answer.');return;}
-  if(+el.value===ans){award();good('Yes! '+it.a+' − '+it.b+' = '+ans+'.');$('nx').style.display='inline-block';el.disabled=true;return;}
-  S.tries++;
-  if(S.tries>=2){bad('The answer is <b>'+ans+'</b>. '+hint(it.a,it.b));$('nx').style.display='inline-block';el.disabled=true;return;}
-  bad('Not quite. '+hint(it.a,it.b));
-}
-function chkS(i){const it=SUBS[i];chkGen(it,it.a-it.b);}
-function chkW(i){const it=WORDS[i];chkGen(it,it.a-it.b);}
+function pickE(btn,j){pickGeneric(btn,j,S.q,'Is the top ones digit smaller than the bottom ones digit?');}
+
 function momView(){
   let h='<div class="card butter"><h2>Mom view</h2><p>The whole lesson on one page with every answer shown. Nothing is scored or saved. Click Student view to give it to Hadley.</p>'
-   +'<p class="small"><b>Week 5 · Subtracting within 100.</b> Subtract two-digit numbers, with and without regrouping. A bag is 10 singles. When there are not enough singles, unpack a bag.</p></div>';
-  h+='<div class="card lav"><h2>Teaching screen</h2><p>Hadley taps squishies to take them away. Tap <b>Unpack a bag</b> turns one bag into 10 singles. The helper text tells her what to do next. Try it:</p><div id="tv"></div></div>';
-  h+='<div class="card"><h2>Orders (answer key)</h2>';
-  SUBS.forEach((it,i)=>{const re=ones(it.a)<ones(it.b);h+='<div style="border-top:1px solid #eee;padding:6px 0"><b>'+(i+1)+'.</b> '+it.a+' − '+it.b+' = <b style="color:#3BB98A">'+(it.a-it.b)+'</b> <span class="small">'+(re?'unpack a bag: ':'no unpacking: ')+hint(it.a,it.b)+'</span></div>';});
-  h+='</div><div class="card butter"><h2>Explain it (answer key)</h2>';
-  EXPL.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+q.o[q.c]+'</b> <span class="small">'+q.why+'</span></div>';});
+   +'<p class="small"><b>Week 5 · Subtracting within 100.</b> Stacked subtraction with borrowing. When the top ones digit is smaller than the bottom one, borrow 1 ten: the tens digit goes down by 1, the ones digit goes up by 10 (one bag opens into 10 singles).</p></div>';
+  h+='<div class="card lav"><h2>Teaching screen</h2><p>This is what Hadley sees when she watches Mochi. Pick a problem and step through it:</p><div class="chips">'
+   +[[64,29],[52,27],[78,35]].map(p=>'<button data-p="'+p[0]+'-'+p[1]+'" onclick="momSet('+p[0]+','+p[1]+')">'+p[0]+' − '+p[1]+'</button>').join('')+'</div><div id="gv"></div></div>';
+  h+='<div class="card butter"><h2>Borrow or not (answer key)</h2>';
+  SORT.forEach((it,i)=>{const n=ones(it.a)<ones(it.b);h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+it.a+' − '+it.b+': <b style="color:#3BB98A">'+(n?'Borrow':'No borrow')+'</b> <span class="small">'+ones(it.a)+' vs '+ones(it.b)+' in the ones.</span></div>';});
+  h+='</div><div class="card"><h2>Orders (answer key)</h2>';
+  SUBS.forEach((it,i)=>{h+='<div style="border-top:1px solid #eee;padding:6px 0"><b>'+(i+1)+'.</b> '+it.a+' − '+it.b+' = <b style="color:#3BB98A">'+(it.a-it.b)+'</b> <span class="small">'+hint2(it.a,it.b)+'</span></div>';});
+  h+='</div><div class="card lav"><h2>Check it by adding (answer key)</h2>';
+  ADDS.forEach((it,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+(it.a-it.b)+' + '+it.b+' = <b style="color:#3BB98A">'+it.a+'</b> <span class="small">'+hintAdd(it.a-it.b,it.b)+'</span></div>';});
   h+='</div><div class="card mint"><h2>Stories (answer key)</h2>';
-  WORDS.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+(q.a-q.b)+'</b> <span class="small">'+q.a+' − '+q.b+'</span></div>';});
-  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Pick 64 − 29 and ask her to explain how she takes it away.</li><li>Can she say why she unpacks a bag?</li><li>Can she tell, before starting, which problems need an unpacked bag?</li></ul><p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
+  WORDS.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+(q.a-q.b)+'</b> <span class="small">'+hint2(q.a,q.b)+'</span></div>';});
+  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Write 64 − 29 standing up. Ask her to show where she borrows and what each digit becomes.</li><li>Can she say why she borrows (not enough singles)?</li><li>Can she tell, before starting, which problems need borrowing?</li></ul><p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';
-  tSet(64,29);
+  momSet(64,29);
 }
 
 const MOM=/[?&]mom=1/.test(location.search);
@@ -357,7 +452,7 @@ function momGate(cb){cb();} /* PIN turned off for now */
   else{ml.href=location.pathname+'?mom=1';render();}
 })();
 /* Mom view: back goes to Mom's lesson list */
-(function(){if(/[?&]mom=1/.test(location.search)){var b=document.querySelector('a.back');if(b){b.href=b.getAttribute('href').replace(/#\/kid\/(\w+)/,'#/mom/ladder/$1');b.textContent='\u2190 Lessons';}}})();
+(function(){if(/[?&]mom=1/.test(location.search)){var b=document.querySelector('a.back');if(b){b.href=b.getAttribute('href').replace(/#\/kid\/(\w+)/,'#/mom/ladder/$1');b.textContent='← Lessons';}}})();
 </script>
 <script src="momnav.js?v=20261118"></script>
 </body>
