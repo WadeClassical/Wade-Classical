@@ -91,7 +91,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 
 let cur=0;const done={};const SC={};
-function fin(){done[cur]=true;updNav();}
+const SAVEKEY='wc-metriclab-ryder-w2';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
+function fin(){done[cur]=true;save();updNav();}
 function updNav(){
   $('nx').disabled=!done[cur];
   $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
@@ -99,7 +101,7 @@ function updNav(){
   $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
   $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
 }
-function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();window.scrollTo(0,0);}
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
 $('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
 $('bk').onclick=()=>{if(cur>0)go(cur-1);};
 
@@ -504,7 +506,8 @@ function s9(){
 }
 
 const STEPS=[{t:'Measure it',f:s0},{t:'Prefix roots',f:s1},{t:'Ruler lab',f:s2},{t:'Pick the unit',f:s3},{t:'Staircase',f:s4},{t:'Cylinder',f:s5},{t:'Thermometer',f:s6},{t:'Balance',f:s7},{t:'Lab check',f:s8},{t:'Done',f:s9}];
-go(0);
+(function(){let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);})();
 </script>
 </body>
 </html>
