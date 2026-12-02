@@ -84,7 +84,7 @@ ul{margin:6px 0 6px 22px}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../wade-math-home.html#/kid/ryder">← Math Home</a><div class="title">Circles, Congruence and Solids</div><a class="back" id="modeLink" href="#">Mom view</a></div>
+  <div class="top"><a class="back" href="../wade-math-home.html#/kid/ryder">← School Work</a><div class="title">Circles, Congruence and Solids</div><a class="back" id="modeLink" href="#">Mom view</a></div>
   <div class="prog"><i id="bar"></i></div>
   <div id="stage"></div>
 </div>
@@ -231,7 +231,7 @@ function begin(){
 function buildMom(){
   let all='<div class="card" style="border-top-color:#C9972B"><h2>Mom view</h2><p>The whole lesson on one page, with every answer shown. Nothing is scored or saved. Click Student view to give it to Ryder.</p></div>';
   SECFNS.forEach(fn=>{fn();all+=$('stage').innerHTML;});
-  all+='<div class="card"><h2>Check him on these, out loud</h2><ul>'+ORAL.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="small">If he does these well, tick them on his rung in Math Home. If he is solid, let him test out.</p></div>';
+  all+='<div class="card"><h2>Check him on these, out loud</h2><ul>'+ORAL.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="small">If he does these well, tick them on his rung in School Work. If he is solid, let him test out.</p></div>';
   $('stage').innerHTML=all;$('bar').style.width='100%';INITS();
 }
 function bar(){$('bar').style.width=Math.round(ST/(SECFNS.length)*100)+'%';}
@@ -245,7 +245,7 @@ function rDone(){
   $('stage').innerHTML='<div class="card"><h1>Done</h1><p>First-try correct: <span class="score">'+FIRST+' of '+TOTAL+'</span></p>'
    +'<p>'+(pct>=85?'That is strong. Tell Mom you may be ready to test out of Week '+WEEKNO+'.':pct>=60?'Good start. Look again at anything you missed, then tell Mom.':'Go back through the rules with Mom before you test out.')+'</p>'
    +'<h3>Now say these to Mom, out loud</h3><ul>'+ORAL.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
-   +'<div class="row" style="margin-top:14px"><a class="btn" style="text-decoration:none" href="../wade-math-home.html#/kid/ryder">Back to Math Home</a><button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
+   +'<div class="row" style="margin-top:14px"><a class="btn" style="text-decoration:none" href="../wade-math-home.html#/kid/ryder">Back to School Work</a><button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
 }
 function gv(id,lo,hi){let v=parseInt(norm($(id).value),10);return isNaN(v)?lo:Math.max(lo,Math.min(hi,v));}
 function fmt(n){return Number(n).toLocaleString('en-US');}

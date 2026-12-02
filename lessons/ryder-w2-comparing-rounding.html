@@ -77,7 +77,7 @@ ul{margin:6px 0 6px 22px}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../wade-math-home.html#/kid/ryder">← Math Home</a><div class="title">Comparing and Rounding</div><a class="back" id="modeLink" href="#">Mom view</a></div>
+  <div class="top"><a class="back" href="../wade-math-home.html#/kid/ryder">← School Work</a><div class="title">Comparing and Rounding</div><a class="back" id="modeLink" href="#">Mom view</a></div>
   <div class="prog"><i id="bar"></i></div>
   <div id="stage"></div>
 </div>
@@ -196,7 +196,7 @@ function buildMom(){
    +'<li>How do you decide which number is bigger? (Start at the left and find the first place where the digits differ.)</li>'
    +'<li>What does the digit to the right tell you when you round? Why does 2,950 round to 3,000?</li>'
    +'<li>Give one time you would round and one time you would not, and say why.</li></ul>'
-   +'<p class="small">If he does these well, tick them on his rung in Math Home. If he is solid, let him test out.</p></div>';
+   +'<p class="small">If he does these well, tick them on his rung in School Work. If he is solid, let him test out.</p></div>';
   $('stage').innerHTML=all;$('bar').style.width='100%';cmpTool();rndTool();
 }
 function bar(){$('bar').style.width=Math.round(ST/(STEPS.length-1)*100)+'%';}
@@ -283,7 +283,7 @@ function rDone(){
    +'<li>How do you decide which number is bigger?</li>'
    +'<li>What does the digit to the right tell you when you round? Why does 2,950 round to 3,000?</li>'
    +'<li>Give one time you would round and one time you would not, and say why.</li></ul>'
-   +'<div class="row" style="margin-top:14px"><a class="btn" style="text-decoration:none" href="../wade-math-home.html#/kid/ryder">Back to Math Home</a><button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
+   +'<div class="row" style="margin-top:14px"><a class="btn" style="text-decoration:none" href="../wade-math-home.html#/kid/ryder">Back to School Work</a><button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
 }
 begin();
 

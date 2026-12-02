@@ -144,7 +144,7 @@ details ul{margin:6px 0 6px 20px}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../wade-math-home.html#/kid/hadley">← Math Home</a>
+    <a class="back" href="../wade-math-home.html#/kid/hadley">← School Work</a>
     <div class="title">Hadley's Squishy Shop</div>
     <a class="back" id="modeLink" href="#">Mom view</a>
   </div>
@@ -246,7 +246,7 @@ function rDoneGeneric(badge,title,msgs,showMom,again){
   const s=S.stars;const msg=s>=GRADED-1?msgs[0]:s>=Math.ceil(GRADED*.6)?msgs[1]:msgs[2];
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">'+badge+'</span></div><h1>'+title+'</h1><div class="stars">⭐ '+s+' / '+GRADED+'</div><p>'+msg+'</p><p class="small">Stars are for answers right on the first try.</p></div>'
    +'<div class="card mint"><h2>Show Mom</h2>'+mochi(showMom)
-   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
+   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to School Work</a></div></div>';
 }
 function bsvg(w,a,b,hi){
   const c=(x,y,t,cls,fs)=>'<circle class="'+cls+'" cx="'+x+'" cy="'+y+'" r="36"/><text x="'+x+'" y="'+(y+2)+'" font-size="'+fs+'" fill="'+(cls==='cw'?'#fff':'#5A3A6E')+'">'+t+'</text>';
@@ -364,7 +364,7 @@ function momView(){
   CHK.forEach((it,i)=>{const t=it.said+it.b,right=it.said===it.a-it.b;h+='<div style="border-top:1px solid #eee;padding:6px 0"><b>'+(i+1)+'.</b> Mochi: '+it.a+' − '+it.b+' = '+it.said+'. Check: '+it.said+' + '+it.b+' = <b style="color:#3BB98A">'+t+'</b>. '+(right?'It matches '+it.a+': <b>Mochi is right.</b>':'It does not match '+it.a+': <b>Mochi made a mistake.</b> Correct answer: <b style="color:#3BB98A">'+(it.a-it.b)+'</b>')+'</div>';});
   h+='</div><div class="card butter"><h2>Explain it (answer key)</h2>';
   EXPL.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+q.o[q.c]+'</b> <span class="small">'+q.why+'</span></div>';});
-  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Pick 71 − 28 and ask her to check it. What does she add, and what should she get?</li><li>Give her 4 + 9 = 13 and ask for two subtractions that use the same numbers.</li><li>Can she explain, in her own words, why she unpacks a bag in 74 − 38?</li></ul><p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
+  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Pick 71 − 28 and ask her to check it. What does she add, and what should she get?</li><li>Give her 4 + 9 = 13 and ask for two subtractions that use the same numbers.</li><li>Can she explain, in her own words, why she unpacks a bag in 74 − 38?</li></ul><p class="small">If she does these well, tick them on her rung in School Work.</p></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';fmSet(27,35);
 }
 

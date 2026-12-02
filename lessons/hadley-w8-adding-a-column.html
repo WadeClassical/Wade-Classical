@@ -152,7 +152,7 @@ details ul{margin:6px 0 6px 20px}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../wade-math-home.html#/kid/hadley">← Math Home</a>
+    <a class="back" href="../wade-math-home.html#/kid/hadley">← School Work</a>
     <div class="title">Hadley's Squishy Shop</div>
     <a class="back" id="modeLink" href="#">Mom view</a>
   </div>
@@ -254,7 +254,7 @@ function rDoneGeneric(badge,title,msgs,showMom,again){
   const s=S.stars;const msg=s>=GRADED-1?msgs[0]:s>=Math.ceil(GRADED*.6)?msgs[1]:msgs[2];
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">'+badge+'</span></div><h1>'+title+'</h1><div class="stars">⭐ '+s+' / '+GRADED+'</div><p>'+msg+'</p><p class="small">Stars are for answers right on the first try.</p></div>'
    +'<div class="card mint"><h2>Show Mom</h2>'+mochi(showMom)
-   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
+   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to School Work</a></div></div>';
 }
 
 const COLS=[[12,23,31],[24,15,36],[27,18,35],[23,15,38,24],[16,27,34,19],[28,35,17,24]];
@@ -334,7 +334,7 @@ function momView(){
   EXPL.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+q.o[q.c]+'</b> <span class="small">'+q.why+'</span></div>';});
   h+='</div><div class="card mint"><h2>Stories (answer key)</h2>';
   WORDS.forEach((q,i)=>{h+='<div style="padding:6px 0"><b>'+(i+1)+'.</b> '+q.t+' <b style="color:#3BB98A">Answer: '+sumA(q.n)+'</b> <span class="small">'+q.n.join(' + ')+'</span></div>';});
-  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Pick 23 + 15 + 38 + 24 and ask her to explain how she adds the column.</li><li>Ask: what do you do when the singles add up to more than 10?</li><li>Can she say why we add the singles first?</li></ul><p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
+  h+='</div><div class="card"><h2>Check her out loud</h2><ul><li>Pick 23 + 15 + 38 + 24 and ask her to explain how she adds the column.</li><li>Ask: what do you do when the singles add up to more than 10?</li><li>Can she say why we add the singles first?</li></ul><p class="small">If she does these well, tick them on her rung in School Work.</p></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';tSet([27,18,35]);
 }
 

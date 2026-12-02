@@ -144,7 +144,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:#9B7FE0}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../wade-math-home.html#/kid/hadley">← Math Home</a>
+    <a class="back" href="../wade-math-home.html#/kid/hadley">← School Work</a>
     <div class="title">Hadley's Squishy Shop</div>
     <a class="back" id="modeLink" href="#">Mom view</a>
   </div>
@@ -220,7 +220,7 @@ function mat(m,opts){
 
 const WK=17,TITLE="Times tables of 2s, 5s and 10s";
 const INTRO={"art": "", "h": "Times Table Treasure", "p": "The 2s, 5s and 10s tables are full of treasure. Count by 2s, 5s and 10s to find every fact.", "go": "Find the treasure!"};
-const MOMP="Hadley recalls the 2s, 5s and 10s facts to times 10, in any order.",MOMUL=["She flips each fact to check what she remembers. Counting by 2s, 5s and 10s is how she builds the facts.", "Facts work in either order: 5 × 7 = 7 × 5.", "The daily Facts drill on Math Home keeps these fresh."],MOMCHK=["Ask a few facts out of order, for example 7 × 5, 10 × 6, 2 × 9.", "Ask: how can you find 6 × 5 if you forget it?", "Ask: what do all the 5s facts end in? And the 10s?"];
+const MOMP="Hadley recalls the 2s, 5s and 10s facts to times 10, in any order.",MOMUL=["She flips each fact to check what she remembers. Counting by 2s, 5s and 10s is how she builds the facts.", "Facts work in either order: 5 × 7 = 7 × 5.", "The daily Facts drill on School Work keeps these fresh."],MOMCHK=["Ask a few facts out of order, for example 7 × 5, 10 × 6, 2 × 9.", "Ask: how can you find 6 × 5 if you forget it?", "Ask: what do all the 5s facts end in? And the 10s?"];
 const TEACH={"h": "Flip the facts", "p": "Pick a table. Guess each answer, then tap to flip it."};
 const DONE={"badge": "Treasure Star", "h": "You found the treasure!", "m": ["You are an amazing treasure hunter!", "Great work, treasure hunter!", "You kept trying. That is how treasure hunters get great!"], "mom": "Pick a table. Tell Mom what you notice about the answers."};
 const ITEMS=[{"t": "2 × 8 = ?", "a": 16, "h": "Count by 2s, 8 times: 2, 4, 6, 8, 10, 12, 14, 16. The answer is 16.", "card": "lav"}, {"t": "9 × 2 = ?", "a": 18, "h": "Count by 2s, 9 times: 2, 4, 6, 8, 10, 12, 14, 16, 18. The answer is 18.", "card": "lav"}, {"t": "6 × 2 = ?", "a": 12, "h": "Count by 2s, 6 times: 2, 4, 6, 8, 10, 12. The answer is 12.", "card": "lav"}, {"t": "5 × 7 = ?", "a": 35, "h": "Count by 5s, 7 times: 5, 10, 15, 20, 25, 30, 35. The answer is 35.", "card": "lav"}, {"t": "9 × 5 = ?", "a": 45, "h": "Count by 5s, 9 times: 5, 10, 15, 20, 25, 30, 35, 40, 45. The answer is 45.", "card": "lav"}, {"t": "4 × 5 = ?", "a": 20, "h": "Count by 5s, 4 times: 5, 10, 15, 20. The answer is 20.", "card": "lav"}, {"t": "10 × 6 = ?", "a": 60, "h": "Count by 10s, 6 times: 10, 20, 30, 40, 50, 60. The answer is 60.", "card": "lav"}, {"t": "8 × 10 = ?", "a": 80, "h": "Count by 10s, 8 times: 10, 20, 30, 40, 50, 60, 70, 80. The answer is 80.", "card": "lav"}, {"t": "10 × 10 = ?", "a": 100, "h": "Count by 10s, 10 times: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100. The answer is 100.", "card": "lav"}, {"t": "There are 7 kids. Each kid has 2 shoes. How many shoes in all?", "a": 14, "h": "7 × 2 = 14. Count by 2s seven times.", "card": "mint"}, {"t": "Hadley has 6 nickels. A nickel is 5 cents. How many cents is that?", "a": 30, "h": "6 × 5 = 30. Count by 5s six times: 5, 10, 15, 20, 25, 30.", "u": "cents", "card": "mint"}, {"t": "5 × ? = 35", "a": 7, "h": "Count by 5s: 5, 10, 15, 20, 25, 30, 35. That is 7 jumps.", "card": "mint"}, {"t": "2 × ? = 16", "a": 8, "h": "Count by 2s: 2, 4, 6, 8, 10, 12, 14, 16. That is 8 jumps.", "card": "mint"}, {"t": "Which number is NOT in the 5s table?", "o": ["25", "30", "45", "42"], "c": 3, "why": "The 5s table ends in 5 or 0. 42 does not.", "card": "butter"}, {"t": "Which fact has the same answer as 3 × 10?", "o": ["3 × 3", "10 × 4", "10 × 3"], "c": 2, "why": "You can multiply in any order. 10 × 3 = 3 × 10 = 30.", "card": "butter"}];
@@ -289,7 +289,7 @@ done(){
   const s=S.stars;const msg=s>=GRADED-1?DONE.m[0]:s>=Math.ceil(GRADED*.6)?DONE.m[1]:DONE.m[2];
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">'+DONE.badge+'</span></div><h1>'+DONE.h+'</h1><div class="stars">⭐ '+s+' / '+GRADED+'</div><p>'+msg+'</p><p class="small">Stars are for answers right on the first try. Nothing is saved.</p></div>'
    +'<div class="card mint"><h2>Show Mom</h2>'+mochi(DONE.mom)
-   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
+   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to School Work</a></div></div>';
 }
 };
 function momView(){

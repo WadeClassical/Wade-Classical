@@ -117,7 +117,7 @@ details ul{margin:6px 0 6px 20px}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../wade-math-home.html#/kid/hadley">← Math Home</a>
+    <a class="back" href="../wade-math-home.html#/kid/hadley">← School Work</a>
     <div class="title">Hadley's Squishy Shop</div>
     <a class="back" id="modeLink" href="#">Mom view</a>
   </div>
@@ -304,7 +304,7 @@ function rDone(){
    +'<h1>The shelves are full!</h1>'
    +'<div class="stars">⭐ '+s+' / '+GRADED+'</div><p>'+msg+'</p><p class="small">Stars are for answers right on the first try.</p></div>'
    +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Count by <b>3s</b> out loud, starting at <b>99</b>. What do you notice when you pass 100?')
-   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
+   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to School Work</a></div></div>';
 }
 const MOM=/[?&]mom=1/.test(location.search);
 function momView(){
@@ -319,7 +319,7 @@ function momView(){
    +'<li>Count by 5s from 35, by 10s from 120 and by 100s from 300.</li>'
    +'<li>Count by 3s from 99 and by 4s from 96. What happens when she passes 100?</li>'
    +'<li>Can she say how she knows what comes next (add the jump size)?</li></ul>'
-   +'<p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
+   +'<p class="small">If she does these well, tick them on her rung in School Work.</p></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';
 }
 function momGate(cb){cb();} /* PIN turned off for now */

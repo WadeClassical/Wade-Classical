@@ -132,7 +132,7 @@ details ul{margin:6px 0 6px 20px}
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="../wade-math-home.html#/kid/hadley">← Math Home</a>
+    <a class="back" href="../wade-math-home.html#/kid/hadley">← School Work</a>
     <div class="title">Hadley's Squishy Shop</div>
     <a class="back" id="modeLink" href="#">Mom view</a>
   </div>
@@ -307,7 +307,7 @@ function rDone(){
    +'<h1>All the shelves are sorted!</h1>'
    +'<div class="stars">⭐ '+s+' / '+GRADED+'</div><p>'+msg+'</p><p class="small">Stars are for answers right on the first try.</p></div>'
    +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Pick two numbers. Which is bigger, <b>364</b> or <b>346</b>? Tell Mom how you know.')
-   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to Math Home</a></div></div>';
+   +'<div class="center" style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="S.stars=0;go(0)">Play again</button><a class="btn lav" style="text-decoration:none;display:inline-block" href="../wade-math-home.html#/kid/hadley">Back to School Work</a></div></div>';
 }
 const MOM=/[?&]mom=1/.test(location.search);
 function momView(){
@@ -322,7 +322,7 @@ function momView(){
    +'<li>Which is bigger, 364 or 346? Which place told her?</li>'
    +'<li>What does the symbol &lt; mean? What about &gt;?</li>'
    +'<li>Put 508, 580 and 85 in order. (85 is smallest because it has no hundreds.)</li></ul>'
-   +'<p class="small">If she does these well, tick them on her rung in Math Home.</p></div>';
+   +'<p class="small">If she does these well, tick them on her rung in School Work.</p></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';
 }
 function momGate(cb){cb();} /* PIN turned off for now */
