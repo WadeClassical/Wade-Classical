@@ -323,7 +323,7 @@ function suggested(kid){
   const cur=curWeek(kid);
   const ws=KIDS[kid].weeks;
   const pd=getIn('pending/'+kid);
-  if(pd&&pd.n&&pd.start>todayKey()){return (cur&&weekStatus(kid,cur)!=='mastered'&&weekStatus(kid,cur)!=='skipped')?cur:null;} /* next week is set for a later day: show nothing until then */
+  if(pd&&pd.n&&pd.start>todayKey()){return (cur&&cur!==pd.n&&weekStatus(kid,cur)!=='mastered'&&weekStatus(kid,cur)!=='skipped')?cur:null;} /* next week is set for a later day: show nothing until then */
   if(cur&&weekStatus(kid,cur)!=='mastered')return cur;
   for(const w of ws){const st=weekStatus(kid,w[0]);if(st!=='mastered'&&st!=='skipped')return w[0];}
   for(const w of ws){if(weekStatus(kid,w[0])!=='mastered')return w[0];}
@@ -402,7 +402,14 @@ function startFocus(kid,n){
     const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,4);
     put('focus/'+kid+'/'+id,{n:n,start:start});
   }
-  if(start>todayKey()){put('pending/'+kid,{n:n,start:start});toast('Week '+n+' will start '+fmtDay(parseKey(start))+'. Until then '+KIDS[kid].name+' stays on the current week.');return;}
+  if(start>todayKey()){
+    /* clean up an earlier attempt that already switched to this week: it should not start before the chosen day */
+    const segs=focusSegs(kid);
+    segs.forEach(sg=>{if(sg.n===n&&sg.start<start&&!sg.end&&sg.id)put('focus/'+kid+'/'+sg.id,{n:sg.n,start:start});});
+    const prev=segs.filter(sg=>sg.n!==n).sort((a,b)=>a.start<b.start?1:-1)[0];
+    if(prev&&prev.id&&(!prev.end||prev.end<dayBefore))put('focus/'+kid+'/'+prev.id,{n:prev.n,start:prev.start,end:(dayBefore<prev.start?prev.start:dayBefore)});
+    if(getIn('current/'+kid)===n)put('current/'+kid,(prev&&weekStatus(kid,prev.n)!=='mastered'&&weekStatus(kid,prev.n)!=='skipped')?prev.n:null);
+    put('pending/'+kid,{n:n,start:start});toast('Week '+n+' will start '+fmtDay(parseKey(start))+'. Until then '+KIDS[kid].name+' stays on the current week.');return;}
   put('pending/'+kid,null);
   setWeek(kid,n,'current');
 }
