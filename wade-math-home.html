@@ -1393,7 +1393,7 @@ function sciTestCard(kid,n){
 }
 
 function momView(tab,arg,arg2){
-  let h='<div class="tabs" style="margin-top:0"><a class="tab '+(tab==='home'?'on':'')+'" href="#/mom">Home</a><a class="tab '+(tab==='ladder'?'on':'')+'" href="#/mom/ladder/ryder">Ladder</a><a class="tab '+(tab==='sci'?'on':'')+'" href="#/mom/sci/ryder">Science'+(sciPending().length?' ('+sciPending().length+')':'')+'</a><a class="tab '+(tab==='plan'?'on':'')+'" href="#/mom/plan">Assign</a><a class="tab '+(tab==='cal'?'on':'')+'" href="#/mom/cal">Plan ahead</a><a class="tab '+(tab==='facts'?'on':'')+'" href="#/mom/facts">Facts</a><a class="tab '+(tab==='check'?'on':'')+'" href="#/mom/check">Check work'+(pendingCount()?' ('+pendingCount()+')':'')+'</a><a class="tab '+(tab==='send'?'on':'')+'" href="#/mom/send">Send</a></div>';
+  let h='<div class="tabs" style="margin-top:0"><a class="tab '+(tab==='home'?'on':'')+'" href="#/mom">Home</a><a class="tab '+(tab==='ladder'?'on':'')+'" href="#/mom/ladder/ryder">Math ladder</a><a class="tab '+(tab==='sci'?'on':'')+'" href="#/mom/sci/ryder">Science ladder'+(sciPending().length?' ('+sciPending().length+')':'')+'</a><a class="tab '+(tab==='plan'?'on':'')+'" href="#/mom/plan">Assign</a><a class="tab '+(tab==='cal'?'on':'')+'" href="#/mom/cal">Plan ahead</a><a class="tab '+(tab==='facts'?'on':'')+'" href="#/mom/facts">Facts</a><a class="tab '+(tab==='check'?'on':'')+'" href="#/mom/check">Check work'+(pendingCount()?' ('+pendingCount()+')':'')+'</a><a class="tab '+(tab==='send'?'on':'')+'" href="#/mom/send">Send</a></div>';
   if(tab==='ladder')h+=ladderView(KIDS[arg]?arg:'ryder');
   else if(tab==='sci')h+=sciView(SCI[arg]?arg:'ryder');
   else if(tab==='lesson')h+=sciLessonView(SCI[arg]?arg:'hadley',+arg2||1);
