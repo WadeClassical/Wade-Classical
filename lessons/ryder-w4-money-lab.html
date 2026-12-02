@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Week 4 · Money Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+.bill{display:inline-block;min-width:44px;height:26px;border:2px solid var(--teal);background:#E3F0F4;border-radius:5px;font:700 13px Jost,sans-serif;text-align:center;line-height:22px;margin:2px;color:var(--teal-d)}
+.bill.iou{border:2px dashed var(--bad);background:#FAEBEC;color:var(--bad)}
+.coin{display:inline-block;width:22px;height:22px;border-radius:50%;background:#B8C7D2;border:2px solid var(--teal-d);font:700 12px Jost,sans-serif;text-align:center;line-height:18px;margin:2px;color:var(--teal-d)}
+.coin.iou{background:#FAEBEC;border-color:var(--bad);color:var(--bad)}
+.flip:disabled{cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/4">← Lesson</a><div class="title">Money Lab</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/[−–—]/g,'-').replace(/[$,\s]/g,'');if(s===''||s==='-'||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';const s=(+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});return s.replace(/^-/,'−');}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};
+const SAVEKEY='wc-moneylab-ryder-w4';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
+function fin(){done[cur]=true;save();updNav();}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
+$('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+/* ===== money helpers ===== */
+function m(n){return (n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US');}
+function owe(n){return n<0?'You owe '+m(-n)+'.':n===0?'Zero. You owe nothing and have nothing.':'You have '+m(n)+'.';}
+function billsHTML(bal,cap){
+  const a=Math.abs(bal),f=Math.min(Math.floor(a/5),cap||20),o=a%5;let h='';
+  for(let i=0;i<f;i++)h+='<span class="bill'+(bal<0?' iou':'')+'">'+(bal<0?'IOU':'$5')+'</span>';
+  if(Math.floor(a/5)>(cap||20))h+='<span class="small">…</span>';
+  for(let i=0;i<o;i++)h+='<span class="coin'+(bal<0?' iou':'')+'">1</span>';
+  return h||'<span class="small">empty</span>';
+}
+function meterSVG(bal,lo,hi,tick){
+  const W=190,H=300,pt=16,pb=16,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),z=y(0),cb=Math.max(lo,Math.min(hi,bal)),yb=y(cb);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balance meter" style="max-width:190px;margin:0 auto">';
+  s+='<rect x="70" y="'+pt+'" width="50" height="'+(H-pt-pb)+'" rx="8" fill="#fff" stroke="#C3CCD7" stroke-width="2"/>';
+  s+='<rect x="71" y="'+Math.min(z,yb)+'" width="48" height="'+Math.abs(z-yb)+'" fill="'+(bal>=0?'#2E7D4F':'#A8323A')+'" opacity=".85"/>';
+  for(let v=lo;v<=hi;v+=tick){s+='<line x1="64" x2="70" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#55604F" stroke-width="2"/><text x="60" y="'+(y(v)+5)+'" text-anchor="end" font-size="14" fill="#55604F">'+(v<0?'−$'+(-v):'$'+v)+'</text>';}
+  s+='<line x1="66" x2="130" y1="'+z+'" y2="'+z+'" stroke="#0F4A5F" stroke-width="4"/>';
+  s+='<path d="M124 '+yb+'l14 -9v18z" fill="'+(bal>=0?'#2E7D4F':'#A8323A')+'"/>';
+  s+='<text x="142" y="'+(yb+6)+'" font-size="18" font-weight="700" fill="'+(bal>=0?'#2E7D4F':'#A8323A')+'">'+m(bal)+'</text></svg>';
+  return s;
+}
+function miniBar(bal){
+  const W=300,x=v=>150+v/90*140;
+  return '<svg viewBox="0 0 '+W+' 56" style="max-width:300px;margin:0 auto" role="img" aria-label="'+m(bal)+'"><rect x="10" y="14" width="280" height="22" rx="6" fill="#fff" stroke="#C3CCD7" stroke-width="2"/>'
+   +'<rect x="'+Math.min(150,x(bal))+'" y="15" width="'+Math.abs(x(bal)-150)+'" height="20" fill="'+(bal>=0?'#2E7D4F':'#A8323A')+'" opacity=".85"/>'
+   +'<line x1="150" x2="150" y1="8" y2="42" stroke="#0F4A5F" stroke-width="3"/><text x="150" y="53" text-anchor="middle" font-size="11" fill="#55604F">$0</text></svg>';
+}
+function yn(b){return b?'✓':'';}
+
+/* ============ STEP 0: your account ============ */
+function s0(){
+  stage.innerHTML=`<div class="card"><h1>Money Lab</h1><p>You already know negative numbers. Now we use them the way banks do. Your <b>balance</b> is how much money your account has. If you spend more than you have, the balance goes <b>below zero</b>. That is a <b>negative balance</b>, and it means you <b>owe</b>.</p>
+  <div class="rule">Positive balance = money you have. Negative balance = money you owe. Zero = even.</div>
+  <h3>Try it: run your account</h3><p class="small">Tap deposits and spends. Do all three jobs.</p>
+  <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div style="flex:0 0 190px" id="mt"></div>
+   <div style="flex:1;min-width:0"><div id="bal" style="font-size:34px;font-weight:700"></div><div id="ow" class="small" style="font-size:17px;margin-bottom:6px"></div><div id="bills" style="min-height:70px"></div></div></div>
+  <div class="ctrl"><b>Deposit:</b><button data-d="5">+$5</button><button data-d="10">+$10</button><button data-d="20">+$20</button></div>
+  <div class="ctrl"><b>Spend:</b><button data-d="-5">−$5</button><button data-d="-10">−$10</button><button data-d="-20">−$20</button><button id="rs" style="margin-left:auto">Reset to $20</button></div>
+  <div id="tk"><div class="task" data-k="neg"><i>✓</i>Spend more than you have, so your balance goes <b>below zero</b></div><div class="task" data-k="zero"><i>✓</i>Land on exactly <b>$0</b></div><div class="task" data-k="high"><i>✓</i>Build your balance up to <b>$40 or more</b></div></div></div>`;
+  let bal=20;const got={};
+  function draw(){
+    $('mt').innerHTML=meterSVG(bal,-100,100,50);$('bal').style.color=bal<0?'#A8323A':'#2E7D4F';$('bal').textContent=m(bal);$('ow').textContent=owe(bal);$('bills').innerHTML=billsHTML(bal,16);
+    if(bal<0)got.neg=1;if(bal===0&&got.neg)got.zero=1;if(bal>=40&&got.zero)got.high=1;
+    stage.querySelectorAll('.task').forEach(t=>{if(got[t.dataset.k])t.classList.add('ok');});
+    if(got.neg&&got.zero&&got.high&&!done[cur])fin();
+  }
+  stage.querySelectorAll('.ctrl button[data-d]').forEach(b=>b.onclick=()=>{bal=Math.max(-100,Math.min(100,bal+Number(b.dataset.d)));draw();});
+  $('rs').onclick=()=>{bal=20;draw();};
+  stage.querySelector('#tk').insertAdjacentHTML('beforeend','<p class="small">Order matters a little: go below zero first, then land on $0, then climb to $40.</p>');
+  draw();
+}
+
+/* ============ STEP 1: money number line ============ */
+function s1(){
+  stage.innerHTML=`<div class="card"><h2>The money number line</h2><p>Same idea, laid out flat. <b>Left</b> of zero is money you <b>owe</b>. <b>Right</b> of zero is money you <b>have</b>. Drag the marker, or use the buttons.</p>
+  <div class="svgbox"><svg id="nl" viewBox="0 0 700 170"></svg></div>
+  <div class="row" style="justify-content:space-between"><div><div id="rd" style="font-size:30px;font-weight:700"></div><div id="rd2" class="small" style="font-size:17px"></div></div><div class="ctrl"><button id="lm">◀ −$5</button><button id="rp">+$5 ▶</button></div></div>
+  <div id="tk" style="margin-top:8px"><div class="task" data-t="-25"><i>✓</i>Find <b>−$25</b></div><div class="task" data-t="15"><i>✓</i>Find <b>$15</b></div><div class="task" data-t="-40"><i>✓</i>Find <b>−$40</b></div></div>
+  <div class="rule">The farther <b>left</b> you go, the <b>less</b> money you have. −$40 is less than −$10, because owing $40 is worse than owing $10.</div></div>`;
+  const svg=$('nl'),X=v=>40+(v+50)/100*620;let val=0;
+  let b='<rect x="40" y="40" width="310" height="60" fill="#FAEBEC"/><rect x="350" y="40" width="310" height="60" fill="#E3F0F4"/>';
+  b+='<text x="195" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#A8323A">you OWE</text><text x="505" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#17607A">you HAVE</text>';
+  b+='<line x1="40" x2="660" y1="100" y2="100" stroke="#0F4A5F" stroke-width="4"/>';
+  for(let v=-50;v<=50;v+=5){const big=v%10===0;b+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+(big?88:94)+'" y2="108" stroke="#0F4A5F" stroke-width="'+(v===0?4:2)+'"/>';if(big)b+='<text x="'+X(v)+'" y="130" text-anchor="middle" font-size="15" font-weight="'+(v===0?700:500)+'" fill="#1E2A24">'+(v<0?'−$'+(-v):'$'+v)+'</text>';}
+  svg.innerHTML=b+'<g id="mk"></g>';
+  const got={};
+  function draw(){
+    $('mk').innerHTML='<line x1="'+X(val)+'" x2="'+X(val)+'" y1="48" y2="100" stroke="'+(val<0?'#A8323A':'#17607A')+'" stroke-width="3"/><circle cx="'+X(val)+'" cy="100" r="15" fill="'+(val<0?'#A8323A':'#17607A')+'" stroke="#fff" stroke-width="3"/><text x="'+X(val)+'" y="154" text-anchor="middle" font-size="19" font-weight="700" fill="'+(val<0?'#A8323A':'#17607A')+'">'+m(val)+'</text>';
+    $('rd').textContent=m(val);$('rd').style.color=val<0?'#A8323A':'#17607A';$('rd2').textContent=owe(val)+(val!==0?' That is '+Math.abs(val)+' away from zero.':'');
+    got[val]=1;stage.querySelectorAll('.task').forEach(t=>{if(got[t.dataset.t])t.classList.add('ok');});
+    if(stage.querySelectorAll('.task.ok').length===3&&!done[cur])fin();
+  }
+  function setFrom(e){const p=svgPt(svg,e);val=Math.max(-50,Math.min(50,Math.round(((p.x-40)/620*100-50)/5)*5));draw();}
+  let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;try{svg.setPointerCapture(e.pointerId);}catch(_){}setFrom(e);});
+  svg.addEventListener('pointermove',e=>{if(drag)setFrom(e);});svg.addEventListener('pointerup',()=>{drag=false;});svg.addEventListener('pointercancel',()=>{drag=false;});
+  $('lm').onclick=()=>{val=Math.max(-50,val-5);draw();};$('rp').onclick=()=>{val=Math.min(50,val+5);draw();};
+  draw();
+}
+
+/* ============ STEP 2: make it zero ============ */
+const ZP=[{s:-35,t:0,d:1,par:3},{s:-12,t:0,d:1,par:3},{s:-47,t:0,d:1,par:5},{s:-26,t:0,d:1,par:3},{s:15,t:-10,d:-1,par:2}];
+function s2(){
+  stage.innerHTML='<div class="card"><h2>Make it zero</h2><p id="zq"></p><div id="zv"></div></div>';
+  let i=0,ok=0;
+  function puzzle(){
+    if(i>=ZP.length){SC.zero=ok+' of '+ZP.length+' in the fewest taps';$('zq').innerHTML='<b>Done: '+SC.zero+'.</b>';$('zv').innerHTML='<div class="rule">Paying off a debt moves you <b>right</b> along the number line, toward zero. Spending moves you <b>left</b>.</div>';fin();return;}
+    const p=ZP[i];let bal=p.s,taps=[],reset=false;
+    $('zq').innerHTML='<span class="small">Puzzle '+(i+1)+' of '+ZP.length+'</span><br>'+(p.d===1?'You owe <b>'+m(-p.s)+'</b>. Deposit exactly enough to get to <b>$0</b>. Try to use as few taps as you can.':'You have <b>'+m(p.s)+'</b>. Spend exactly enough to land on <b>'+m(p.t)+'</b>. Use as few taps as you can.');
+    const den=p.d===1?[20,10,5,1]:[-20,-10,-5,-1];
+    $('zv').innerHTML='<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div style="flex:0 0 190px" id="mt"></div><div style="flex:1;min-width:0"><div id="bal" style="font-size:34px;font-weight:700"></div><div id="ow" class="small" style="font-size:17px"></div><div id="bills" style="min-height:60px;margin-top:4px"></div><div id="tp" class="small" style="margin-top:6px"></div></div></div>'
+     +'<div class="ctrl">'+den.map(d=>'<button data-d="'+d+'">'+(d>0?'+$'+d:'−$'+(-d))+'</button>').join('')+'<button id="un" style="margin-left:auto">Undo</button><button id="so">Start over</button></div><div class="fb" id="zf"></div><div id="zn"></div>';
+    function draw(){
+      $('mt').innerHTML=meterSVG(bal,-60,60,20);$('bal').textContent=m(bal);$('bal').style.color=bal<0?'#A8323A':'#2E7D4F';$('ow').textContent=owe(bal);$('bills').innerHTML=billsHTML(bal,12);
+      $('tp').textContent='Taps so far: '+taps.length+'  ·  Fewest possible: '+p.par;
+      const over=p.d===1?bal>p.t:bal<p.t;
+      if(bal===p.t){const par=taps.length<=p.par&&!reset;if(par)ok++;$('zf').className='fb good';$('zf').textContent=(par?'Perfect! ':'You did it. ')+'You landed on '+m(p.t)+' in '+taps.length+' tap'+(taps.length===1?'':'s')+'. The fewest possible is '+p.par+'.';
+        stage.querySelectorAll('.ctrl button').forEach(b=>b.disabled=true);$('zn').innerHTML='<button class="btn" id="znx">'+(i+1<ZP.length?'Next puzzle →':'Finish')+'</button>';$('znx').onclick=()=>{i++;puzzle();};}
+      else if(over){$('zf').className='fb bad';$('zf').textContent='Too far! You went past '+m(p.t)+'. Tap Undo.';}
+      else{$('zf').className='fb';$('zf').textContent='';}
+    }
+    stage.querySelectorAll('.ctrl button[data-d]').forEach(b=>b.onclick=()=>{const d=Number(b.dataset.d);bal+=d;taps.push(d);draw();});
+    $('un').onclick=()=>{if(taps.length){bal-=taps.pop();draw();}};
+    $('so').onclick=()=>{bal=p.s;taps=[];reset=true;draw();};
+    draw();
+  }
+  puzzle();
+}
+
+/* ============ STEP 3: which is worse ============ */
+const WR=[
+ {a:-40,b:-15,q:'Which balance is <b>worse</b>?',c:-40,why:'−$40 means owing $40. That is more debt than owing $15, so it is worse.'},
+ {a:-8,b:5,q:'Which balance is <b>more money</b>?',c:5,why:'$5 is right of zero. −$8 is left of zero. Any positive amount beats any negative one.'},
+ {a:-25,b:-30,q:'Which balance is <b>greater</b> (more money)?',c:-25,why:'Owing $25 is better than owing $30. −25 is farther right on the number line, so it is greater, even though 30 is the bigger number.'},
+ {a:-12,b:0,q:'Which would you <b>rather have</b> in your account?',c:0,why:'$0 means you owe nothing. −$12 means you owe $12. Zero is greater.'},
+ {a:-60,b:-6,q:'Which balance is <b>worse</b>?',c:-60,why:'Owing $60 is much worse than owing $6. −60 is far to the left of −6.'},
+ {a:-17,b:-71,q:'Which balance is <b>greater</b> (more money)?',c:-17,why:'−17 is farther right than −71, so it is greater. Owing $17 is a smaller debt than owing $71.'}
+];
+function s3(){
+  stage.innerHTML='<div class="card"><h2>Which is worse?</h2><p class="small">Two accounts. Pick the one that fits the question. One try each.</p><div id="wq"></div></div>';
+  let i=0,good=0;
+  function show(){
+    if(i>=WR.length){SC.worse=good+' of '+WR.length;$('wq').innerHTML='<h3>'+SC.worse+' on the first try</h3><div class="rule">With negatives, the number that <b>looks</b> bigger can be the <b>smaller</b> amount of money. Think of the number line: farther right is always greater.</div>';fin();return;}
+    const it=WR[i];
+    $('wq').innerHTML='<div class="small">Round '+(i+1)+' of '+WR.length+'</div><div class="qt">'+it.q+'</div><div class="flips" style="grid-template-columns:1fr 1fr">'
+     +[it.a,it.b].map((v,k)=>'<button class="flip" data-v="'+v+'" style="text-align:center"><div style="font-size:34px;font-weight:700;color:'+(v<0?'#A8323A':'#2E7D4F')+'">'+m(v)+'</div>'+miniBar(v)+'<div style="margin-top:4px">'+billsHTML(v,6)+'</div></button>').join('')
+     +'</div><div id="wf"></div><div id="wn"></div>';
+    $('wq').querySelectorAll('.flip').forEach(b=>b.onclick=()=>{
+      $('wq').querySelectorAll('.flip').forEach(x=>x.disabled=true);const ok=Number(b.dataset.v)===it.c;if(ok)good++;
+      b.style.borderColor=ok?'#2E7D4F':'#A8323A';b.style.background=ok?'#EEF7F1':'#FAEBEC';
+      if(!ok)$('wq').querySelectorAll('.flip').forEach(x=>{if(Number(x.dataset.v)===it.c){x.style.borderColor='#2E7D4F';x.style.background='#EEF7F1';}});
+      $('wf').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+m(it.c)+'.')+'</div><div class="small">'+it.why+'</div>';
+      $('wn').innerHTML='<button class="btn" id="wnx" style="margin-top:8px">'+(i+1<WR.length?'Next →':'Finish')+'</button>';$('wnx').onclick=()=>{i++;show();};
+    });
+  }
+  show();
+}
+
+/* ============ STEPS 4-5: ledgers ============ */
+const LEDG=[
+ {key:'led1',h:'Lemonade stand ledger',intro:'You run a lemonade stand. You start with <b>$10</b>. After each event, type your new balance. Watch the meter.',s:10,tx:[[25,'Sold lemonade at the soccer game'],[-40,'Bought a new pitcher, cups and a sign'],[12,'Sold lemonade after school'],[-20,'Paid for a banner'],[30,'Big weekend sales'],[-8,'Bought lemons']]},
+ {key:'led2',h:'Game account ledger',intro:'Your game account starts at <b>−$15</b>. You owe $15 from a game you borrowed money for. Type the new balance after each event.',s:-15,tx:[[20,'Birthday money'],[-35,'Bought a new game'],[-12,'Bought a skin pack'],[50,'Mowed lawns all weekend'],[-8,'Bought a snack'],[-6,'Bought a gift card']]}
+];
+function ledger(L){
+  stage.innerHTML='<div class="card"><h2>'+L.h+'</h2><p>'+L.intro+'</p><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div style="flex:0 0 190px" id="mt"></div><div style="flex:1;min-width:0"><table class="t" id="lt"><tr><th>Event</th><th>Amount</th><th>Balance</th></tr></table><div id="lq"></div><div class="fb" id="lf"></div></div></div></div>';
+  let k=0,bal=L.s,first=0;
+  const tbl=$('lt');tbl.insertAdjacentHTML('beforeend','<tr><td>Start</td><td></td><td><b style="color:'+(bal<0?'#A8323A':'#2E7D4F')+'">'+m(bal)+'</b></td></tr>');
+  function ask(){
+    $('mt').innerHTML=meterSVG(bal,-60,60,20);
+    if(k>=L.tx.length){SC[L.key]=first+' of '+L.tx.length;$('lq').innerHTML='<h3>'+SC[L.key]+' on the first try</h3><div class="rule">Adding a positive moves you <b>right</b>. Adding a negative (a spend) moves you <b>left</b>. You can cross zero in either direction.</div>';$('lf').textContent='';fin();return;}
+    const t=L.tx[k];
+    $('lq').innerHTML='<div class="qt" style="font-size:18px">'+(t[0]>0?'+':'−')+'$'+Math.abs(t[0])+' · '+t[1]+'</div><div class="row"><span class="small">New balance:</span><input class="num" id="li" inputmode="text" autocomplete="off" placeholder="type it" style="width:130px"><button class="btn" id="lc">Check</button></div>';
+    const inp=$('li');inp.focus();
+    function chk(){const v=parse(inp.value);if(isNaN(v)){$('lf').className='fb bad';$('lf').textContent='Type a number. Use a minus sign for a negative balance.';return;}
+      const exp=bal+t[0],ok=v===exp;if(ok)first++;
+      $('lf').className='fb '+(ok?'good':'bad');$('lf').textContent=ok?'Right.':'Not quite. '+m(bal)+' '+(t[0]>=0?'+':'−')+' $'+Math.abs(t[0])+' = '+m(exp)+'.';
+      bal=exp;tbl.insertAdjacentHTML('beforeend','<tr><td>'+t[1]+'</td><td>'+(t[0]>0?'+':'−')+'$'+Math.abs(t[0])+'</td><td><b style="color:'+(bal<0?'#A8323A':'#2E7D4F')+'">'+m(bal)+'</b></td></tr>');
+      k++;$('lq').innerHTML='<button class="btn" id="lnx" style="margin-top:6px">'+(k<L.tx.length?'Next event →':'See results')+'</button>';$('lnx').onclick=()=>{$('lf').textContent='';ask();};$('mt').innerHTML=meterSVG(bal,-60,60,20);}
+    $('lc').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};
+  }
+  ask();
+}
+function s4(){ledger(LEDG[0]);}
+function s5(){ledger(LEDG[1]);}
+
+/* ============ STEP 6: lab check ============ */
+function s6(){
+  stage.innerHTML='<div class="card"><h2>Money check</h2><p class="small">11 questions. One try each. Use a minus sign for negative answers, like −15.</p><div id="qz"></div></div>';
+  runQuiz($('qz'),[
+   {t:'num',q:'Your balance is <b>−$18</b>. You deposit <b>$25</b>. What is your new balance?',a:7,unit:'dollars'},
+   {t:'num',q:'Your balance is <b>−$12</b>. You spend <b>$9</b> more. What is your new balance?',a:-21,unit:'dollars'},
+   {t:'mc',q:'Which balance is <b>worse</b>?',o:['−$45','−$54','$0','$3'],a:1,why:'Owing $54 is more debt than owing $45.'},
+   {t:'mc',q:'Your balance went from <b>$10</b> to <b>−$14</b>. What happened?',o:['You deposited $24','You spent $24','You spent $4','You deposited $4'],a:1,why:'It went down by 24, so you spent $24. You spent all $10 and then went $14 into debt.'},
+   {t:'num',q:'Your balance went from <b>−$30</b> to <b>−$8</b>. How much did you deposit?',a:22,unit:'dollars'},
+   {t:'num',q:'You owe <b>$37</b> (balance −$37). How much must you deposit to get to exactly $0?',a:37,unit:'dollars'},
+   {t:'mc',q:'Is <b>−$20</b> greater than <b>−$30</b>?',o:['Yes, because owing $20 is less debt than owing $30','No, because 20 is smaller than 30','No, because negative numbers are never greater','They are equal'],a:0},
+   {t:'mc',q:'Put these balances in order from <b>least</b> to <b>greatest</b>: <b>−$5, $3, −$12, $0</b>',o:['−$12, −$5, $0, $3','−$5, −$12, $0, $3','$3, $0, −$5, −$12','$0, $3, −$5, −$12'],a:0,why:'Farthest left is least: −12, then −5, then 0, then 3.'},
+   {t:'num',q:'One account has <b>−$15</b> and another has <b>$25</b>. How far apart are they on the number line?',a:40,unit:'dollars',why:'From −15 up to 0 is 15, then 0 up to 25 is 25. 15 + 25 = 40.'},
+   {t:'num',q:'Your balance is <b>$20</b>. You buy a game for <b>$35</b>. What is your balance now?',a:-15,unit:'dollars'},
+   {t:'ex',q:'A friend says: "−$50 is <b>more</b> money than −$10, because 50 is bigger than 10." Is your friend right? Explain.',m:'The friend is wrong. −$50 means owing $50 and −$10 means owing $10. Owing more is worse, so −$50 is less money. On the number line −50 is farther left than −10, so −50 is less than −10.'}
+  ],r=>{SC.lab=r;const auto=r.filter(x=>!x.ex),g=auto.filter(x=>x.ok).length;SC.labScore=g+' of '+auto.length;
+    $('qz').innerHTML='<h2>Money check: '+SC.labScore+' on the auto-scored questions</h2><p>The last question is explain-it. Mom reads it next.</p>';fin();});
+}
+
+/* ============ STEP 7: summary ============ */
+function s7(){
+  const r=SC.lab||[];const ex=r.find(x=>x.ex);const miss=r.filter(x=>!x.ex&&!x.ok);
+  stage.innerHTML='<div class="card"><h1>Money Lab complete</h1>'
+   +'<table class="t"><tr><th>Part</th><th>Result</th></tr><tr><td>Make it zero</td><td>'+(SC.zero||'-')+'</td></tr><tr><td>Which is worse?</td><td>'+(SC.worse||'-')+'</td></tr><tr><td>Lemonade stand ledger</td><td>'+(SC.led1||'-')+'</td></tr><tr><td>Game account ledger</td><td>'+(SC.led2||'-')+'</td></tr><tr><td><b>Money check</b></td><td><b>'+(SC.labScore||'-')+'</b></td></tr></table>'
+   +(miss.length?'<h3>Missed on the money check</h3>'+miss.map(x=>'<div class="ex">'+x.q+'<br><b>Answer:</b> '+esc(x.ans)+' &nbsp;<span class="small">(you wrote '+esc(x.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+   +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+   +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out. It goes deeper on the week 4 idea of owing money.</p>'
+   +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/4">Back to the lesson</a> <button class="btn alt" onclick="location.reload()">Do it again</button></div></div>';
+}
+
+const STEPS=[{t:'Your account',f:s0},{t:'Money number line',f:s1},{t:'Make it zero',f:s2},{t:'Which is worse?',f:s3},{t:'Lemonade ledger',f:s4},{t:'Game ledger',f:s5},{t:'Money check',f:s6},{t:'Done',f:s7}];
+(function(){let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);})();
+</script>
+</body>
+</html>
