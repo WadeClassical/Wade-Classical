@@ -63,6 +63,11 @@ svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-web
 .task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
 .task.ok i{background:var(--ok);border-color:var(--ok)}
 input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
 .ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
 @media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
 </style>
@@ -142,11 +147,35 @@ function s0(){
   <div class="ctrl" id="pu"><button data-u="mm">19 mm</button><button data-u="cm">19 cm</button><button data-u="m">19 m</button></div>
   <div class="small" id="pmsg">Tap one to see what it would mean.</div></div>
   <div class="card"><h2>The four base units</h2>
-  <table class="t"><tr><th>You measure</th><th>Base unit</th><th>Tool</th></tr>
-  <tr><td>Length</td><td>meter (m)</td><td>ruler, meter stick, tape measure</td></tr>
-  <tr><td>Mass</td><td>gram (g)</td><td>balance or kitchen scale</td></tr>
-  <tr><td>Liquid volume</td><td>liter (L)</td><td>graduated cylinder, measuring cup</td></tr>
-  <tr><td>Temperature</td><td>degrees Celsius (°C)</td><td>thermometer</td></tr></table>
+  <p class="small">Each thing you measure has a base unit and a tool. Here is what each one looks like.</p>
+  <div class="ugrid">
+   <div class="ucard"><svg viewBox="0 0 200 120"><rect x="10" y="48" width="180" height="22" fill="#dbe5ec" stroke="#17607A" stroke-width="1.5"/>
+     ${[...Array(21)].map((_,k)=>'<line x1="'+(10+k*9)+'" y1="70" x2="'+(10+k*9)+'" y2="'+(70-(k%2===0?11:6))+'" stroke="#1E2A24" stroke-width="'+(k%2===0?1.2:.8)+'"/>').join('')}
+     <text x="10" y="90" font-size="11" font-weight="700" fill="#0F4A5F">0</text><text x="190" y="90" text-anchor="end" font-size="11" font-weight="700" fill="#0F4A5F">1 m = 100 cm</text>
+     <rect x="24" y="2" width="30" height="40" rx="2" fill="#E3F0F4" stroke="#17607A" stroke-width="1.5"/><circle cx="48" cy="24" r="2.5" fill="#17607A"/><line x1="58" y1="24" x2="74" y2="24" stroke="#A8323A" stroke-width="1.2" stroke-dasharray="3 2"/><text x="78" y="27" font-size="9" fill="#A8323A">doorknob ≈ 1 m high</text>
+     <text x="100" y="109" text-anchor="middle" font-size="10" fill="#55604F">One meter is about one big step.</text></svg>
+     <b>Length</b><span>base unit: <b>meter (m)</b></span><span>tool: ruler, meter stick, tape measure</span></div>
+   <div class="ucard"><svg viewBox="0 0 200 120"><rect x="30" y="84" width="100" height="14" rx="4" fill="#8c98a3"/><rect x="40" y="66" width="80" height="18" rx="3" fill="#dbe5ec" stroke="#17607A" stroke-width="1.5"/>
+     <circle cx="80" cy="44" r="22" fill="#fff" stroke="#17607A" stroke-width="2"/><line x1="80" y1="44" x2="92" y2="32" stroke="#A8323A" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="44" r="2.5" fill="#1E2A24"/>
+     <text x="80" y="62" text-anchor="middle" font-size="8" fill="#55604F">g</text>
+     <rect x="150" y="46" width="30" height="11" rx="5.5" fill="none" stroke="#51606b" stroke-width="1.5"/><rect x="154" y="49" width="20" height="5" rx="2.5" fill="none" stroke="#51606b" stroke-width="1.2"/>
+     <text x="165" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#0F4A5F">≈ 1 g</text>
+     <text x="100" y="112" text-anchor="middle" font-size="10" fill="#55604F">A paper clip is about 1 gram.</text></svg>
+     <b>Mass</b><span>base unit: <b>gram (g)</b></span><span>tool: balance or kitchen scale</span></div>
+   <div class="ucard"><svg viewBox="0 0 200 120"><rect x="44" y="8" width="14" height="14" rx="2" fill="#E3F0F4" stroke="#17607A" stroke-width="1.5"/><rect x="30" y="22" width="42" height="78" rx="10" fill="#F4F8FA" stroke="#17607A" stroke-width="2"/><rect x="31" y="44" width="40" height="55" rx="9" fill="#7db4cb" opacity=".8"/><text x="51" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0F4A5F">1 L</text>
+     <rect x="128" y="20" width="22" height="80" rx="3" fill="#F4F8FA" stroke="#17607A" stroke-width="2"/><rect x="129" y="58" width="20" height="41" fill="#7db4cb" opacity=".8"/><path d="M129 58 Q139 63 149 58" fill="none" stroke="#2f7f9d" stroke-width="1.5"/>
+     ${[...Array(9)].map((_,k)=>'<line x1="128" y1="'+(28+k*8)+'" x2="'+(128-(k%2===0?9:5))+'" y2="'+(28+k*8)+'" stroke="#1E2A24"/>').join('')}
+     <text x="139" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#0F4A5F">mL</text>
+     <text x="100" y="112" text-anchor="middle" font-size="10" fill="#55604F">A big water bottle is about 1 L = 1,000 mL.</text></svg>
+     <b>Liquid volume</b><span>base unit: <b>liter (L)</b></span><span>tool: graduated cylinder, measuring cup</span></div>
+   <div class="ucard"><svg viewBox="0 0 200 120"><rect x="38" y="8" width="12" height="86" rx="6" fill="#F4F8FA" stroke="#17607A" stroke-width="1.8"/><circle cx="44" cy="100" r="9" fill="#c0392b" stroke="#17607A" stroke-width="1.8"/><rect x="41" y="58" width="6" height="42" fill="#c0392b"/>
+     <g font-size="11" fill="#0F4A5F"><line x1="50" y1="16" x2="60" y2="16" stroke="#1E2A24"/><text x="64" y="20" font-weight="700">100 °C</text><text x="112" y="20" fill="#55604F">water boils</text>
+     <line x1="50" y1="42" x2="60" y2="42" stroke="#1E2A24"/><text x="64" y="46" font-weight="700">37 °C</text><text x="112" y="46" fill="#55604F">your body</text>
+     <line x1="50" y1="58" x2="60" y2="58" stroke="#1E2A24"/><text x="64" y="62" font-weight="700">20 °C</text><text x="112" y="62" fill="#55604F">a room</text>
+     <line x1="50" y1="84" x2="60" y2="84" stroke="#1E2A24"/><text x="64" y="88" font-weight="700">0 °C</text><text x="112" y="88" fill="#55604F">water freezes</text></g>
+     <text x="110" y="112" text-anchor="middle" font-size="10" fill="#55604F"></text></svg>
+     <b>Temperature</b><span>base unit: <b>degrees Celsius (°C)</b></span><span>tool: thermometer</span></div>
+  </div>
   <h3>Where metric is used for real</h3>
   <div class="chips"><div class="chip"><b>Science labs</b>Every lab in the world records data in metric.</div><div class="chip"><b>Medicine</b>A dose is measured in mL or mg, because a tiny mistake matters.</div><div class="chip"><b>Sports</b>The Olympic 100 m dash. A 5K race is 5 kilometers.</div><div class="chip"><b>Your kitchen</b>A 2-liter soda bottle. Ingredients in grams and mL.</div></div>
   <div class="rule">In 1999 NASA lost a $125 million Mars spacecraft because one team's numbers were in metric and another team's were not. Units matter.</div></div>`;
