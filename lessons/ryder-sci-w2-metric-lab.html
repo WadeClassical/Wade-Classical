@@ -136,7 +136,9 @@ function runQuiz(host,items,cb){
 function s0(){
   stage.innerHTML=`<div class="card"><h1>Metric Lab</h1><p>Scientists in every country measure in <b>metric</b>, so everyone gets the same answer. Today you will measure with a ruler, a cylinder, a thermometer and a balance, and you will learn why metric is easy: it is all built on <b>tens</b>.</p>
   <div class="rule">A number alone is not a measurement. A measurement is a number <b>and</b> a unit.</div>
-  <h3>Try it: your pencil is 19 ___ long.</h3>
+  <h3>Try it: this new pencil is 19 ___ long.</h3>
+  <div class="svgbox"><svg viewBox="-8 -1 218 40" style="aspect-ratio:218/40"><g>${rulerSVG()}</g><g transform="translate(0,15)">${OBJ[3].svg}</g><g id="pb"></g></svg></div>
+  <p class="small">Here is the pencil next to a ruler. Which unit makes "19" true? Tap one to see that length marked on the ruler.</p>
   <div class="ctrl" id="pu"><button data-u="mm">19 mm</button><button data-u="cm">19 cm</button><button data-u="m">19 m</button></div>
   <div class="small" id="pmsg">Tap one to see what it would mean.</div></div>
   <div class="card"><h2>The four base units</h2>
@@ -148,8 +150,12 @@ function s0(){
   <h3>Where metric is used for real</h3>
   <div class="chips"><div class="chip"><b>Science labs</b>Every lab in the world records data in metric.</div><div class="chip"><b>Medicine</b>A dose is measured in mL or mg, because a tiny mistake matters.</div><div class="chip"><b>Sports</b>The Olympic 100 m dash. A 5K race is 5 kilometers.</div><div class="chip"><b>Your kitchen</b>A 2-liter soda bottle. Ingredients in grams and mL.</div></div>
   <div class="rule">In 1999 NASA lost a $125 million Mars spacecraft because one team's numbers were in metric and another team's were not. Units matter.</div></div>`;
-  const msgs={mm:'19 mm is about the width of your thumb. That is a tiny pencil!',cm:'19 cm is a normal new pencil. That is the one.',m:'19 m is longer than a school bus. Not a pencil!'};
-  stage.querySelectorAll('#pu button').forEach(b=>b.onclick=()=>{$('pmsg').textContent=msgs[b.dataset.u];});
+  const msgs={mm:'19 mm is about the width of your thumb. See how tiny that piece is next to the pencil? Not a pencil-length.',cm:'19 cm matches the pencil exactly. That is the one!',m:'19 m would be 100 pencils end to end, longer than a school bus. Not a pencil!'};
+  const bars={
+    mm:'<rect x="0" y="25" width="19" height="4.5" fill="#A8323A"/><text x="22" y="29" font-size="4" font-weight="700" fill="#A8323A">19 mm: only this much</text>',
+    cm:'<rect x="0" y="25" width="190" height="4.5" fill="#2E7D4F"/><text x="95" y="28.7" text-anchor="middle" font-size="3.6" font-weight="700" fill="#fff">19 cm: the whole pencil</text>',
+    m:'<rect x="0" y="25" width="200" height="4.5" fill="#A8323A"/><polygon points="200,23 208,27.25 200,31.5" fill="#A8323A"/><text x="100" y="28.7" text-anchor="middle" font-size="3.6" font-weight="700" fill="#fff">19 m keeps going off the ruler: 100 pencils long</text>'};
+  stage.querySelectorAll('#pu button').forEach(b=>b.onclick=()=>{$('pmsg').textContent=msgs[b.dataset.u];$('pb').innerHTML=bars[b.dataset.u];});
   fin();
 }
 
