@@ -153,6 +153,8 @@ label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px;font-wei
 button.canrow{cursor:pointer}
 .canbox>.canrow:first-of-type{margin-top:6px}
 .canrow .cb{width:24px;height:24px;flex:none;border:2px solid #9AA7B5;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:#fff}
+.canrow .cb.ro{border:0;background:none;color:#9AA7B5;font-size:20px}
+.canrow.on .cb.ro{background:none;color:var(--ok)}
 .canrow.on .cb{background:var(--ok);border-color:var(--ok)}
 .gapwk{padding:10px 0;border-top:1px solid var(--line)}
 .pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -484,7 +486,7 @@ function canBlock(kid,n,mom){
   if(mom&&!locked)h+='<div class="small muted">Tap each one you have seen '+esc(KIDS[kid].name)+' do. Every one must be checked to master the week.</div>';
   L.forEach((x,i)=>{
     const on=canDone(kid,n,i);
-    const inner='<span class="cb">'+(on?'✓':'')+'</span><span>'+esc(canText(x))+'</span>';
+    const inner=mom?'<span class="cb">'+(on?'✓':'')+'</span><span>'+esc(canText(x))+'</span>':'<span class="cb ro">'+(on?'✓':'•')+'</span><span>'+esc(canText(x))+'</span>';
     h+=(mom&&!locked)?'<button class="canrow'+(on?' on':'')+'" onclick="canToggle(\''+kid+'\','+n+','+i+')">'+inner+'</button>':'<div class="canrow'+(on?' on':'')+'">'+inner+'</div>';
   });
   return h+'</div>';
