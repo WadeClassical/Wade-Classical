@@ -991,15 +991,22 @@ function sciPace(kid,n){return sciW(kid,n)[6]||5;}
 function sciLeft(kid){let d=0,c=0;SCI[kid].weeks.forEach(w=>{if(sciOpen(kid,w[0])){d+=sciPace(kid,w[0]);c++;}});return {d:d,c:c};}
 function sciMastered(kid){return SCI[kid].weeks.filter(w=>sciSt(kid,w[0])==='mastered').length;}
 function sciOpen(kid,n){const s=sciSt(kid,n);return s!=='mastered'&&s!=='skipped';}
-function sciFocus(kid){const c=getIn('sci/current/'+kid);return c&&sciW(kid,c)&&sciOpen(kid,c)?c:0;}
+function sciFocus(kid){
+  const pd=getIn('sci/pending/'+kid);let c=getIn('sci/current/'+kid);
+  if(pd&&pd.n&&pd.start){if(pd.start<=todayKey())c=pd.n;else if(c===pd.n)c=0;}
+  return c&&sciW(kid,c)&&sciOpen(kid,c)?c:0;}
 function sciNext(kid){const f=sciFocus(kid);if(f)return f;const w=SCI[kid].weeks.find(x=>sciOpen(kid,x[0]));return w?w[0]:0;}
 function sciPick(kid,n){SSEL[kid]=n;render();}
 function sciSet(kid,n,st){
-  if(st==='focus'){put('sci/current/'+kid,n);toast('Week '+n+' is '+SCI[kid].name+'\'s science focus');return;}
+  if(st==='focus'){
+    const el=document.getElementById('sfd'+kid);const start=(el&&el.value)||todayKey();
+    if(start>todayKey()){if(getIn('sci/current/'+kid)===n)put('sci/current/'+kid,null);put('sci/pending/'+kid,{n:n,start:start});toast('Science week '+n+' will start '+fmtDay(parseKey(start))+'. Until then '+SCI[kid].name+' stays on the current science week.');return;}
+    put('sci/pending/'+kid,null);put('sci/current/'+kid,n);toast('Week '+n+' is '+SCI[kid].name+'\'s science focus');return;}
   if(st==='mastered'){const o={};sciCans(kid,n).forEach((x,i)=>{o[i]=1;});put('sci/can/'+kid+'/w'+n,o);put('sci/progress/'+kid+'/w'+n,'mastered');}
   else if(st==='skipped'){put('sci/progress/'+kid+'/w'+n,'skipped');}
   else{put('sci/progress/'+kid+'/w'+n,null);put('sci/can/'+kid+'/w'+n,null);}
   if(st!==''&&getIn('sci/current/'+kid)===n)put('sci/current/'+kid,null);
+  if(st!==''){const pd=getIn('sci/pending/'+kid);if(pd&&pd.n===n)put('sci/pending/'+kid,null);}
 }
 function sciToggle(kid,n,i){
   if(sciSt(kid,n)==='mastered')return;
@@ -1040,7 +1047,9 @@ function sciView(kid){
     h+=locked?'<div class="canrow'+(on?' on':'')+'">'+inner+'</div>':'<button class="canrow'+(on?' on':'')+'" onclick="sciToggle(\''+kid+'\','+n+','+i+')">'+inner+'</button>';
   });
   h+='</div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">'
+   +'<span class="small muted" style="align-self:center">Starting</span><input type="date" id="sfd'+kid+'" value="'+todayKey()+'" style="width:auto;padding:6px 8px">'
    +'<button class="btn sm k" onclick="sciSet(\''+kid+'\','+n+',\'focus\')">Make this week\'s focus</button>'
+   +(function(){const pd=getIn('sci/pending/'+kid);return pd&&pd.n===n&&pd.start>todayKey()?'<span class="small" style="align-self:center;color:var(--forest);font-weight:600">Starts '+fmtDay(parseKey(pd.start))+'</span>':'';})()
    +'<button class="btn sm ok" onclick="sciSet(\''+kid+'\','+n+',\'mastered\')">Mark mastered</button>'
    +'<button class="btn sm warn" onclick="sciSet(\''+kid+'\','+n+',\'skipped\')">Skip for now</button>'
    +(st?'<button class="btn sm alt" onclick="sciSet(\''+kid+'\','+n+',\'\')">Reopen</button>':'')
