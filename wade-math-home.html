@@ -804,9 +804,26 @@ function pinView(){
 function kidView(kid,tab,arg,kind){
   const K=KIDS[kid];
   const cur=suggested(kid);const w=cur?weekObj(kid,cur):null;
-  let h='<div class="'+K.cls+'"><div class="khead"><h1>'+esc(K.name)+'\'s math</h1><div class="sub">'+esc(fmtDay(new Date()))+'</div></div>';
+  let h='<div class="'+K.cls+'"><div class="khead"><h1>'+esc(K.name)+'\'s school work</h1><div class="sub">'+esc(fmtDay(new Date()))+'</div></div>';
   h+='<div class="tabs"><a class="tab '+(tab==='today'?'on':'')+'" href="#/kid/'+kid+'">Today</a><a class="tab '+(tab==='week'?'on':'')+'" href="#/kid/'+kid+'/week">This week</a><a class="tab '+(tab==='month'?'on':'')+'" href="#/kid/'+kid+'/month">This month</a><a class="tab '+(tab==='report'?'on':'')+'" href="#/kid/'+kid+'/report">My grades</a></div>';
   if(tab==='quiz')h+=quizView(kid,Number(arg),kind);else if(tab==='week')h+=kidWeek(kid);else if(tab==='month')h+=kidMonth(kid);else if(tab==='report')h+=kidReport(kid);else h+=kidToday(kid,w);
+  return h+'</div>';
+}
+/* science on the kid's Today: shows the week Mom set as the science focus, but only when it has labs or practice sets */
+function sciTodayCard(kid){
+  if(typeof sciFocus!=='function'||!SCI[kid])return '';
+  const n=sciFocus(kid);if(!n)return '';
+  const w=sciW(kid,n);if(!w)return '';
+  const labs=labsFor('sci',kid,n);
+  const P=(typeof SPRAC!=='undefined'&&SPRAC[kid]&&SPRAC[kid][n])||{};const ps=Object.keys(P);
+  if(!labs.length&&!ps.length)return '';
+  let h='<div class="card" style="border-top:6px solid var(--kc,var(--teal))"><div class="small muted">SCIENCE THIS WEEK</div><h2 style="font-size:24px">Week '+w[0]+': '+esc(w[1])+'</h2><div class="small muted">'+esc(w[3])+'</div>';
+  h+=labsBlock('sci',kid,n);
+  if(ps.length){
+    h+='<div style="margin-top:12px"><b>Practice</b><div class="small muted">You can try these again any time.</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">';
+    ps.forEach(s=>{const b=typeof sprBest==='function'?sprBest(kid,n,s):null;h+='<button class="btn sm k" onclick="sprOpen(\''+kid+'\','+n+',\''+s+'\')">Day '+P[s].day+': Practice '+s+(b?' (best '+b.right+' of '+P[s].qs.length+')':'')+'</button>';});
+    h+='</div></div>';
+  }
   return h+'</div>';
 }
 function kidToday(kid,w){
@@ -818,6 +835,7 @@ function kidToday(kid,w){
      +(m.pin?'':' <button class="btn sm alt" style="margin-top:8px" onclick="dismissMsg(\''+kid+'\',\''+m.id+'\')">Got it</button>')+'</div>';});
   if(w)h+='<div class="card focus"><div class="small muted">THIS WEEK</div><h2 style="font-size:26px">Week '+w[0]+': '+esc(w[1])+'</h2><div class="small muted">'+esc(w[2])+'</div></div>';
   if(w)h+='<div class="card"><h3 style="font-size:22px">How to finish this week</h3>'+pathCard(kid,w[0],false)+'</div>';
+  h+=sciTodayCard(kid);
   const items=assignList(kid);
   const today=items.filter(a=>a.date===tk).sort((a,b)=>a.ts-b.ts);
   const open=items.filter(a=>a.date&&a.date<tk&&(!a.done||a.grade==='redo'||a.grade==='needs')&&a.grade!=='got').sort((a,b)=>a.date<b.date?-1:1);
