@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Science Week 8 · Solutions and Separating Mixtures Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sbin{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px;min-height:110px;cursor:pointer;text-align:center}
+.sbin b{display:block;color:var(--teal-d);font-size:18px}
+.sbin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.sbin .got span{background:var(--tint);border-radius:8px;padding:2px 8px;font-size:14px;font-weight:500}
+.sitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sitem{font:500 16px Jost,sans-serif;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.sitem.sel{border-color:var(--teal);background:var(--tint);font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stp b.lb{min-width:96px;font-weight:600}
+.stp button{width:40px;height:40px;border-radius:10px;border:2px solid var(--teal);background:#fff;font:700 22px Jost,sans-serif;color:var(--teal);cursor:pointer}
+.stp span.v{min-width:34px;text-align:center;font:700 24px Jost,sans-serif;color:var(--teal-d)}
+.ptw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.pt{display:grid;grid-template-columns:repeat(18,34px);gap:2px;min-width:640px}
+.pt .tl{height:40px;border:2px solid var(--line);border-radius:6px;background:#fff;font:700 14px Jost,sans-serif;text-align:center;cursor:pointer;color:var(--ink);line-height:1.05;padding:3px 0}
+.pt .tl small{display:block;font-weight:500;font-size:9px;color:var(--muted)}
+.pt .tl.m{background:#CFE8F2;border-color:#4A90B0}.pt .tl.n{background:#FFE7B8;border-color:#D79A2B}.pt .tl.x{background:#E3D4F4;border-color:#8E63B8}
+.pt .tl.bad{outline:3px solid var(--bad)}
+.legend span{display:inline-block;margin-right:12px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.osteps{counter-reset:o;margin:8px 0}.osteps>div{background:var(--tint);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:500}
+.osteps>div:before{counter-increment:o;content:counter(o)'. ';font-weight:700;color:var(--teal-d)}
+.bw{height:18px;border-radius:9px;background:var(--tint);overflow:hidden;margin:4px 0}.bw i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .2s}
+.mol{font:700 30px Jost,sans-serif;color:var(--teal-d);text-align:center;margin:6px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/8">← Lesson</a><div class="title">Solutions Lab</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/,/g,'').replace(/[a-zA-Z°³]+/g,'').trim();if(s===''||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';return (+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};
+let SAVEKEY='';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
+function fin(){done[cur]=true;save();updNav();}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
+$('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+
+/* ---------- shared pieces ---------- */
+function selHTML(id,opts,ph){return '<select id="'+id+'" style="font:500 16px Jost,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px;background:#fff;max-width:100%"><option value="">'+(ph||'choose...')+'</option>'+opts.map((o,i)=>'<option value="'+i+'">'+esc(o)+'</option>').join('')+'</select>';}
+function mcBlock(host,q,opts,ans,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div id="mo"></div><div id="mf"></div>';
+  const mo=host.querySelector('#mo'),mf=host.querySelector('#mf');let tries=0,fin_=false;
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;
+    b.onclick=()=>{if(fin_)return;tries++;
+      if(k===ans){fin_=true;b.classList.add('right');[...mo.children].forEach(x=>x.disabled=true);mf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+      else{b.classList.add('wrong');b.disabled=true;mf.innerHTML='<div class="fb bad">Not quite. Try another one.</div>';}};
+    mo.appendChild(b);});
+}
+function numBlock(host,q,unit,ans,tol,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div class="row"><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(unit||'')+'</span><button class="btn" id="nc">Check</button></div><div id="nf"></div>';
+  const inp=host.querySelector('#ni'),btn=host.querySelector('#nc'),nf=host.querySelector('#nf');let tries=0;
+  function chk(){const v=parse(inp.value);if(isNaN(v)){nf.innerHTML='<div class="fb bad">Type a number.</div>';return;}tries++;
+    if(near(v,ans,tol)){inp.disabled=true;btn.disabled=true;nf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+    else nf.innerHTML='<div class="fb bad">Not quite'+(tries>=2&&why?'. Hint: '+why:'. Try again.')+'</div>';}
+  btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};
+}
+function seq(host,stages,done_){ // run stages one after another, each stage = function(slot,next)
+  let i=0;function run(){if(i>=stages.length){done_&&done_();return;}
+    const d=document.createElement('div');d.className='card';host.appendChild(d);
+    stages[i](d,()=>{i++;setTimeout(run,250);});if(i>0)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  run();}
+
+
+/* ---------- extra helpers ---------- */
+function flipCards(host,W,onAll){
+  const seen=new Set(),n=W.length;
+  host.innerHTML='<div class="flips">'+W.map((w,i)=>'<div class="flip" data-i="'+i+'"><div class="ff"><b>'+w[0]+'</b><span>tap to flip</span></div><div class="fk">'+w[1]+(w[2]?'<br><i class="small">Example: '+w[2]+'</i>':'')+'</div></div>').join('')+'</div><div class="small" id="fcn">Flip all '+n+' to continue.</div>';
+  host.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('on');seen.add(f.dataset.i);host.querySelector('#fcn').textContent=seen.size>=n?'Good. Continue when you are ready.':'Flipped '+seen.size+' of '+n+'.';if(seen.size>=n)onAll();});
+}
+function sorter(host,items,bins,cb){
+  let sel=null,left=items.length,tries={},list=shuffle(items.map((x,i)=>i));
+  host.innerHTML='<div class="sitems" id="si"></div><div class="sg" id="sb"></div><div id="sf"></div>';
+  const si=host.querySelector('#si'),sb=host.querySelector('#sb'),sf=host.querySelector('#sf');
+  function drawItems(){si.innerHTML=list.map(i=>'<button class="sitem'+(sel===i?' sel':'')+'" data-i="'+i+'">'+items[i].n+'</button>').join('');
+    si.querySelectorAll('.sitem').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);drawItems();sf.innerHTML='<div class="fb note">Now tap its box.</div>';});}
+  sb.innerHTML=bins.map(b=>'<div class="sbin" data-k="'+b.k+'"><b>'+b.n+'</b><div class="small">'+(b.d||'')+'</div><div class="got" id="g-'+b.k+'"></div></div>').join('');
+  sb.querySelectorAll('.sbin').forEach(bx=>bx.onclick=()=>{
+    if(sel===null){sf.innerHTML='<div class="fb bad">Tap an item first.</div>';return;}
+    const it=items[sel],k=bx.dataset.k;
+    function place(){host.querySelector('#g-'+it.bin).insertAdjacentHTML('beforeend','<span>'+it.n+'</span>');list=list.filter(x=>x!==sel);sel=null;left--;drawItems();
+      if(!left){const first=items.filter((x,i)=>!tries[i]).length;sf.innerHTML+='<div class="fb good">All sorted. '+first+' of '+items.length+' on the first try.</div>';cb&&cb(first,items.length);}}
+    if(k===it.bin){sf.innerHTML='<div class="fb good">Right. '+(it.why||'')+'</div>';place();}
+    else{tries[sel]=(tries[sel]||0)+1;
+      if(tries[sel]>=2){const bn=bins.find(b=>b.k===it.bin);sf.innerHTML='<div class="fb bad">It goes in <b>'+bn.n+'</b>. '+(it.why||'')+'</div>';place();}
+      else sf.innerHTML='<div class="fb bad">Not quite. '+(it.hint||'Think about what it is made of.')+' Try again.</div>';}
+  });
+  drawItems();
+}
+function orderGame(host,steps,cb){
+  let k=0,bad=0;const shown=shuffle(steps.map((x,i)=>i));
+  host.innerHTML='<div class="osteps" id="od"></div><div id="op"></div><div id="of"></div>';
+  const od=host.querySelector('#od'),op=host.querySelector('#op'),of=host.querySelector('#of');
+  function draw(){op.innerHTML='';shown.forEach(i=>{const b=document.createElement('button');b.className='opt';b.innerHTML=steps[i].s;b.onclick=()=>{
+      if(i===k){od.insertAdjacentHTML('beforeend','<div>'+steps[i].s+'<div class="small" style="font-weight:400">'+(steps[i].r||'')+'</div></div>');shown.splice(shown.indexOf(i),1);k++;of.innerHTML='<div class="fb good">Right.</div>';
+        if(k>=steps.length){op.innerHTML='';of.innerHTML='<div class="fb good">That is the full plan.</div>';cb&&cb(bad);}else draw();}
+      else{bad++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);of.innerHTML='<div class="fb bad">Not yet. '+(steps[k].h||'Think about what has to happen first.')+'</div>';}};op.appendChild(b);});}
+  draw();
+}
+function stepQuiz(title,intro,items,key){
+  return function(){
+    stage.innerHTML='<div class="card"><h2>'+title+'</h2><p class="small">'+intro+'</p><div id="qz"></div></div>';
+    runQuiz($('qz'),items,res=>{const g=res.filter(r=>!r.ex),ok=g.filter(r=>r.ok).length;SC[key]=ok+'/'+g.length;SC[key+'Miss']=g.filter(r=>!r.ok);const ex=res.find(r=>r.ex);if(ex)SC.explain=ex;
+      $('qz').innerHTML='<h2>'+ok+' of '+g.length+'</h2><p>'+(ok===g.length?'No misses. Nice work.':'Every miss is listed for Mom on the last page.')+'</p>';fin();});
+  };
+}
+function finalPage(o){
+  return function(){
+    const miss=SC.labMiss||[],ex=SC.explain;
+    stage.innerHTML='<div class="card"><h1>'+o.title+' done</h1><p>'+o.can+'</p><h3>Summary for Mom</h3><table class="t"><tr><th>Part</th><th>Result</th></tr>'
+     +o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1]()||'-')+'</td></tr>').join('')+'<tr><td><b>Lab check</b></td><td><b>'+(SC.lab||'-')+'</b></td></tr></table>'
+     +(miss.length?'<h3>Missed on the lab check</h3>'+miss.map(m=>'<div class="ex">'+m.q+'<br><b>Answer:</b> '+esc(m.ans)+' &nbsp;<span class="small">(he picked '+esc(m.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+     +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+     +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out.</p>'
+     +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/'+o.week+'">Back to the lesson</a> <button class="btn alt" onclick="location.href=location.pathname+\'?restart=1\'">Do it again</button></div></div>';
+    fin();
+  };
+}
+function stepper(host,defs,onChange){
+  host.innerHTML=defs.map(d=>'<div class="stp"><b class="lb">'+d.l+'</b><button data-k="'+d.k+'" data-d="-1">−</button><span class="v" id="v-'+d.k+'">0</span><button data-k="'+d.k+'" data-d="1">+</button></div>').join('');
+  const S={};defs.forEach(d=>S[d.k]=d.v||0);
+  function show(){defs.forEach(d=>host.querySelector('#v-'+d.k).textContent=S[d.k]);onChange(S);}
+  host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=defs.find(x=>x.k===b.dataset.k);S[d.k]=Math.max(d.min,Math.min(d.max,S[d.k]+Number(b.dataset.d)));show();});
+  show();return S;
+}
+function taskList(host,tasks){host.innerHTML=tasks.map((t,i)=>'<div class="task" id="tk'+i+'"><i>✓</i><span>'+t.t+'</span></div>').join('');}
+function boot(key,steps){
+  SAVEKEY='wc-'+key;window.STEPS=steps;
+  let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);
+}
+
+function c0(){
+  stage.innerHTML='<div class="card"><h1>Solutions and Separating Mixtures Lab</h1><p>When sugar disappears into your tea, where does it go? It does not vanish. It <b>dissolves</b>. In this lab you will explore solutions, see how temperature changes how much dissolves, and plan how to separate a messy mixture.</p><div class="rule">A <b>solution</b> is a mixture that is the same all the way through. The <b>solute</b> is what dissolves. The <b>solvent</b> does the dissolving.</div><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
+  flipCards($('fl'),[['solution','A mixture that is the same all the way through. The particles are so small they never settle and pass through a filter.','Salt water'],['solute','The substance that dissolves.','Sugar in tea'],['solvent','The substance that does the dissolving. Water is called the universal solvent.','Water'],['solubility','How much solute dissolves in a given amount of solvent at a given temperature.','About 36 g of salt in 100 mL of water'],['saturated','Holding as much solute as it can at that temperature.','No more will dissolve'],['unsaturated','Able to dissolve more solute.','A little sugar in a big cup'],['suspension','Large particles that settle out if you wait.','Muddy water'],['colloid','Medium particles that stay spread out and scatter light.','Milk, fog'],['filtering','Separating an insoluble solid from a liquid with a filter.','Sand from water'],['evaporating','Letting the liquid turn to gas so dissolved solid is left behind.','Salt from salt water']],fin);
+}
+function c1(){
+  stage.innerHTML='<div class="card"><h2>Solute and solvent</h2><p>Name the part that dissolves and the part that does the dissolving.</p><div id="q"></div></div>';
+  seq($('q'),[
+   (d,n)=>mcBlock(d,'In <b>salt water</b>, which is the <b>solute</b>?',['Salt','Water'],0,'The salt dissolves, so it is the solute.',t=>{SC.s1=t;n();}),
+   (d,n)=>mcBlock(d,'In <b>sweet tea</b>, which is the <b>solvent</b>?',['Sugar','Tea (water)'],1,'The water does the dissolving.',t=>{SC.s2=t;n();}),
+   (d,n)=>mcBlock(d,'In <b>soda</b>, carbon dioxide gas is dissolved in water. Which is the solute?',['Water','Carbon dioxide'],1,'The gas is what dissolves. Gases can be solutes too.',t=>{SC.s3=t;n();}),
+   (d,n)=>mcBlock(d,'Water is called the <b>universal solvent</b> because...',['it dissolves so many things','it is the only liquid','it is always cold','it never changes'],0,'Water dissolves more substances than almost any other liquid.',t=>{SC.s4=t;n();}),
+   (d,n)=>numBlock(d,'You stir <b>50 g</b> of sugar into <b>200 g</b> of water and it all dissolves. What is the mass of the solution?','g',250,0,'The sugar does not disappear. 50 + 200 = 250 g.',t=>{SC.s5=t;n();}),
+   (d,n)=>{d.innerHTML='<div class="fb good">Good.</div><p class="small">Dissolving is not melting. The solute breaks into tiny particles that spread out among the water particles.</p>';fin();n();}]);
+}
+const SOLU={t:[0,20,40,60,80,100],sugar:[179,204,238,287,362,487],salt:[36,36,36,37,38,39]};
+function c2(){
+  stage.innerHTML='<div class="card"><h2>How much dissolves?</h2><p>Slide the temperature. See how many grams dissolve in <b>100 mL of water</b> (rounded values).</p><input type="range" id="rg" min="0" max="5" step="1" value="1"><div class="read" style="grid-template-columns:repeat(3,1fr)"><div><b id="tt">20 °C</b><span>temperature</span></div><div><b id="gs">204 g</b><span>sugar</span></div><div><b id="gn">36 g</b><span>salt</span></div></div><div class="small">Sugar</div><div class="bw"><i id="bs"></i></div><div class="small">Salt</div><div class="bw"><i id="bn"></i></div><div class="ex">Most solids dissolve better in <b>warmer</b> water, and sugar changes a lot. Salt barely changes. Gases are the opposite: a <b>cold</b> soda holds its fizz better than a warm one.</div></div><div class="card"><h3 style="margin-top:0">Use the numbers</h3><div id="q"></div></div>';
+  let used=false;
+  function upd(){const i=Number($('rg').value);$('tt').textContent=SOLU.t[i]+' °C';$('gs').textContent=SOLU.sugar[i]+' g';$('gn').textContent=SOLU.salt[i]+' g';$('bs').style.width=(SOLU.sugar[i]/487*100)+'%';$('bn').style.width=(SOLU.salt[i]/487*100)+'%';}
+  $('rg').oninput=upd;upd();
+  seq($('q'),[
+   (d,n)=>numBlock(d,'At <b>60 °C</b>, how many grams of sugar dissolve in 100 mL of water?','g',287,0,'Slide to 60 °C and read the sugar box.',t=>{SC.t1=t;n();}),
+   (d,n)=>numBlock(d,'How many <b>more</b> grams of sugar dissolve at 80 °C than at 20 °C?','g',158,0,'362 − 204 = 158.',t=>{SC.t2=t;n();}),
+   (d,n)=>mcBlock(d,'At 20 °C, 100 mL of water holds <b>150 g</b> of dissolved sugar. Is it saturated or unsaturated?',['Saturated','Unsaturated'],1,'At 20 °C it can hold about 204 g, so more will still dissolve.',t=>{SC.t3=t;n();}),
+   (d,n)=>mcBlock(d,'Why does a cold soda stay fizzy longer than a warm one?',['Cold water holds more dissolved gas','Cold water makes more gas','Warm soda has no gas','The can is colder'],0,'For gases, colder liquid holds more.',t=>{SC.t4=t;n();}),
+   (d,n)=>mcBlock(d,'Which does <b>not</b> change how much sugar dissolves in the end?',['Heating the water','Stirring','Using more water','Using colder water'],1,'Stirring only makes it dissolve faster. Heating changes how much can dissolve.',t=>{SC.t5=t;n();}),
+   (d,n)=>{d.innerHTML='<div class="fb good">Good.</div>';fin();n();}]);
+}
+function c3(){
+  stage.innerHTML='<div class="card"><h2>Pick the method</h2><p>Sort each job by the best way to separate it.</p><div id="sr"></div></div><div class="card" id="c2" style="display:none"><h2>Separation challenge</h2><p>You have a dry mix of <b>sand, salt and iron filings</b>, and a magnet, water, a filter and a shallow pan. Put the steps in the right order.</p><div id="og"></div></div>';
+  sorter($('sr'),[
+   {n:'Sand from water',bin:'fi',why:'Sand does not dissolve, so a filter catches it.',hint:'Is it dissolved or just floating?'},
+   {n:'Coffee grounds from coffee',bin:'fi',why:'The grounds are solid pieces that a filter catches.',hint:'Solid pieces in a liquid.'},
+   {n:'Salt from salt water',bin:'ev',why:'The salt is dissolved. It passes through a filter, so evaporate the water.',hint:'The salt is dissolved.'},
+   {n:'Sugar from sugar water',bin:'ev',why:'Dissolved, so evaporate the water.',hint:'The sugar is dissolved.'},
+   {n:'Iron filings from sand',bin:'mg',why:'Iron is magnetic and sand is not.',hint:'One of them is magnetic.'},
+   {n:'Steel paper clips from rice',bin:'mg',why:'Steel is magnetic. Rice is not.',hint:'One of them is magnetic.'},
+   {n:'Pebbles from fine sand',bin:'sv',why:'The pieces are different sizes, so a sieve works.',hint:'The solids are different sizes.'},
+   {n:'Gravel from dirt',bin:'sv',why:'Different sizes again, so use a sieve.',hint:'The solids are different sizes.'}],
+   [{k:'fi',n:'Filtering'},{k:'ev',n:'Evaporating'},{k:'mg',n:'Magnet'},{k:'sv',n:'Sieve'}],
+   (f,t)=>{SC.method=f+'/'+t;$('c2').style.display='block';
+     orderGame($('og'),[
+      {s:'Use the magnet to pull out the iron filings.',r:'Iron is magnetic. Do this while the mixture is still dry.',h:'Start with the step that needs the mixture dry.'},
+      {s:'Add water and stir so the salt dissolves.',r:'The salt dissolves. The sand does not.',h:'The salt has to dissolve before you can separate it from the sand.'},
+      {s:'Pour it through a filter. The sand stays on the filter.',r:'Sand is trapped. Salt water passes through.',h:'The sand is not dissolved. What can catch it?'},
+      {s:'Put the salt water in a shallow pan and let the water evaporate.',r:'The water leaves as a gas.',h:'The salt is dissolved in the water that went through. How do you get a dissolved solid back?'},
+      {s:'Scrape out the salt crystals.',r:'Three pure substances, separated.',h:'The last step is to collect it.'}],
+      bad=>{SC.order=bad===0?'perfect':bad+' wrong tries';fin();});});
+}
+function c4(){
+  stage.innerHTML='<div class="card"><h2>Solution, suspension or colloid?</h2><p>All three are mixtures. What differs is the <b>size of the particles</b>.</p><div class="ex"><b>Flashlight test:</b> shine a light through it. A <b>solution</b> is clear and the beam is hard to see. A <b>colloid</b> scatters the light, so you can see the beam. A <b>suspension</b> is cloudy and settles if you wait.</div><div id="sr"></div></div>';
+  sorter($('sr'),[
+   {n:'Salt water',bin:'so',why:'Clear, never settles, passes through a filter.',hint:'Clear and the same all the way through.'},
+   {n:'Sugar in tea',bin:'so',why:'The sugar dissolved completely.',hint:'It dissolved completely.'},
+   {n:'Muddy water',bin:'su',why:'The mud settles to the bottom if you wait.',hint:'It settles when it sits.'},
+   {n:'Sand shaken in water',bin:'su',why:'The sand settles quickly.',hint:'It settles when it sits.'},
+   {n:'Milk',bin:'co',why:'Milk stays spread out and scatters light.',hint:'It does not settle, but it is not clear either.'},
+   {n:'Fog',bin:'co',why:'Tiny water droplets stay spread in air and scatter light.',hint:'It does not settle, and you can see a beam of light in it.'}],
+   [{k:'so',n:'Solution',d:'tiny particles'},{k:'su',n:'Suspension',d:'large, settles'},{k:'co',n:'Colloid',d:'medium, scatters light'}],
+   (f,t)=>{SC.kind=f+'/'+t;fin();});
+}
+const LABQ8=[{t:'mc',q:'In sweet tea, the sugar is the...',o:['solute','solvent','solution','suspension'],a:0,why:'The sugar dissolves, so it is the solute.'},
+ {t:'mc',q:'In salt water, the solvent is...',o:['salt','water','both','neither'],a:1,why:'Water does the dissolving.'},
+ {t:'num',q:'You dissolve 30 g of salt in 270 g of water. What is the mass of the solution?',unit:'g',a:300,why:'30 + 270 = 300 g. Nothing disappears.'},
+ {t:'mc',q:'For most solids, warmer water...',o:['dissolves more','dissolves less','dissolves the same','cannot dissolve them'],a:0,why:'Sugar is a good example.'},
+ {t:'mc',q:'A saturated solution...',o:['can still dissolve more','has no more solute dissolving at that temperature','has no solvent','is a suspension'],a:1,why:'It holds as much as it can.'},
+ {t:'mc',q:'What is the best way to separate sand from water?',o:['Evaporating','Magnet','Filtering','Sieve'],a:2,why:'Sand is insoluble, so a filter catches it.'},
+ {t:'mc',q:'Which cannot be removed from water by filtering?',o:['Sand','Dissolved salt','Coffee grounds','Gravel'],a:1,why:'Dissolved particles are too small and pass right through.'},
+ {t:'mc',q:'A flashlight beam is easy to see in milk but not in salt water. Milk is a...',o:['solution','suspension','colloid','compound'],a:2,why:'Colloids scatter light.'},
+ {t:'mc',q:'A student says: "The sugar melted in my hot tea." What is wrong?',o:['It dissolved. It broke into tiny particles spread among the water','It was not in the tea','It turned into water','Nothing is wrong'],a:0,why:'Dissolving is not melting. The sugar is still there.'},
+ {t:'ex',q:'Explain how to get salt back from salt water, and why filtering will not work.',m:'Pour the salt water into a shallow pan and let the water evaporate. The water leaves as a gas and the salt crystals are left behind. Filtering will not work because the salt is dissolved. Its particles are so small that they pass right through a filter along with the water.'}];
+function c5(){stepQuiz('Lab check','No hints this time. One try on each. Then one question to explain in writing.',LABQ8,'lab')();}
+function c6(){finalPage({title:'Solutions and Separating Mixtures Lab',week:8,can:'You can name the solute and solvent, explain how temperature changes how much dissolves, choose a way to separate a mixture, and tell a solution from other mixtures.',
+ rows:[['Solute and solvent (tries each)',()=>[SC.s1,SC.s2,SC.s3,SC.s4,SC.s5].map(x=>x||'-').join(' / ')],['Temperature questions (tries each)',()=>[SC.t1,SC.t2,SC.t3,SC.t4,SC.t5].map(x=>x||'-').join(' / ')],['Choosing a method (first try)',()=>SC.method],['Separation challenge',()=>SC.order],['Solution, suspension, colloid (first try)',()=>SC.kind]]})();}
+boot('solutionlab-ryder-w8',[{t:'Words',f:c0},{t:'Solute and solvent',f:c1},{t:'Solubility',f:c2},{t:'Separating',f:c3},{t:'Kinds of mixtures',f:c4},{t:'Lab check',f:c5},{t:'Done',f:c6}]);
+
+</script>
+</body>
+</html>

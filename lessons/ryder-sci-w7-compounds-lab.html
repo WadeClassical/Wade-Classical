@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Science Week 7 · Compounds and Mixtures Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sbin{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px;min-height:110px;cursor:pointer;text-align:center}
+.sbin b{display:block;color:var(--teal-d);font-size:18px}
+.sbin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.sbin .got span{background:var(--tint);border-radius:8px;padding:2px 8px;font-size:14px;font-weight:500}
+.sitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sitem{font:500 16px Jost,sans-serif;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.sitem.sel{border-color:var(--teal);background:var(--tint);font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stp b.lb{min-width:96px;font-weight:600}
+.stp button{width:40px;height:40px;border-radius:10px;border:2px solid var(--teal);background:#fff;font:700 22px Jost,sans-serif;color:var(--teal);cursor:pointer}
+.stp span.v{min-width:34px;text-align:center;font:700 24px Jost,sans-serif;color:var(--teal-d)}
+.ptw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.pt{display:grid;grid-template-columns:repeat(18,34px);gap:2px;min-width:640px}
+.pt .tl{height:40px;border:2px solid var(--line);border-radius:6px;background:#fff;font:700 14px Jost,sans-serif;text-align:center;cursor:pointer;color:var(--ink);line-height:1.05;padding:3px 0}
+.pt .tl small{display:block;font-weight:500;font-size:9px;color:var(--muted)}
+.pt .tl.m{background:#CFE8F2;border-color:#4A90B0}.pt .tl.n{background:#FFE7B8;border-color:#D79A2B}.pt .tl.x{background:#E3D4F4;border-color:#8E63B8}
+.pt .tl.bad{outline:3px solid var(--bad)}
+.legend span{display:inline-block;margin-right:12px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.osteps{counter-reset:o;margin:8px 0}.osteps>div{background:var(--tint);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:500}
+.osteps>div:before{counter-increment:o;content:counter(o)'. ';font-weight:700;color:var(--teal-d)}
+.bw{height:18px;border-radius:9px;background:var(--tint);overflow:hidden;margin:4px 0}.bw i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .2s}
+.mol{font:700 30px Jost,sans-serif;color:var(--teal-d);text-align:center;margin:6px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/7">← Lesson</a><div class="title">Compounds Lab</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/,/g,'').replace(/[a-zA-Z°³]+/g,'').trim();if(s===''||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';return (+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};
+let SAVEKEY='';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
+function fin(){done[cur]=true;save();updNav();}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
+$('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+
+/* ---------- shared pieces ---------- */
+function selHTML(id,opts,ph){return '<select id="'+id+'" style="font:500 16px Jost,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px;background:#fff;max-width:100%"><option value="">'+(ph||'choose...')+'</option>'+opts.map((o,i)=>'<option value="'+i+'">'+esc(o)+'</option>').join('')+'</select>';}
+function mcBlock(host,q,opts,ans,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div id="mo"></div><div id="mf"></div>';
+  const mo=host.querySelector('#mo'),mf=host.querySelector('#mf');let tries=0,fin_=false;
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;
+    b.onclick=()=>{if(fin_)return;tries++;
+      if(k===ans){fin_=true;b.classList.add('right');[...mo.children].forEach(x=>x.disabled=true);mf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+      else{b.classList.add('wrong');b.disabled=true;mf.innerHTML='<div class="fb bad">Not quite. Try another one.</div>';}};
+    mo.appendChild(b);});
+}
+function numBlock(host,q,unit,ans,tol,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div class="row"><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(unit||'')+'</span><button class="btn" id="nc">Check</button></div><div id="nf"></div>';
+  const inp=host.querySelector('#ni'),btn=host.querySelector('#nc'),nf=host.querySelector('#nf');let tries=0;
+  function chk(){const v=parse(inp.value);if(isNaN(v)){nf.innerHTML='<div class="fb bad">Type a number.</div>';return;}tries++;
+    if(near(v,ans,tol)){inp.disabled=true;btn.disabled=true;nf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+    else nf.innerHTML='<div class="fb bad">Not quite'+(tries>=2&&why?'. Hint: '+why:'. Try again.')+'</div>';}
+  btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};
+}
+function seq(host,stages,done_){ // run stages one after another, each stage = function(slot,next)
+  let i=0;function run(){if(i>=stages.length){done_&&done_();return;}
+    const d=document.createElement('div');d.className='card';host.appendChild(d);
+    stages[i](d,()=>{i++;setTimeout(run,250);});if(i>0)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  run();}
+
+
+/* ---------- extra helpers ---------- */
+function flipCards(host,W,onAll){
+  const seen=new Set(),n=W.length;
+  host.innerHTML='<div class="flips">'+W.map((w,i)=>'<div class="flip" data-i="'+i+'"><div class="ff"><b>'+w[0]+'</b><span>tap to flip</span></div><div class="fk">'+w[1]+(w[2]?'<br><i class="small">Example: '+w[2]+'</i>':'')+'</div></div>').join('')+'</div><div class="small" id="fcn">Flip all '+n+' to continue.</div>';
+  host.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('on');seen.add(f.dataset.i);host.querySelector('#fcn').textContent=seen.size>=n?'Good. Continue when you are ready.':'Flipped '+seen.size+' of '+n+'.';if(seen.size>=n)onAll();});
+}
+function sorter(host,items,bins,cb){
+  let sel=null,left=items.length,tries={},list=shuffle(items.map((x,i)=>i));
+  host.innerHTML='<div class="sitems" id="si"></div><div class="sg" id="sb"></div><div id="sf"></div>';
+  const si=host.querySelector('#si'),sb=host.querySelector('#sb'),sf=host.querySelector('#sf');
+  function drawItems(){si.innerHTML=list.map(i=>'<button class="sitem'+(sel===i?' sel':'')+'" data-i="'+i+'">'+items[i].n+'</button>').join('');
+    si.querySelectorAll('.sitem').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);drawItems();sf.innerHTML='<div class="fb note">Now tap its box.</div>';});}
+  sb.innerHTML=bins.map(b=>'<div class="sbin" data-k="'+b.k+'"><b>'+b.n+'</b><div class="small">'+(b.d||'')+'</div><div class="got" id="g-'+b.k+'"></div></div>').join('');
+  sb.querySelectorAll('.sbin').forEach(bx=>bx.onclick=()=>{
+    if(sel===null){sf.innerHTML='<div class="fb bad">Tap an item first.</div>';return;}
+    const it=items[sel],k=bx.dataset.k;
+    function place(){host.querySelector('#g-'+it.bin).insertAdjacentHTML('beforeend','<span>'+it.n+'</span>');list=list.filter(x=>x!==sel);sel=null;left--;drawItems();
+      if(!left){const first=items.filter((x,i)=>!tries[i]).length;sf.innerHTML+='<div class="fb good">All sorted. '+first+' of '+items.length+' on the first try.</div>';cb&&cb(first,items.length);}}
+    if(k===it.bin){sf.innerHTML='<div class="fb good">Right. '+(it.why||'')+'</div>';place();}
+    else{tries[sel]=(tries[sel]||0)+1;
+      if(tries[sel]>=2){const bn=bins.find(b=>b.k===it.bin);sf.innerHTML='<div class="fb bad">It goes in <b>'+bn.n+'</b>. '+(it.why||'')+'</div>';place();}
+      else sf.innerHTML='<div class="fb bad">Not quite. '+(it.hint||'Think about what it is made of.')+' Try again.</div>';}
+  });
+  drawItems();
+}
+function orderGame(host,steps,cb){
+  let k=0,bad=0;const shown=shuffle(steps.map((x,i)=>i));
+  host.innerHTML='<div class="osteps" id="od"></div><div id="op"></div><div id="of"></div>';
+  const od=host.querySelector('#od'),op=host.querySelector('#op'),of=host.querySelector('#of');
+  function draw(){op.innerHTML='';shown.forEach(i=>{const b=document.createElement('button');b.className='opt';b.innerHTML=steps[i].s;b.onclick=()=>{
+      if(i===k){od.insertAdjacentHTML('beforeend','<div>'+steps[i].s+'<div class="small" style="font-weight:400">'+(steps[i].r||'')+'</div></div>');shown.splice(shown.indexOf(i),1);k++;of.innerHTML='<div class="fb good">Right.</div>';
+        if(k>=steps.length){op.innerHTML='';of.innerHTML='<div class="fb good">That is the full plan.</div>';cb&&cb(bad);}else draw();}
+      else{bad++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);of.innerHTML='<div class="fb bad">Not yet. '+(steps[k].h||'Think about what has to happen first.')+'</div>';}};op.appendChild(b);});}
+  draw();
+}
+function stepQuiz(title,intro,items,key){
+  return function(){
+    stage.innerHTML='<div class="card"><h2>'+title+'</h2><p class="small">'+intro+'</p><div id="qz"></div></div>';
+    runQuiz($('qz'),items,res=>{const g=res.filter(r=>!r.ex),ok=g.filter(r=>r.ok).length;SC[key]=ok+'/'+g.length;SC[key+'Miss']=g.filter(r=>!r.ok);const ex=res.find(r=>r.ex);if(ex)SC.explain=ex;
+      $('qz').innerHTML='<h2>'+ok+' of '+g.length+'</h2><p>'+(ok===g.length?'No misses. Nice work.':'Every miss is listed for Mom on the last page.')+'</p>';fin();});
+  };
+}
+function finalPage(o){
+  return function(){
+    const miss=SC.labMiss||[],ex=SC.explain;
+    stage.innerHTML='<div class="card"><h1>'+o.title+' done</h1><p>'+o.can+'</p><h3>Summary for Mom</h3><table class="t"><tr><th>Part</th><th>Result</th></tr>'
+     +o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1]()||'-')+'</td></tr>').join('')+'<tr><td><b>Lab check</b></td><td><b>'+(SC.lab||'-')+'</b></td></tr></table>'
+     +(miss.length?'<h3>Missed on the lab check</h3>'+miss.map(m=>'<div class="ex">'+m.q+'<br><b>Answer:</b> '+esc(m.ans)+' &nbsp;<span class="small">(he picked '+esc(m.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+     +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+     +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out.</p>'
+     +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/'+o.week+'">Back to the lesson</a> <button class="btn alt" onclick="location.href=location.pathname+\'?restart=1\'">Do it again</button></div></div>';
+    fin();
+  };
+}
+function stepper(host,defs,onChange){
+  host.innerHTML=defs.map(d=>'<div class="stp"><b class="lb">'+d.l+'</b><button data-k="'+d.k+'" data-d="-1">−</button><span class="v" id="v-'+d.k+'">0</span><button data-k="'+d.k+'" data-d="1">+</button></div>').join('');
+  const S={};defs.forEach(d=>S[d.k]=d.v||0);
+  function show(){defs.forEach(d=>host.querySelector('#v-'+d.k).textContent=S[d.k]);onChange(S);}
+  host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=defs.find(x=>x.k===b.dataset.k);S[d.k]=Math.max(d.min,Math.min(d.max,S[d.k]+Number(b.dataset.d)));show();});
+  show();return S;
+}
+function taskList(host,tasks){host.innerHTML=tasks.map((t,i)=>'<div class="task" id="tk'+i+'"><i>✓</i><span>'+t.t+'</span></div>').join('');}
+function boot(key,steps){
+  SAVEKEY='wc-'+key;window.STEPS=steps;
+  let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);
+}
+
+function b0(){
+  stage.innerHTML='<div class="card"><h1>Compounds and Mixtures Lab</h1><p>Elements combine and mix to make everything. In this lab you will sort real kitchen items, build compounds from atoms, read chemical formulas, and use properties to identify a mystery substance.</p><div class="rule">An <b>element</b> is one kind of atom. A <b>compound</b> is two or more elements <b>chemically bonded</b> in a fixed ratio. A <b>mixture</b> is substances that are only <b>physically combined</b>.</div><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
+  flipCards($('fl'),[['element','One kind of atom.','Gold, oxygen'],['compound','Two or more elements chemically bonded in a fixed ratio. It has new properties.','Water, salt, carbon dioxide'],['mixture','Substances physically combined, not bonded. Each keeps its own properties.','Salad, air'],['chemical formula','Symbols and small numbers that show what is in a compound.','H₂O'],['subscript','A small number below and to the right of a symbol. It tells how many atoms of that element. No number means 1.','The 2 in H₂O'],['pure substance','An element or a compound.','Copper, water'],['solution','A mixture that is the same all the way through.','Salt water'],['heterogeneous mixture','A mixture you can see different parts in.','Trail mix'],['property','A feature you can observe or measure.','Color, melting point, density'],['physical vs chemical separation','A mixture can be separated physically. A compound needs a chemical change.','Evaporate salt water vs split water with electricity']],fin);
+}
+function b1(){
+  stage.innerHTML='<div class="card"><h2>Kitchen sort</h2><p>Sort each item into the right box. Treat aluminum foil as an element.</p><div id="sr"></div></div>';
+  sorter($('sr'),[
+   {n:'Aluminum foil',bin:'el',why:'Foil is aluminum, one kind of atom.',hint:'Is it made of just one kind of atom?'},
+   {n:'Copper wire',bin:'el',why:'Copper is an element.',hint:'It is a pure metal.'},
+   {n:'Iron nail',bin:'el',why:'Iron is an element.',hint:'It is a pure metal.'},
+   {n:'Table salt',bin:'co',why:'Salt is NaCl: sodium bonded to chlorine.',hint:'It has two elements bonded together.'},
+   {n:'Sugar',bin:'co',why:'Sugar is a compound of carbon, hydrogen and oxygen.',hint:'It has more than one element bonded in a fixed ratio.'},
+   {n:'Water',bin:'co',why:'Water is H₂O: hydrogen bonded to oxygen.',hint:'Think H₂O.'},
+   {n:'Baking soda',bin:'co',why:'Baking soda is NaHCO₃, one pure compound.',hint:'It is one pure substance with several elements bonded.'},
+   {n:'Salt water',bin:'mx',why:'Salt and water are only mixed. You can get the salt back by evaporating.',hint:'Two substances mixed together, not bonded.'},
+   {n:'Trail mix',bin:'mx',why:'You can pick the parts out by hand.',hint:'You can see the different parts.'},
+   {n:'Orange juice',bin:'mx',why:'Water, sugars, acids and more, just mixed.',hint:'It has many substances mixed.'},
+   {n:'Air in a bag',bin:'mx',why:'Air is nitrogen, oxygen, argon and more, mixed. It looks uniform but it is a mixture.',hint:'It has several gases that are not bonded to each other.'},
+   {n:'Sand and water',bin:'mx',why:'A mixture you could separate by filtering.',hint:'Two substances that are just stirred together.'}],
+   [{k:'el',n:'Element',d:'one kind of atom'},{k:'co',n:'Compound',d:'bonded, fixed ratio'},{k:'mx',n:'Mixture',d:'just mixed'}],
+   (f,t)=>{SC.sort=f+'/'+t;fin();});
+}
+const SYM=['Na','C','N','H','O','Cl'];
+function fHTML(S){return SYM.filter(s=>S[s]>0).map(s=>s+(S[s]>1?'<sub>'+S[s]+'</sub>':'')).join('')||'(none yet)';}
+function b2(){
+  stage.innerHTML='<div class="card"><h2>Formula builder</h2><p>Add atoms. The formula updates as you go. The small number says how many atoms of that element. <b>No number means 1.</b></p><div class="mol" id="fm"></div><div id="st"></div></div><div class="card"><h3 style="margin-top:0">Build these compounds</h3><div id="tl"></div><div class="fb" id="tf"></div></div><div class="card" id="rd"><h2>Read the formula</h2><div id="rq"></div></div>';
+  const T=[{t:'Build <b>water</b>: 2 hydrogen, 1 oxygen.',o:{H:2,O:1}},{t:'Build <b>carbon dioxide</b>: 1 carbon, 2 oxygen.',o:{C:1,O:2}},{t:'Build <b>table salt</b>: 1 sodium, 1 chlorine.',o:{Na:1,Cl:1}},{t:'Build <b>methane</b> (natural gas): 1 carbon, 4 hydrogen.',o:{C:1,H:4}},{t:'Build <b>ammonia</b>: 1 nitrogen, 3 hydrogen.',o:{N:1,H:3}}];
+  taskList($('tl'),T);const td={};
+  const NM={Na:'Sodium',C:'Carbon',H:'Hydrogen',N:'Nitrogen',O:'Oxygen',Cl:'Chlorine'};
+  stepper($('st'),SYM.map(s=>({k:s,l:NM[s]+' ('+s+')',v:0,min:0,max:6})),S=>{
+    $('fm').innerHTML=fHTML(S);
+    T.forEach((t,i)=>{if(td[i])return;const keys=SYM.filter(s=>S[s]>0);if(keys.length===Object.keys(t.o).length&&keys.every(k=>S[k]===t.o[k])){td[i]=1;$('tk'+i).classList.add('ok');}});
+    if(Object.keys(td).length===T.length&&!$('rq').dataset.s){$('tf').className='fb good';$('tf').textContent='All five built. Now read some formulas.';SC.build=T.length+'/'+T.length;$('rq').dataset.s=1;readQs();}
+  });
+  function readQs(){
+    seq($('rq'),[
+     (d,n)=>{numBlock(d,'In H<sub>2</sub>O, how many <b>hydrogen</b> atoms?','atoms',2,0,'The 2 after H means 2 hydrogen atoms.',t=>{SC.read1=t;n();});},
+     (d,n)=>{numBlock(d,'In CO<sub>2</sub>, how many atoms are there <b>in total</b>?','atoms',3,0,'1 carbon (no number means 1) plus 2 oxygen is 3 atoms.',t=>{SC.read2=t;n();});},
+     (d,n)=>{numBlock(d,'Baking soda is NaHCO<sub>3</sub>. How many <b>oxygen</b> atoms?','atoms',3,0,'The 3 after O means 3 oxygen atoms.',t=>{SC.read3=t;n();});},
+     (d,n)=>{numBlock(d,'Sugar (glucose) is C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>. How many <b>hydrogen</b> atoms?','atoms',12,0,'The 12 after H means 12 hydrogen atoms.',t=>{SC.read4=t;n();});},
+     (d,n)=>{mcBlock(d,'Which elements are in NaCl?',['Sodium and chlorine','Nitrogen and carbon','Sodium and carbon','Nickel and chlorine'],0,'Na is sodium and Cl is chlorine. Each one has 1 atom.',t=>{SC.read5=t;n();});},
+     (d,n)=>{d.innerHTML='<div class="fb good">Formula reading done.</div><p class="small">A formula tells you the <b>ratio</b> of atoms. It does not tell you the shape.</p>';fin();n();}]);
+  }
+}
+function molSVG(mode){
+  let g='';
+  if(mode==='mix'){
+    const P=[[40,40,'H'],[70,52,'H'],[110,30,'H'],[150,60,'H'],[40,100,'O'],[90,95,'O'],[135,105,'H'],[180,90,'O'],[200,40,'H'],[170,30,'O'],[210,110,'H'],[60,70,'O']];
+    P.forEach(p=>{g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[2]==='O'?13:8)+'" fill="'+(p[2]==='O'?'#D9534F':'#9ED1E8')+'" stroke="#fff"/>';});
+  }else{
+    [[60,60],[150,45],[110,110],[200,100]].forEach(m=>{const x=m[0],y=m[1];g+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-16)+'" y2="'+(y+17)+'" stroke="#55604F" stroke-width="3"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+16)+'" y2="'+(y+17)+'" stroke="#55604F" stroke-width="3"/><circle cx="'+(x-16)+'" cy="'+(y+17)+'" r="8" fill="#9ED1E8" stroke="#fff"/><circle cx="'+(x+16)+'" cy="'+(y+17)+'" r="8" fill="#9ED1E8" stroke="#fff"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="#D9534F" stroke="#fff"/>';});
+  }
+  return '<svg viewBox="0 0 250 140" style="max-width:300px;margin:0 auto">'+g+'</svg>';
+}
+function b3(){
+  stage.innerHTML='<div class="card"><h2>Compound or mixture?</h2><p>The <b>same ingredients</b> can make a mixture or a compound. Tap each button to see the difference.</p><div class="ctrl"><button id="m1">Mix hydrogen and oxygen gas</button><button id="m2">Bond them into water</button></div><div class="svgbox" id="ms"><div class="small" style="padding:20px">Tap a button.</div></div><div id="mt"></div></div><div class="card"><h3 style="margin-top:0">Check yourself</h3><div id="mq"></div></div>';
+  let seen={};
+  function show(k){seen[k]=1;$('ms').innerHTML=molSVG(k);
+    $('mt').innerHTML=k==='mix'?'<div class="ex"><b>Mixture of two gases.</b> Hydrogen and oxygen are only mixed. Each keeps its own properties: both are gases you cannot see. The amounts can vary. You could separate them physically.</div>':'<div class="ex"><b>Compound: water, H<sub>2</sub>O.</b> The atoms are chemically bonded in a fixed ratio, 2 hydrogen to 1 oxygen. Water is a liquid with new properties. You can only split it with a chemical change.</div>';
+    if(seen.mix&&seen.bond&&!$('mq').dataset.s){$('mq').dataset.s=1;qs();}}
+  $('m1').onclick=()=>show('mix');$('m2').onclick=()=>{show('bond');};
+  function qs(){seq($('mq'),[
+   (d,n)=>mcBlock(d,'Which can be separated by <b>physical</b> means such as evaporating or filtering?',['Salt water','Water (H<sub>2</sub>O)','Carbon dioxide (CO<sub>2</sub>)','Table salt (NaCl)'],0,'Salt water is a mixture. Evaporate the water and the salt is left. Compounds need a chemical change.',t=>{SC.sep=t;n();}),
+   (d,n)=>mcBlock(d,'What is true about a <b>compound</b> but not a mixture?',['The amounts can vary any way you like','Its parts keep all their own properties','Its atoms are bonded in a fixed ratio','It can always be filtered'],2,'A compound has a fixed ratio, like 2 hydrogen to 1 oxygen in water.',t=>{SC.fixed=t;n();}),
+   (d,n)=>mcBlock(d,'Air is nitrogen, oxygen, argon and other gases that are not bonded. Air is a...',['compound','mixture','element','pure substance'],1,'It looks the same all through, but it is a mixture. Gases that are not bonded make a mixture.',t=>{SC.air=t;n();}),
+   (d,n)=>mcBlock(d,'Salt water is a mixture, but table salt (NaCl) is a...',['mixture','compound','solution','solvent'],1,'NaCl is sodium chlorine bonded in a fixed ratio. That is a compound.',t=>{SC.nacl=t;n();}),
+   (d,n)=>{d.innerHTML='<div class="fb good">Good.</div>';fin();n();}]);}
+}
+const KNOWN=[['Water','colorless liquid','0 °C','100 °C','1.0','dissolves many things'],['Table salt','white solid','801 °C','1,413 °C','2.2','dissolves in water'],['Sugar','white solid','about 186 °C','breaks down','1.6','dissolves in water'],['Iron','gray solid','1,538 °C','2,862 °C','7.9','does not dissolve, sticks to a magnet'],['Aluminum','silver solid','660 °C','2,470 °C','2.7','does not dissolve, no magnet']];
+function b4(){
+  stage.innerHTML='<div class="card"><h2>Mystery substances</h2><p>Every pure substance has its own set of properties. Use this table to identify each mystery sample. (Densities are in g/mL or g/cm³.)</p><table class="t"><tr><th>Substance</th><th>Looks</th><th>Melts</th><th>Boils</th><th>Density</th><th>Other</th></tr>'+KNOWN.map(k=>'<tr>'+k.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table><div id="mq"></div></div>';
+  const opts=['Water','Table salt','Sugar','Iron','Aluminum','None of these'];
+  const M=[['<b>Sample A:</b> a colorless liquid that freezes at 0 °C and boils at 100 °C.',0,'Those melting and boiling points match water.'],
+   ['<b>Sample B:</b> a gray solid with a density of 7.9. A magnet picks it up.',3,'Density 7.9 and magnetic means iron.'],
+   ['<b>Sample C:</b> a white solid that dissolves in water and melts at 801 °C.',1,'Melting at 801 °C is table salt. Sugar breaks down at a much lower temperature.'],
+   ['<b>Sample D:</b> a silver solid with a density of 2.7. It does not stick to a magnet and melts at 660 °C.',4,'Aluminum matches all three clues.'],
+   ['<b>Sample E:</b> a colorless liquid that boils at 78 °C.',5,'Water boils at 100 °C, so this is a different substance. It is not on the list.']];
+  seq($('mq'),M.map((m,i)=>(d,n)=>mcBlock(d,m[0],opts,m[1],m[2],t=>{SC['mys'+i]=t;n();})).concat([(d,n)=>{d.innerHTML='<div class="fb good">All five identified.</div><p class="small">The more properties you check, the surer you can be.</p>';SC.mys=[0,1,2,3,4].map(i=>SC['mys'+i]||'-').join(' / ');fin();n();}]));
+}
+const LABQ7=[{t:'mc',q:'Which is an element?',o:['Water','Salt','Gold','Air'],a:2,why:'Gold is one kind of atom.'},
+ {t:'mc',q:'Which is a compound?',o:['Salad','Carbon dioxide','Oxygen gas','Air'],a:1,why:'CO₂ is carbon bonded to oxygen in a fixed ratio.'},
+ {t:'num',q:'How many atoms are in one H₂O unit in total?',a:3,why:'2 hydrogen plus 1 oxygen is 3.'},
+ {t:'mc',q:'NaCl has...',o:['1 sodium and 1 chlorine','2 sodium and 1 chlorine','1 nitrogen and 1 carbon','1 sodium and 2 chlorine'],a:0,why:'No number means 1 of each.'},
+ {t:'mc',q:'Which can be separated by evaporating?',o:['Salt water','Pure water','Table salt','Carbon dioxide'],a:0,why:'Salt water is a mixture.'},
+ {t:'mc',q:'Trail mix is a...',o:['compound','heterogeneous mixture','element','pure substance'],a:1,why:'You can see the different parts.'},
+ {t:'mc',q:'Which property could tell table salt from sugar?',o:['Both are white','Both dissolve in water','Melting point','Both are solid'],a:2,why:'Salt melts at 801 °C. Sugar breaks down around 186 °C.'},
+ {t:'mc',q:'A student says: "Salt water is a compound because it has two substances in it." What is the mistake?',o:['It is a mixture: the salt and water are not bonded','It is an element','It is a pure substance','There is no mistake'],a:0,why:'A compound needs chemical bonds. In salt water the salt and water are only mixed.'},
+ {t:'num',q:'In C₆H₁₂O₆, how many hydrogen atoms?',a:12,why:'The 12 after H.'},
+ {t:'ex',q:'Explain how a compound differs from a mixture of the same ingredients. Use hydrogen and oxygen, or water, as your example.',m:'In a compound the atoms are chemically bonded in a fixed ratio and the compound has new properties. Water, H2O, is 2 hydrogen bonded to 1 oxygen and it is a liquid. A mixture of hydrogen and oxygen gas is just two gases mixed. They are not bonded, each keeps its own properties, and the amounts can vary. A mixture can be separated physically, but a compound needs a chemical change.'}];
+function b5(){stepQuiz('Lab check','No hints this time. One try on each. Then one question to explain in writing.',LABQ7,'lab')();}
+function b6(){finalPage({title:'Compounds and Mixtures Lab',week:7,can:'You can tell an element, a compound and a mixture apart, read simple formulas, explain how a compound differs from a mixture, and use properties to identify a substance.',
+ rows:[['Kitchen sort (first try)',()=>SC.sort],['Formula builder (5 builds)',()=>SC.build],['Formula reading (tries each)',()=>[SC.read1,SC.read2,SC.read3,SC.read4,SC.read5].map(x=>x||'-').join(' / ')],['Compound vs mixture (tries)',()=>[SC.sep,SC.fixed,SC.air,SC.nacl].map(x=>x||'-').join(' / ')],['Mystery substances (tries)',()=>SC.mys]]})();}
+boot('compoundlab-ryder-w7',[{t:'Words',f:b0},{t:'Kitchen sort',f:b1},{t:'Formulas',f:b2},{t:'Compound or mixture',f:b3},{t:'Mystery substances',f:b4},{t:'Lab check',f:b5},{t:'Done',f:b6}]);
+
+</script>
+</body>
+</html>

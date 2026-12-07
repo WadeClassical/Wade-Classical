@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Science Week 6 · Atoms and Elements Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sbin{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px;min-height:110px;cursor:pointer;text-align:center}
+.sbin b{display:block;color:var(--teal-d);font-size:18px}
+.sbin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.sbin .got span{background:var(--tint);border-radius:8px;padding:2px 8px;font-size:14px;font-weight:500}
+.sitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sitem{font:500 16px Jost,sans-serif;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.sitem.sel{border-color:var(--teal);background:var(--tint);font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stp b.lb{min-width:96px;font-weight:600}
+.stp button{width:40px;height:40px;border-radius:10px;border:2px solid var(--teal);background:#fff;font:700 22px Jost,sans-serif;color:var(--teal);cursor:pointer}
+.stp span.v{min-width:34px;text-align:center;font:700 24px Jost,sans-serif;color:var(--teal-d)}
+.ptw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.pt{display:grid;grid-template-columns:repeat(18,34px);gap:2px;min-width:640px}
+.pt .tl{height:40px;border:2px solid var(--line);border-radius:6px;background:#fff;font:700 14px Jost,sans-serif;text-align:center;cursor:pointer;color:var(--ink);line-height:1.05;padding:3px 0}
+.pt .tl small{display:block;font-weight:500;font-size:9px;color:var(--muted)}
+.pt .tl.m{background:#CFE8F2;border-color:#4A90B0}.pt .tl.n{background:#FFE7B8;border-color:#D79A2B}.pt .tl.x{background:#E3D4F4;border-color:#8E63B8}
+.pt .tl.bad{outline:3px solid var(--bad)}
+.legend span{display:inline-block;margin-right:12px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.osteps{counter-reset:o;margin:8px 0}.osteps>div{background:var(--tint);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:500}
+.osteps>div:before{counter-increment:o;content:counter(o)'. ';font-weight:700;color:var(--teal-d)}
+.bw{height:18px;border-radius:9px;background:var(--tint);overflow:hidden;margin:4px 0}.bw i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .2s}
+.mol{font:700 30px Jost,sans-serif;color:var(--teal-d);text-align:center;margin:6px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/6">← Lesson</a><div class="title">Atoms Lab</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/,/g,'').replace(/[a-zA-Z°³]+/g,'').trim();if(s===''||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';return (+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};
+let SAVEKEY='';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
+function fin(){done[cur]=true;save();updNav();}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
+$('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
+function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+
+/* ---------- shared pieces ---------- */
+function selHTML(id,opts,ph){return '<select id="'+id+'" style="font:500 16px Jost,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px;background:#fff;max-width:100%"><option value="">'+(ph||'choose...')+'</option>'+opts.map((o,i)=>'<option value="'+i+'">'+esc(o)+'</option>').join('')+'</select>';}
+function mcBlock(host,q,opts,ans,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div id="mo"></div><div id="mf"></div>';
+  const mo=host.querySelector('#mo'),mf=host.querySelector('#mf');let tries=0,fin_=false;
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;
+    b.onclick=()=>{if(fin_)return;tries++;
+      if(k===ans){fin_=true;b.classList.add('right');[...mo.children].forEach(x=>x.disabled=true);mf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+      else{b.classList.add('wrong');b.disabled=true;mf.innerHTML='<div class="fb bad">Not quite. Try another one.</div>';}};
+    mo.appendChild(b);});
+}
+function numBlock(host,q,unit,ans,tol,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div class="row"><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(unit||'')+'</span><button class="btn" id="nc">Check</button></div><div id="nf"></div>';
+  const inp=host.querySelector('#ni'),btn=host.querySelector('#nc'),nf=host.querySelector('#nf');let tries=0;
+  function chk(){const v=parse(inp.value);if(isNaN(v)){nf.innerHTML='<div class="fb bad">Type a number.</div>';return;}tries++;
+    if(near(v,ans,tol)){inp.disabled=true;btn.disabled=true;nf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+    else nf.innerHTML='<div class="fb bad">Not quite'+(tries>=2&&why?'. Hint: '+why:'. Try again.')+'</div>';}
+  btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};
+}
+function seq(host,stages,done_){ // run stages one after another, each stage = function(slot,next)
+  let i=0;function run(){if(i>=stages.length){done_&&done_();return;}
+    const d=document.createElement('div');d.className='card';host.appendChild(d);
+    stages[i](d,()=>{i++;setTimeout(run,250);});if(i>0)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  run();}
+
+
+/* ---------- extra helpers ---------- */
+function flipCards(host,W,onAll){
+  const seen=new Set(),n=W.length;
+  host.innerHTML='<div class="flips">'+W.map((w,i)=>'<div class="flip" data-i="'+i+'"><div class="ff"><b>'+w[0]+'</b><span>tap to flip</span></div><div class="fk">'+w[1]+(w[2]?'<br><i class="small">Example: '+w[2]+'</i>':'')+'</div></div>').join('')+'</div><div class="small" id="fcn">Flip all '+n+' to continue.</div>';
+  host.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('on');seen.add(f.dataset.i);host.querySelector('#fcn').textContent=seen.size>=n?'Good. Continue when you are ready.':'Flipped '+seen.size+' of '+n+'.';if(seen.size>=n)onAll();});
+}
+function sorter(host,items,bins,cb){
+  let sel=null,left=items.length,tries={},list=shuffle(items.map((x,i)=>i));
+  host.innerHTML='<div class="sitems" id="si"></div><div class="sg" id="sb"></div><div id="sf"></div>';
+  const si=host.querySelector('#si'),sb=host.querySelector('#sb'),sf=host.querySelector('#sf');
+  function drawItems(){si.innerHTML=list.map(i=>'<button class="sitem'+(sel===i?' sel':'')+'" data-i="'+i+'">'+items[i].n+'</button>').join('');
+    si.querySelectorAll('.sitem').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);drawItems();sf.innerHTML='<div class="fb note">Now tap its box.</div>';});}
+  sb.innerHTML=bins.map(b=>'<div class="sbin" data-k="'+b.k+'"><b>'+b.n+'</b><div class="small">'+(b.d||'')+'</div><div class="got" id="g-'+b.k+'"></div></div>').join('');
+  sb.querySelectorAll('.sbin').forEach(bx=>bx.onclick=()=>{
+    if(sel===null){sf.innerHTML='<div class="fb bad">Tap an item first.</div>';return;}
+    const it=items[sel],k=bx.dataset.k;
+    function place(){host.querySelector('#g-'+it.bin).insertAdjacentHTML('beforeend','<span>'+it.n+'</span>');list=list.filter(x=>x!==sel);sel=null;left--;drawItems();
+      if(!left){const first=items.filter((x,i)=>!tries[i]).length;sf.innerHTML+='<div class="fb good">All sorted. '+first+' of '+items.length+' on the first try.</div>';cb&&cb(first,items.length);}}
+    if(k===it.bin){sf.innerHTML='<div class="fb good">Right. '+(it.why||'')+'</div>';place();}
+    else{tries[sel]=(tries[sel]||0)+1;
+      if(tries[sel]>=2){const bn=bins.find(b=>b.k===it.bin);sf.innerHTML='<div class="fb bad">It goes in <b>'+bn.n+'</b>. '+(it.why||'')+'</div>';place();}
+      else sf.innerHTML='<div class="fb bad">Not quite. '+(it.hint||'Think about what it is made of.')+' Try again.</div>';}
+  });
+  drawItems();
+}
+function orderGame(host,steps,cb){
+  let k=0,bad=0;const shown=shuffle(steps.map((x,i)=>i));
+  host.innerHTML='<div class="osteps" id="od"></div><div id="op"></div><div id="of"></div>';
+  const od=host.querySelector('#od'),op=host.querySelector('#op'),of=host.querySelector('#of');
+  function draw(){op.innerHTML='';shown.forEach(i=>{const b=document.createElement('button');b.className='opt';b.innerHTML=steps[i].s;b.onclick=()=>{
+      if(i===k){od.insertAdjacentHTML('beforeend','<div>'+steps[i].s+'<div class="small" style="font-weight:400">'+(steps[i].r||'')+'</div></div>');shown.splice(shown.indexOf(i),1);k++;of.innerHTML='<div class="fb good">Right.</div>';
+        if(k>=steps.length){op.innerHTML='';of.innerHTML='<div class="fb good">That is the full plan.</div>';cb&&cb(bad);}else draw();}
+      else{bad++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);of.innerHTML='<div class="fb bad">Not yet. '+(steps[k].h||'Think about what has to happen first.')+'</div>';}};op.appendChild(b);});}
+  draw();
+}
+function stepQuiz(title,intro,items,key){
+  return function(){
+    stage.innerHTML='<div class="card"><h2>'+title+'</h2><p class="small">'+intro+'</p><div id="qz"></div></div>';
+    runQuiz($('qz'),items,res=>{const g=res.filter(r=>!r.ex),ok=g.filter(r=>r.ok).length;SC[key]=ok+'/'+g.length;SC[key+'Miss']=g.filter(r=>!r.ok);const ex=res.find(r=>r.ex);if(ex)SC.explain=ex;
+      $('qz').innerHTML='<h2>'+ok+' of '+g.length+'</h2><p>'+(ok===g.length?'No misses. Nice work.':'Every miss is listed for Mom on the last page.')+'</p>';fin();});
+  };
+}
+function finalPage(o){
+  return function(){
+    const miss=SC.labMiss||[],ex=SC.explain;
+    stage.innerHTML='<div class="card"><h1>'+o.title+' done</h1><p>'+o.can+'</p><h3>Summary for Mom</h3><table class="t"><tr><th>Part</th><th>Result</th></tr>'
+     +o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1]()||'-')+'</td></tr>').join('')+'<tr><td><b>Lab check</b></td><td><b>'+(SC.lab||'-')+'</b></td></tr></table>'
+     +(miss.length?'<h3>Missed on the lab check</h3>'+miss.map(m=>'<div class="ex">'+m.q+'<br><b>Answer:</b> '+esc(m.ans)+' &nbsp;<span class="small">(he picked '+esc(m.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+     +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+     +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out.</p>'
+     +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/'+o.week+'">Back to the lesson</a> <button class="btn alt" onclick="location.href=location.pathname+\'?restart=1\'">Do it again</button></div></div>';
+    fin();
+  };
+}
+function stepper(host,defs,onChange){
+  host.innerHTML=defs.map(d=>'<div class="stp"><b class="lb">'+d.l+'</b><button data-k="'+d.k+'" data-d="-1">−</button><span class="v" id="v-'+d.k+'">0</span><button data-k="'+d.k+'" data-d="1">+</button></div>').join('');
+  const S={};defs.forEach(d=>S[d.k]=d.v||0);
+  function show(){defs.forEach(d=>host.querySelector('#v-'+d.k).textContent=S[d.k]);onChange(S);}
+  host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=defs.find(x=>x.k===b.dataset.k);S[d.k]=Math.max(d.min,Math.min(d.max,S[d.k]+Number(b.dataset.d)));show();});
+  show();return S;
+}
+function taskList(host,tasks){host.innerHTML=tasks.map((t,i)=>'<div class="task" id="tk'+i+'"><i>✓</i><span>'+t.t+'</span></div>').join('');}
+function boot(key,steps){
+  SAVEKEY='wc-'+key;window.STEPS=steps;
+  let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);
+}
+
+const EL=[['H','Hydrogen'],['He','Helium'],['Li','Lithium'],['Be','Beryllium'],['B','Boron'],['C','Carbon'],['N','Nitrogen'],['O','Oxygen'],['F','Fluorine'],['Ne','Neon']];
+function atomSVG(p,n,e){
+  let g='<circle cx="150" cy="150" r="70" fill="none" stroke="#B7C4CE" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="150" cy="150" r="115" fill="none" stroke="#B7C4CE" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  const parts=[];for(let i=0;i<p;i++)parts.push('p');for(let i=0;i<n;i++)parts.push('n');
+  const mixed=parts.map((t,i)=>({t:t,k:(i*7)%Math.max(parts.length,1)})).sort((a,b)=>a.k-b.k);
+  mixed.forEach((o,i)=>{const r=7.5*Math.sqrt(i+.5)*1.08,a=i*2.399963;const x=150+r*Math.cos(a),y=150+r*Math.sin(a);
+    g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7" fill="'+(o.t==='p'?'#D9534F':'#9AA5AE')+'" stroke="#fff" stroke-width="1"/>'+(o.t==='p'?'<text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">+</text>':'');});
+  for(let i=0;i<e;i++){const sh=i<2?0:1,cnt=sh?e-2:Math.min(e,2),idx=sh?i-2:i,R=sh?115:70;const a=(idx/cnt)*Math.PI*2-Math.PI/2+(sh?.3:0);
+    g+='<circle cx="'+(150+R*Math.cos(a)).toFixed(1)+'" cy="'+(150+R*Math.sin(a)).toFixed(1)+'" r="8" fill="#2F7FBF" stroke="#fff" stroke-width="1.5"/><text x="'+(150+R*Math.cos(a)).toFixed(1)+'" y="'+(150+R*Math.sin(a)+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">−</text>';}
+  return '<svg viewBox="0 0 300 300" style="max-width:340px;margin:0 auto">'+g+'</svg>';
+}
+function a0(){
+  stage.innerHTML='<div class="card"><h1>Atoms and Elements Lab</h1><p>Everything around you is built from <b>atoms</b>. There are only about 118 different kinds, and each kind is an <b>element</b>. In this lab you will build atoms, read the periodic table and learn the element symbols.</p><div class="rule">An atom has a <b>nucleus</b> in the middle with <b>protons</b> (+) and <b>neutrons</b> (no charge). <b>Electrons</b> (−) move around the nucleus in a cloud.</div><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
+  flipCards($('fl'),[['proton','A particle in the nucleus with a positive charge.','The number of protons names the element.'],['neutron','A particle in the nucleus with no charge.','Carbon often has 6.'],['electron','A tiny particle with a negative charge that moves around the nucleus.','A neutral carbon atom has 6.'],['nucleus','The center of an atom. It holds the protons and neutrons.','Tiny, but it has almost all the mass.'],['atomic number','The number of protons. It identifies the element.','Atomic number 6 is carbon.'],['mass number','Protons plus neutrons. Electrons are too light to count.','6 + 6 = 12.'],['element','A pure substance made of only one kind of atom.','Gold, oxygen, carbon'],['period','A row of the periodic table.','Period 1 has H and He.'],['group','A column of the periodic table. Elements in a group behave alike.','Group 1: Li, Na, K'],['metal','Shiny, bends, and carries heat and electricity well.','Iron, copper'],['nonmetal','Usually dull and brittle as a solid. Poor conductor.','Sulfur, carbon'],['chemical symbol','One or two letters. The first is capital, the second is lowercase.','Na, Fe, O']],fin);
+}
+function a1(){
+  stage.innerHTML='<div class="card"><h2>Atom builder</h2><p>Use the buttons to add or remove particles. Watch the element change when you change the <b>protons</b>.</p><div class="svgbox" id="as"></div><div class="read" id="rd"></div><div id="st"></div><div class="small" id="msg" style="margin:6px 0"></div></div><div class="card"><h3 style="margin-top:0">Build these</h3><div id="tl"></div><div class="fb" id="tf"></div></div>';
+  const tasks=[{t:'Build <b>carbon</b>.',ok:S=>S.p===6},{t:'Build a <b>neutral oxygen</b> atom (protons equal electrons).',ok:S=>S.p===8&&S.e===8},{t:'Build <b>helium</b> with a <b>mass number of 4</b>.',ok:S=>S.p===2&&S.p+S.n===4},{t:'Build <b>lithium</b> with <b>4 neutrons</b>, neutral.',ok:S=>S.p===3&&S.n===4&&S.e===3},{t:'Take a neutral neon atom and remove <b>one electron</b>.',ok:S=>S.p===10&&S.e===9}];
+  taskList($('tl'),tasks);const tdone={};
+  const S=stepper($('st'),[{k:'p',l:'Protons',v:1,min:1,max:10},{k:'n',l:'Neutrons',v:0,min:0,max:12},{k:'e',l:'Electrons',v:1,min:0,max:10}],S=>{
+    $('as').innerHTML=atomSVG(S.p,S.n,S.e);const el=EL[S.p-1],ch=S.p-S.e;
+    $('rd').innerHTML='<div><b>'+el[1]+'</b><span>element</span></div><div><b>'+el[0]+'</b><span>symbol</span></div><div><b>'+S.p+'</b><span>atomic number</span></div><div><b>'+(S.p+S.n)+'</b><span>mass number</span></div>';
+    $('msg').innerHTML=ch===0?'Neutral atom: the + and − cancel.':'Charge: <b>'+(ch>0?'+':'')+ch+'</b>. This one is not neutral.';
+    tasks.forEach((t,i)=>{if(!tdone[i]&&t.ok(S)){tdone[i]=true;$('tk'+i).classList.add('ok');}});
+    if(Object.keys(tdone).length===tasks.length){$('tf').className='fb good';$('tf').textContent='All five built. Continue when you are ready.';SC.build=tasks.length+'/'+tasks.length;fin();}
+  });
+}
+const IDQ=[{t:'mc',q:'An atom has 6 protons. What element is it?',o:['Boron','Carbon','Nitrogen','Oxygen'],a:1,why:'Atomic number 6 is carbon. The proton count names the element.'},
+   {t:'mc',q:'What happens if you add one proton to a carbon atom?',o:['It is still carbon but heavier','It becomes nitrogen','It becomes a negative ion','Nothing'],a:1,why:'Change the number of protons and you change the element. 7 protons is nitrogen.'},
+   {t:'num',q:'A neutral atom has 8 protons. How many electrons does it have?',a:8,why:'In a neutral atom, electrons equal protons, so the charges cancel.'},
+   {t:'num',q:'A carbon atom has 6 protons and 6 neutrons. What is its mass number?',a:12,why:'Mass number is protons plus neutrons: 6 + 6 = 12.'},
+   {t:'num',q:'A lithium atom has a mass number of 7 and 3 protons. How many neutrons?',a:4,why:'7 − 3 = 4 neutrons.'},
+   {t:'mc',q:'Which particle is NOT counted in the mass number?',o:['Proton','Neutron','Electron'],a:2,why:'Electrons are so light they are left out.'},
+   {t:'mc',q:'Where are the protons and neutrons?',o:['In the nucleus','In the electron cloud','Spread evenly through the atom','Outside the atom'],a:0,why:'They sit together in the tiny nucleus in the center.'},
+   {t:'mc',q:'Most of an atom is...',o:['solid','empty space','all nucleus','all electrons'],a:1,why:'The nucleus is tiny and the electrons are far away, so most of an atom is empty space.'}];
+function a2(){const items=IDQ;
+  stage.innerHTML='<div class="card"><h2>Atomic number and mass number</h2><p class="small">One try on each. The answer shows after you answer.</p><div id="qz"></div></div>';
+  runQuiz($('qz'),items,res=>{const ok=res.filter(r=>r.ok).length;SC.ident=ok+'/'+res.length;SC.identMiss=res.filter(r=>!r.ok);$('qz').innerHTML='<h2>'+ok+' of '+res.length+'</h2><p>Atomic number is protons only. Mass number is protons plus neutrons.</p>';fin();});
+}
+const PT=[ ['H','nonmetal',1,1],['He','nonmetal',1,18],['Li','metal',2,1],['Be','metal',2,2],['B','metalloid',2,13],['C','nonmetal',2,14],['N','nonmetal',2,15],['O','nonmetal',2,16],['F','nonmetal',2,17],['Ne','nonmetal',2,18],['Na','metal',3,1],['Mg','metal',3,2],['Al','metal',3,13],['Si','metalloid',3,14],['P','nonmetal',3,15],['S','nonmetal',3,16],['Cl','nonmetal',3,17],['Ar','nonmetal',3,18] ];
+function a3(){
+  stage.innerHTML='<div class="card"><h2>Metals and nonmetals on the periodic table</h2><p>This is the top of the periodic table, elements 1 to 18. Rows are <b>periods</b>. Columns are <b>groups</b>. Pick a color, then tap tiles to label each element.</p><div class="ctrl" id="tools"></div><div class="legend small"><span><i style="background:#CFE8F2"></i>metal</span><span><i style="background:#FFE7B8"></i>nonmetal</span><span><i style="background:#E3D4F4"></i>metalloid</span></div><div class="ptw"><div class="pt" id="pt"></div></div><div class="small">Swipe sideways if the table is wider than your screen. The number on each tile is the atomic number.</div><div class="ctrl"><button id="ck" class="btn sm" style="color:#fff;background:var(--teal);border-color:var(--teal)">Check my table</button></div><div id="tf"></div></div>';
+  let tool='metal',lab={},tries=0,locked=false;const cls={metal:'m',nonmetal:'n',metalloid:'x'};
+  $('tools').innerHTML=['metal','nonmetal','metalloid'].map(k=>'<button data-k="'+k+'" style="'+(k===tool?'border-color:var(--teal);font-weight:700':'')+'">'+k+'</button>').join('');
+  $('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{tool=b.dataset.k;$('tools').querySelectorAll('button').forEach(x=>x.style.cssText=x===b?'border-color:var(--teal);font-weight:700':'');});
+  function draw(bad){$('pt').innerHTML=PT.map((e,i)=>'<div class="tl '+(lab[i]?cls[lab[i]]:'')+(bad&&bad.includes(i)?' bad':'')+'" data-i="'+i+'" style="grid-row:'+e[2]+';grid-column:'+e[3]+'">'+e[0]+'<small>'+(i+1)+'</small></div>').join('');
+    $('pt').querySelectorAll('.tl').forEach(t=>t.onclick=()=>{if(locked)return;lab[t.dataset.i]=tool;draw();});}
+  draw();
+  $('ck').onclick=()=>{if(locked)return;const bad=[],un=[];PT.forEach((e,i)=>{if(!lab[i])un.push(i);else if(lab[i]!==e[1])bad.push(i);});
+    if(un.length){$('tf').innerHTML='<div class="fb bad">'+un.length+' tiles are not labeled yet.</div>';return;}tries++;
+    if(!bad.length){locked=true;SC.table=tries;draw();$('tf').innerHTML='<div class="fb good">All 18 are right. Notice the metals are on the left, the nonmetals on the right, and the metalloids sit along the staircase between. Hydrogen is in group 1 but is a nonmetal. It is a special case.</div><div id="qq"></div>';followUp();}
+    else if(tries>=2){locked=true;PT.forEach((e,i)=>lab[i]=e[1]);SC.table=tries+' (answer shown)';draw(bad);$('tf').innerHTML='<div class="fb bad">The outlined tiles were wrong. The right colors are shown now.</div><div id="qq"></div>';followUp();}
+    else{draw(bad);$('tf').innerHTML='<div class="fb bad">'+bad.length+' tile'+(bad.length>1?'s are':' is')+' outlined. Fix them and check again. Hint: metals are left, nonmetals right, metalloids on the staircase.</div>';}};
+  function followUp(){
+    const items=[{t:'mc',q:'The horizontal rows of the periodic table are called...',o:['groups','periods','families of metals','shells'],a:1,why:'Rows are periods. Columns are groups.'},
+     {t:'mc',q:'Lithium (Li) and sodium (Na) are both in group 1. What does that tell you?',o:['They behave alike','They have the same atomic number','They have the same mass','They are both nonmetals'],a:0,why:'Elements in the same group behave alike.'},
+     {t:'num',q:'How many elements are in period 1?',a:2,why:'Hydrogen and helium.'},
+     {t:'mc',q:'Which is a shiny, bendable element that carries electricity well?',o:['Carbon','Neon','Magnesium','Oxygen'],a:2,why:'Magnesium is a metal.'}];
+    seq($('qq'),[(d,next)=>{runQuiz(d,items,res=>{SC.groups=res.filter(r=>r.ok).length+'/'+res.length;d.innerHTML='<h3 style="margin-top:0">'+res.filter(r=>r.ok).length+' of '+res.length+' on groups and periods</h3>';fin();next();});}]);
+  }
+}
+function typed(host,names,cb){
+  host.innerHTML='<table class="t"><tr><th>Element</th><th>Symbol</th></tr>'+names.map((n,i)=>'<tr><td>'+n[1]+'</td><td><input class="num" style="width:90px" id="sy'+i+'" autocomplete="off" autocapitalize="off"></td></tr>').join('')+'</table><button class="btn" id="syc">Check</button><div id="syf"></div>';
+  host.querySelector('#syc').onclick=()=>{let ok=0;names.forEach((n,i)=>{const v=host.querySelector('#sy'+i).value.trim(),r=v===n[0];if(r)ok++;host.querySelector('#sy'+i).style.borderColor=r?'var(--ok)':'var(--bad)';if(!r)host.querySelector('#sy'+i).value=v+'  →  '+n[0];host.querySelector('#sy'+i).disabled=true;});
+    host.querySelector('#syc').disabled=true;host.querySelector('#syf').innerHTML='<div class="fb '+(ok===names.length?'good':'note')+'">'+ok+' of '+names.length+'.'+(ok<names.length?' The right symbol is shown after the arrow. Remember: capital first, lowercase second.':'')+'</div>';cb(ok,names.length);};
+}
+function a4(){
+  stage.innerHTML='<div class="card"><h2>Chemical symbols</h2><p>Every element has a symbol of one or two letters. The first is <b>capital</b>, the second is <b>lowercase</b>. Type the symbol for each element.</p><div id="r1"></div></div><div class="card" id="c2" style="display:none"><h3 style="margin-top:0">Symbols from Latin</h3><p class="small">Some symbols come from old Latin names, so they do not match the English name. Natrium is sodium, ferrum is iron, cuprum is copper, aurum is gold, and argentum is silver.</p><div id="r2"></div></div>';
+  typed($('r1'),[['H','Hydrogen'],['He','Helium'],['Li','Lithium'],['C','Carbon'],['N','Nitrogen'],['O','Oxygen'],['F','Fluorine'],['Ne','Neon'],['Be','Beryllium'],['B','Boron']],(ok,n)=>{SC.sym1=ok+'/'+n;$('c2').style.display='block';
+    typed($('r2'),[['Na','Sodium'],['Fe','Iron'],['Cu','Copper'],['Au','Gold'],['Ag','Silver']],(o2,n2)=>{SC.sym2=o2+'/'+n2;fin();});});
+}
+const LABQ=[{t:'mc',q:'Which describes a proton?',o:['Positive charge, in the nucleus','Negative charge, in the nucleus','Positive charge, in the cloud','No charge, in the cloud'],a:0,why:'Protons are positive and sit in the nucleus.'},
+ {t:'num',q:'An atom has 11 protons and 12 neutrons. What is its mass number?',a:23,why:'11 + 12 = 23.'},
+ {t:'mc',q:'An atom has 11 protons. What element is it?',o:['Neon','Sodium','Magnesium','Fluorine'],a:1,why:'Atomic number 11 is sodium (Na).'},
+ {t:'num',q:'A neutral atom has an atomic number of 9. How many electrons does it have?',a:9,why:'Neutral means electrons equal protons.'},
+ {t:'mc',q:'An atom gains one electron and nothing else changes. What is its charge?',o:['+1','0','−1','−2'],a:2,why:'One extra negative charge makes the atom −1.'},
+ {t:'mc',q:'Which is a metalloid?',o:['Silicon','Sodium','Neon','Oxygen'],a:0,why:'Silicon sits on the staircase between metals and nonmetals.'},
+ {t:'mc',q:'What is the symbol for iron?',o:['Ir','I','Fe','In'],a:2,why:'Fe comes from the Latin ferrum.'},
+ {t:'mc',q:'Which is written correctly?',o:['NA','na','Na','nA'],a:2,why:'Capital first, lowercase second.'},
+ {t:'mc',q:'A student says: "The atomic number of carbon is 12 because it has 6 protons and 6 neutrons." What is the mistake?',o:['Atomic number is protons only, so it is 6','Atomic number includes electrons','Carbon has 7 protons','There is no mistake'],a:0,why:'Atomic number counts only protons. 12 is the mass number.'},
+ {t:'ex',q:'Explain how you can tell what element an atom is. Use the words "protons" and "atomic number."',m:'The number of protons in the nucleus is the atomic number, and that number identifies the element. For example, every atom with 6 protons is carbon. If the number of protons changes, the atom becomes a different element.'}];
+function a5(){stepQuiz('Lab check','No hints this time. One try on each. Then one question to explain in writing.',LABQ,'lab')();}
+function a6(){finalPage({title:'Atoms and Elements Lab',week:6,can:'You can name the three particles in an atom, use the atomic number to identify an element, find groups, periods, metals and nonmetals, and write the symbols for ten common elements.',
+ rows:[['Atom builder (5 builds)',()=>SC.build],['Atomic and mass number',()=>SC.ident],['Periodic table labeling (checks)',()=>SC.table],['Groups and periods',()=>SC.groups],['Symbols: first ten / from Latin',()=>(SC.sym1||'-')+' / '+(SC.sym2||'-')]]})();}
+boot('atomlab-ryder-w6',[{t:'Words',f:a0},{t:'Atom builder',f:a1},{t:'Atomic number',f:a2},{t:'Periodic table',f:a3},{t:'Symbols',f:a4},{t:'Lab check',f:a5},{t:'Done',f:a6}]);
+
+</script>
+</body>
+</html>
