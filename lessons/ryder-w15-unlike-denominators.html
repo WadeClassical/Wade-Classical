@@ -302,6 +302,7 @@ function render(){bar();QS={};SECBASE=ANSWERED;if(ST>=SECFNS.length){rDone();ret
 function secPage(id,intro,items,last){SECTOTAL=items.length;$('stage').innerHTML=intro+'<div class="card"><h2>Check it</h2>'+listHTML(id,items)+nav(last)+'</div>';}
 function rDone(){
   const pct=Math.round(FIRST/TOTAL*100);
+  if(!window._rep){window._rep=1;setTimeout(()=>reportLab('unlike-denominators','ryder',[{p:'First-try correct',g:FIRST,m:TOTAL}]),0);}
   $('stage').innerHTML='<div class="card"><h1>Done</h1><p>First-try correct: <span class="score">'+FIRST+' of '+TOTAL+'</span></p>'
    +'<p>'+(pct>=85?'That is strong. Tell Mom you are ready to move on with fractions.':pct>=60?'Good start. Look again at anything you missed, then tell Mom.':'Go back through the rules with Mom before you test out.')+'</p>'
    +'<h3>Now say these to Mom, out loud</h3><ul>'+ORAL.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
@@ -314,6 +315,39 @@ begin();
 (function(){if(/[?&]mom=1/.test(location.search)){var b=document.querySelector('a.back');if(b){b.href=b.getAttribute('href').replace(/#\/kid\/(\w+)/,'#/mom/ladder/$1');b.textContent='\u2190 Lessons';}}})();
 </script>
 <script src="momnav.js?v=20261118"></script>
-<script src="fractions.js?v=3"></script>
+<script src="fractions.js?v=3">/* ---------- send the lab result to Mom's page ---------- */
+const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
+const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+function autoParts(SCo,numKeys,excl){
+  const out=[];numKeys=numKeys||[];excl=excl||[];
+  Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
+    if(numKeys.indexOf(k)>=0){if(v!=null&&v!=='')out.push({p:PN[k]||k,g:parseInt(v,10)===1?1:0,m:1});}
+    else if(typeof v==='string'&&(m=v.match(/^(\d+)\s*(?:\/|of)\s*(\d+)/)))out.push({p:PN[k]||k,g:+m[1],m:+m[2]});});
+  return out;
+}
+function labSend(job){
+  const url=LAB_DB+job.kid+'/'+job.id+'.json';
+  return fetch(url).then(r=>r.json()).then(old=>{
+    const rec=job.rec,best=(old&&old.best&&old.best.pct>=rec.pct)?old.best:rec;
+    return fetch(url,{method:'PUT',body:JSON.stringify({last:rec,best:best,count:((old&&old.count)||0)+1})}).then(r=>{if(!r.ok)throw new Error('put');});
+  });
+}
+function labPendList(){try{return JSON.parse(localStorage.getItem('wc-labpend')||'[]');}catch(e){return [];}}
+function labPendSave(l){try{localStorage.setItem('wc-labpend',JSON.stringify(l));}catch(e){}}
+function labFlush(){const l=labPendList();if(!l.length)return;labPendSave([]);l.forEach(j=>labSend(j).catch(()=>labPendSave(labPendList().concat([j]))));}
+function reportLab(id,kid,parts){
+  parts=parts.filter(x=>x.m>0);if(!parts.length)return;
+  const g=parts.reduce((a,x)=>a+x.g,0),m=parts.reduce((a,x)=>a+x.m,0);
+  const rec={ts:Date.now(),got:g,max:m,pct:Math.round(g/m*100),parts:parts};
+  const job={id:id,kid:kid,rec:rec};
+  const st=document.createElement('div');st.className='card';st.innerHTML='<div class="small" id="rptmsg">Sending your result to Mom...</div>';
+  const host=document.getElementById('stage');host&&host.appendChild(st);
+  const msg=st.querySelector('#rptmsg');
+  function ok(){msg.innerHTML='Your result was sent to Mom: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>.';}
+  function fail(){labPendSave(labPendList().concat([job]));msg.innerHTML='Result: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>. It could not be sent right now. It will send the next time a lab is opened with internet.';}
+  labSend(job).then(ok).catch(fail);
+}
+labFlush();
+</script>
 </body>
 </html>

@@ -212,6 +212,40 @@ Object.assign(ART,{
  clownfish:()=>fishArt({body:'#FF9A3C',belly:'#FFB870',fin:'#E07A1C',stripe:'clown',ry:21})
 });
 
+/* ---------- send the lab result to Mom's page ---------- */
+const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
+const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+function autoParts(SCo,numKeys,excl){
+  const out=[];numKeys=numKeys||[];excl=excl||[];
+  Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
+    if(numKeys.indexOf(k)>=0){if(v!=null&&v!=='')out.push({p:PN[k]||k,g:parseInt(v,10)===1?1:0,m:1});}
+    else if(typeof v==='string'&&(m=v.match(/^(\d+)\s*(?:\/|of)\s*(\d+)/)))out.push({p:PN[k]||k,g:+m[1],m:+m[2]});});
+  return out;
+}
+function labSend(job){
+  const url=LAB_DB+job.kid+'/'+job.id+'.json';
+  return fetch(url).then(r=>r.json()).then(old=>{
+    const rec=job.rec,best=(old&&old.best&&old.best.pct>=rec.pct)?old.best:rec;
+    return fetch(url,{method:'PUT',body:JSON.stringify({last:rec,best:best,count:((old&&old.count)||0)+1})}).then(r=>{if(!r.ok)throw new Error('put');});
+  });
+}
+function labPendList(){try{return JSON.parse(localStorage.getItem('wc-labpend')||'[]');}catch(e){return [];}}
+function labPendSave(l){try{localStorage.setItem('wc-labpend',JSON.stringify(l));}catch(e){}}
+function labFlush(){const l=labPendList();if(!l.length)return;labPendSave([]);l.forEach(j=>labSend(j).catch(()=>labPendSave(labPendList().concat([j]))));}
+function reportLab(id,kid,parts){
+  parts=parts.filter(x=>x.m>0);if(!parts.length)return;
+  const g=parts.reduce((a,x)=>a+x.g,0),m=parts.reduce((a,x)=>a+x.m,0);
+  const rec={ts:Date.now(),got:g,max:m,pct:Math.round(g/m*100),parts:parts};
+  const job={id:id,kid:kid,rec:rec};
+  const st=document.createElement('div');st.className='card';st.innerHTML='<div class="small" id="rptmsg">Sending your result to Mom...</div>';
+  const host=document.getElementById('stage');host&&host.appendChild(st);
+  const msg=st.querySelector('#rptmsg');
+  function ok(){msg.innerHTML='Your result was sent to Mom: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>.';}
+  function fail(){labPendSave(labPendList().concat([job]));msg.innerHTML='Result: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>. It could not be sent right now. It will send the next time a lab is opened with internet.';}
+  labSend(job).then(ok).catch(fail);
+}
+labFlush();
+
 /* ===== shared engine for the animal labs ===== */
 let CFG,I=0;const SC={};let SAVEKEY='';
 function ctn(h){return '<div class="center" style="margin-top:12px">'+h+'</div>';}
@@ -329,9 +363,10 @@ custom(st,idx){
 done(){
   const sc=[];STEPS_().forEach((s,i)=>{if(s.type==='bin'||s.type==='name2art'||s.type==='art2word'||s.type==='order'||s.type==='quiz'||(s.type==='custom'&&s.max)){const mx=s.items?s.items.length:s.pairs?s.pairs.length:s.qs?s.qs.length:s.max;sc.push({t:s.t,got:SC[i]||0,max:mx});}});
   const tot=sc.reduce((a,x)=>a+x.got,0),mx=sc.reduce((a,x)=>a+x.max,0);
+  if(Object.keys(SC).length&&!window._rep){window._rep=1;setTimeout(()=>reportLab(CFG.labId,'hadley',sc.map(x=>({p:x.t,g:x.got,m:x.max}))),0);}
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">'+CFG.badge+'</span></div><h1>'+CFG.doneTitle+'</h1><div class="stars">⭐ '+tot+' / '+mx+'</div>'
    +'<table class="k" style="margin-top:10px"><tr><th>Part</th><th>First try</th></tr>'+sc.map(x=>'<tr><td>'+esc(x.t)+'</td><td>'+x.got+' of '+x.max+'</td></tr>').join('')+'</table><p class="small">Stars are for answers right on the first try.</p></div>'
-   +'<div class="card mint"><h2>Show Mom</h2>'+mochi(CFG.momPrompt)+ctn('<button class="btn" onclick="for(const k in SC)delete SC[k];go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
+   +'<div class="card mint"><h2>Show Mom</h2>'+mochi(CFG.momPrompt)+ctn('<button class="btn" onclick="for(const k in SC)delete SC[k];window._rep=0;go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
 }
 };
 
@@ -407,7 +442,7 @@ const FISH_STEPS=[
  {q:'Is a shark a fish?',o:['Yes, it has gills','No, it is a mammal','No, it is a reptile','Yes, it has lungs'],a:0,why:'A shark has gills and fins, so it is a fish.'},
  {q:'Fish are cold-blooded. What does that mean?',o:['Their blood is blue','The body takes on the temperature of the water','They only live in ice','They never sleep'],a:1,why:'A cold-blooded animal takes on the temperature around it.'}]}
 ];
-startLab({key:'fishlab-hadley-w8',title:'Fish Lab',weekLabel:'Science week 8 · Fish',hero:['bass','trout','clownfish'],
+startLab({labId:'fish-lab',key:'fishlab-hadley-w8',title:'Fish Lab',weekLabel:'Science week 8 · Fish',hero:['bass','trout','clownfish'],
  intro:'Fish live their whole lives in water. Today you will explore gills and fins, sort fish by where they live, and meet fish from Georgia.',
  minutes:20,photoDir:'fish',photoEx:'bass',badge:'Fish Expert!',doneTitle:'You finished Fish Lab!',
  momPrompt:'Tell Mom how a fish breathes, and why a dolphin is not a fish.',

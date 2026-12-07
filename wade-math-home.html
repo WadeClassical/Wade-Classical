@@ -1364,13 +1364,23 @@ const LABS=[
  {id:'backbone-zoo',subj:'sci',kid:'hadley',n:4,f:'lessons/hadley-sci-w4-vertebrate-sort.html',t:'Backbone Zoo',d:'A sorting game for Hadley: sort 15 animals into the five vertebrate groups, sort qualities like feathers, leathery-shelled eggs and cold-blooded, and guess mystery animals from clues. Cartoon animals, with real photos if you add them. About 20 minutes. It does not change mastery or the test-out.'}
 ];
 function labsFor(subj,kid,n){return LABS.filter(l=>l.subj===subj&&l.kid===kid&&l.n===n);}
-function labDone(kid,id){return getIn('labs/'+kid+'/'+id);}
-function toggleLab(kid,id){const k='labs/'+kid+'/'+id;put(k,getIn(k)?null:{done:true,ts:Date.now()});}
+function labRes(kid,id){return getIn('labresults/'+kid+'/'+id);}
+function labDone(kid,id){const m=getIn('labs/'+kid+'/'+id);if(m)return m;const r=labRes(kid,id);return r&&r.last?{done:true,ts:r.last.ts}:undefined;}
+function toggleLab(kid,id){if(labRes(kid,id)&&!getIn('labs/'+kid+'/'+id)){toast('Finished in the lab, so it stays checked.');return;}const k='labs/'+kid+'/'+id;put(k,getIn(k)?null:{done:true,ts:Date.now()});}
+function labScoreHTML(kid,id){
+  const r=labRes(kid,id);if(!r||!r.last)return '';
+  const dt=ts=>new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  const l=r.last,col=l.pct>=90?'var(--ok)':l.pct>=70?'#B7791F':'var(--bad)';
+  const word=l.pct>=90?'Strong':l.pct>=70?'Good':'Worth another go';
+  return '<div class="small" style="margin-top:3px"><b style="color:'+col+'">'+l.got+' of '+l.max+' ('+l.pct+'%) · '+word+'</b> · finished '+dt(l.ts)
+   +(r.count>1?' · '+r.count+' tries, best '+r.best.pct+'%':'')+'</div>'
+   +'<details class="small" style="margin-top:2px"><summary style="cursor:pointer">Score by part</summary>'+(l.parts||[]).map(p=>'<div>'+esc(p.p)+': '+p.g+' of '+p.m+'</div>').join('')+'<div class="muted">First-try answers only. Written explain-it answers are not graded.</div></details>';
+}
 function labsBlock(subj,kid,n){
   const L=labsFor(subj,kid,n);if(!L.length)return '';
   const dt=ts=>new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});
   return '<div class="'+KIDS_CLS(kid)+'" style="margin-top:12px"><div class="pstep"><div class="pnum">🧪</div><div style="flex:1"><b>LAB'+(L.length>1?'S':'')+'</b><div class="small">Hands-on extra. It does not change mastery or the test-out. Check it off when it is done.</div>'
-   +L.map(l=>{const d=labDone(kid,l.id);return '<div class="row '+(d?'done':'')+'" style="margin-top:8px"><button class="chk '+(d?'on':'')+'" aria-label="Mark '+esc(l.t)+' done" onclick="toggleLab(\''+kid+'\',\''+l.id+'\')">'+(d?'✓':'')+'</button><div class="rt"><div class="t">'+esc(l.t)+(d&&d.ts?' <span class="small muted">· done '+dt(d.ts)+'</span>':'')+'</div><div class="small muted">'+esc(l.d)+'</div><div class="pbtns"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="'+esc(l.f)+'">Open the '+esc(l.t)+'</a></div></div></div>';}).join('')
+   +L.map(l=>{const d=labDone(kid,l.id);return '<div class="row '+(d?'done':'')+'" style="margin-top:8px"><button class="chk '+(d?'on':'')+'" aria-label="Mark '+esc(l.t)+' done" onclick="toggleLab(\''+kid+'\',\''+l.id+'\')">'+(d?'✓':'')+'</button><div class="rt"><div class="t">'+esc(l.t)+(d&&d.ts?' <span class="small muted">· done '+dt(d.ts)+'</span>':'')+'</div><div class="small muted">'+esc(l.d)+'</div>'+labScoreHTML(kid,l.id)+'<div class="pbtns"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="'+esc(l.f)+'">Open the '+esc(l.t)+'</a></div></div></div>';}).join('')
    +'</div></div></div>';
 }
 function KIDS_CLS(kid){return (KIDS[kid]&&KIDS[kid].cls)||(SCI[kid]&&SCI[kid].cls)||'';}

@@ -238,6 +238,7 @@ function stepQuiz(title,intro,items,key){
 }
 function finalPage(o){
   return function(){
+    if(o.parts&&!SC._rep){SC._rep=1;save();setTimeout(()=>reportLab(o.id,'ryder',o.parts()),0);}
     const miss=SC.labMiss||[],ex=SC.explain;
     stage.innerHTML='<div class="card"><h1>'+o.title+' done</h1><p>'+o.can+'</p><h3>Summary for Mom</h3><table class="t"><tr><th>Part</th><th>Result</th></tr>'
      +o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1]()||'-')+'</td></tr>').join('')+'<tr><td><b>Lab check</b></td><td><b>'+(SC.lab||'-')+'</b></td></tr></table>'
@@ -261,6 +262,40 @@ function boot(key,steps){
   let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
   if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);
 }
+
+/* ---------- send the lab result to Mom's page ---------- */
+const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
+const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+function autoParts(SCo,numKeys,excl){
+  const out=[];numKeys=numKeys||[];excl=excl||[];
+  Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
+    if(numKeys.indexOf(k)>=0){if(v!=null&&v!=='')out.push({p:PN[k]||k,g:parseInt(v,10)===1?1:0,m:1});}
+    else if(typeof v==='string'&&(m=v.match(/^(\d+)\s*(?:\/|of)\s*(\d+)/)))out.push({p:PN[k]||k,g:+m[1],m:+m[2]});});
+  return out;
+}
+function labSend(job){
+  const url=LAB_DB+job.kid+'/'+job.id+'.json';
+  return fetch(url).then(r=>r.json()).then(old=>{
+    const rec=job.rec,best=(old&&old.best&&old.best.pct>=rec.pct)?old.best:rec;
+    return fetch(url,{method:'PUT',body:JSON.stringify({last:rec,best:best,count:((old&&old.count)||0)+1})}).then(r=>{if(!r.ok)throw new Error('put');});
+  });
+}
+function labPendList(){try{return JSON.parse(localStorage.getItem('wc-labpend')||'[]');}catch(e){return [];}}
+function labPendSave(l){try{localStorage.setItem('wc-labpend',JSON.stringify(l));}catch(e){}}
+function labFlush(){const l=labPendList();if(!l.length)return;labPendSave([]);l.forEach(j=>labSend(j).catch(()=>labPendSave(labPendList().concat([j]))));}
+function reportLab(id,kid,parts){
+  parts=parts.filter(x=>x.m>0);if(!parts.length)return;
+  const g=parts.reduce((a,x)=>a+x.g,0),m=parts.reduce((a,x)=>a+x.m,0);
+  const rec={ts:Date.now(),got:g,max:m,pct:Math.round(g/m*100),parts:parts};
+  const job={id:id,kid:kid,rec:rec};
+  const st=document.createElement('div');st.className='card';st.innerHTML='<div class="small" id="rptmsg">Sending your result to Mom...</div>';
+  const host=document.getElementById('stage');host&&host.appendChild(st);
+  const msg=st.querySelector('#rptmsg');
+  function ok(){msg.innerHTML='Your result was sent to Mom: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>.';}
+  function fail(){labPendSave(labPendList().concat([job]));msg.innerHTML='Result: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>. It could not be sent right now. It will send the next time a lab is opened with internet.';}
+  labSend(job).then(ok).catch(fail);
+}
+labFlush();
 
 function c0(){
   stage.innerHTML='<div class="card"><h1>Solutions and Separating Mixtures Lab</h1><p>When sugar disappears into your tea, where does it go? It does not vanish. It <b>dissolves</b>. In this lab you will explore solutions, see how temperature changes how much dissolves, and plan how to separate a messy mixture.</p><div class="rule">A <b>solution</b> is a mixture that is the same all the way through. The <b>solute</b> is what dissolves. The <b>solvent</b> does the dissolving.</div><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
@@ -309,7 +344,7 @@ function c3(){
       {s:'Pour it through a filter. The sand stays on the filter.',r:'Sand is trapped. Salt water passes through.',h:'The sand is not dissolved. What can catch it?'},
       {s:'Put the salt water in a shallow pan and let the water evaporate.',r:'The water leaves as a gas.',h:'The salt is dissolved in the water that went through. How do you get a dissolved solid back?'},
       {s:'Scrape out the salt crystals.',r:'Three pure substances, separated.',h:'The last step is to collect it.'}],
-      bad=>{SC.order=bad===0?'perfect':bad+' wrong tries';fin();});});
+      bad=>{SC.order=bad===0?'perfect':bad+' wrong tries';SC.orderT=bad===0?1:2;fin();});});
 }
 function c4(){
   stage.innerHTML='<div class="card"><h2>Solution, suspension or colloid?</h2><p>All three are mixtures. What differs is the <b>size of the particles</b>.</p><div class="ex"><b>Flashlight test:</b> shine a light through it. A <b>solution</b> is clear and the beam is hard to see. A <b>colloid</b> scatters the light, so you can see the beam. A <b>suspension</b> is cloudy and settles if you wait.</div><div id="sr"></div></div>';
@@ -334,7 +369,7 @@ const LABQ8=[{t:'mc',q:'In sweet tea, the sugar is the...',o:['solute','solvent'
  {t:'mc',q:'A student says: "The sugar melted in my hot tea." What is wrong?',o:['It dissolved. It broke into tiny particles spread among the water','It was not in the tea','It turned into water','Nothing is wrong'],a:0,why:'Dissolving is not melting. The sugar is still there.'},
  {t:'ex',q:'Explain how to get salt back from salt water, and why filtering will not work.',m:'Pour the salt water into a shallow pan and let the water evaporate. The water leaves as a gas and the salt crystals are left behind. Filtering will not work because the salt is dissolved. Its particles are so small that they pass right through a filter along with the water.'}];
 function c5(){stepQuiz('Lab check','No hints this time. One try on each. Then one question to explain in writing.',LABQ8,'lab')();}
-function c6(){finalPage({title:'Solutions and Separating Mixtures Lab',week:8,can:'You can name the solute and solvent, explain how temperature changes how much dissolves, choose a way to separate a mixture, and tell a solution from other mixtures.',
+function c6(){finalPage({id:'solutions-lab',parts:()=>autoParts(SC,['s1','s2','s3','s4','s5','t1','t2','t3','t4','t5','orderT']),title:'Solutions and Separating Mixtures Lab',week:8,can:'You can name the solute and solvent, explain how temperature changes how much dissolves, choose a way to separate a mixture, and tell a solution from other mixtures.',
  rows:[['Solute and solvent (tries each)',()=>[SC.s1,SC.s2,SC.s3,SC.s4,SC.s5].map(x=>x||'-').join(' / ')],['Temperature questions (tries each)',()=>[SC.t1,SC.t2,SC.t3,SC.t4,SC.t5].map(x=>x||'-').join(' / ')],['Choosing a method (first try)',()=>SC.method],['Separation challenge',()=>SC.order],['Solution, suspension, colloid (first try)',()=>SC.kind]]})();}
 boot('solutionlab-ryder-w8',[{t:'Words',f:c0},{t:'Solute and solvent',f:c1},{t:'Solubility',f:c2},{t:'Separating',f:c3},{t:'Kinds of mixtures',f:c4},{t:'Lab check',f:c5},{t:'Done',f:c6}]);
 
