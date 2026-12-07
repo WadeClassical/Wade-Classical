@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadley · Science Week 5 · Mammal Meadow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4FA;--card:#fff;--ink:#5A3A6E;--soft:#8A6FA0;--pink:#FFA6C9;--pink-d:#E0709F;--lav:#CDB8FF;--lav-d:#9B7FE0;--mint:#A8EBD0;--mint-d:#4DBF92;--sky:#A9DDFF;--sky-d:#5BB3EE;--peach:#FFC7A0;--peach-d:#E8955A;--ok:#3BB98A;--oops:#F07A9A;
+ --g-mammal:#FFA6C9;--g-bird:#A9DDFF;--g-reptile:#A8EBD0;--g-amphibian:#CDB8FF;--g-fish:#FFC7A0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fredoka',ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);min-height:100vh;font-size:19px;line-height:1.35;background:radial-gradient(circle at 8% 12%,#FFD9EA 0 70px,transparent 71px),radial-gradient(circle at 92% 18%,#E4D8FF 0 90px,transparent 91px),radial-gradient(circle at 12% 88%,#D3F6E8 0 80px,transparent 81px),radial-gradient(circle at 90% 85%,#D8EEFF 0 75px,transparent 76px),var(--bg);background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.back{color:var(--lav-d);text-decoration:none;font-weight:600;font-size:16px;background:#fff;border:3px solid var(--lav);border-radius:999px;padding:6px 14px;font-family:inherit;cursor:pointer}
+.title{font-weight:700;font-size:22px;color:var(--pink-d);text-align:center;flex:1}
+.prog{height:16px;background:#fff;border:3px solid var(--pink);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lav),var(--mint));border-radius:999px;transition:width .4s}
+.card{background:var(--card);border:4px solid var(--pink);border-radius:30px;padding:20px 18px;box-shadow:0 8px 0 #FFD0E3;margin-bottom:16px}
+.card.lav{border-color:var(--lav);box-shadow:0 8px 0 #E6DBFF}.card.mint{border-color:var(--mint);box-shadow:0 8px 0 #D3F6E8}.card.sky{border-color:var(--sky);box-shadow:0 8px 0 #D8EEFF}
+h1{font-size:34px;line-height:1.1;color:var(--pink-d)}h2{font-size:26px;line-height:1.15;color:var(--lav-d);margin-bottom:6px}h3{font-size:20px;color:var(--lav-d);margin:10px 0 4px}
+p{margin:8px 0}.small{font-size:15px;color:var(--soft)}.center{text-align:center}
+.btn{font-family:inherit;font-weight:700;font-size:21px;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;color:#fff;background:var(--pink-d);box-shadow:0 6px 0 #B94B7B;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #B94B7B}
+.btn.lav{background:var(--lav-d);box-shadow:0 6px 0 #6F54B8}.btn.sky{background:var(--sky-d);box-shadow:0 6px 0 #3586BC}.btn.mint{background:var(--mint-d);box-shadow:0 6px 0 #2F8F6A}
+.btn.ghost{background:#fff;color:var(--lav-d);border:3px solid var(--lav);box-shadow:0 4px 0 #E6DBFF;font-size:17px;padding:8px 18px}
+.btn[disabled]{opacity:.45;cursor:default}
+.say{width:44px;height:44px;border-radius:50%;border:3px solid var(--sky);background:#fff;font-size:20px;cursor:pointer;flex:none}
+.mochi{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
+.bubble{background:#FFF0F7;border:3px solid var(--pink);border-radius:22px 22px 22px 6px;padding:12px 16px;flex:1}
+.bubble b{color:var(--pink-d)}.who{font-size:44px;flex:none;line-height:1}
+.fb{min-height:30px;margin-top:8px;font-weight:600;text-align:center}.fb.good{color:var(--ok)}.fb.bad{color:var(--oops)}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.wob{animation:wob .4s}@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+/* art */
+.art{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#F8F3FF}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.art.ph img{display:block}.art.ph svg{visibility:hidden}
+/* groups */
+.gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.gcard{border:4px solid;border-radius:22px;padding:10px 12px;background:#fff}
+.gcard h3{margin:0;font-size:24px;color:var(--ink)}
+.gcard .row1{display:flex;gap:10px;align-items:center}.gcard .row1 .art{width:78px;flex:none}
+.chip{display:inline-block;background:#fff;border:2px solid var(--lav);border-radius:999px;padding:3px 10px;margin:3px 3px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
+.chip b{color:var(--lav-d)}
+.qlist{margin:6px 0 6px 22px}.qlist li{margin:4px 0}
+/* sorting */
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.cd{font-family:inherit;background:#fff;border:4px solid var(--lav);border-radius:20px;padding:6px 6px 8px;cursor:pointer;color:var(--ink);font-weight:600;font-size:17px;text-align:center}
+.cd.sel{border-color:var(--pink-d);background:#FFF0F7;transform:scale(1.06);box-shadow:0 6px 0 #FFD0E3}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.bin{font-family:inherit;color:var(--ink);border:4px dashed;border-radius:22px;padding:8px 6px 10px;text-align:center;cursor:pointer;min-height:130px;background:#fff}
+.bin .hd{font-weight:700;font-size:20px}.bin .em{font-size:30px;display:block}
+.bin.hot{outline:4px solid var(--pink-d)}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.bin .got span{background:#fff;border-radius:12px;padding:2px 8px;font-size:15px;font-weight:600;border:2px solid #fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.opt{font-family:inherit;font-weight:700;font-size:20px;padding:12px 8px;border-radius:20px;border:4px solid;background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{background:#FFF0F7;border-color:var(--pink-d)!important;transform:scale(1.04)}
+.opt.right{background:#DFF8EC;border-color:var(--ok)!important}.opt.wrong{background:#FFE3EB;border-color:var(--oops)!important}
+.trait{font-weight:700;font-size:28px;text-align:center;background:#F8F3FF;border:4px dashed var(--lav);border-radius:22px;padding:18px 10px;margin:10px 0;color:var(--lav-d)}
+.rule{background:#F1EAFF;border-left:6px solid var(--lav-d);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+.stars{font-size:38px;letter-spacing:4px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;border-radius:26px;padding:12px 26px;font-weight:700;font-size:24px;border:4px solid #fff;box-shadow:0 0 0 4px var(--pink)}
+table.k{border-collapse:collapse;width:100%;font-size:16px}table.k th,table.k td{border:2px solid var(--lav);padding:6px 8px;text-align:left;background:#fff;vertical-align:top}table.k th{background:#F1EAFF;color:var(--lav-d)}
+details{background:#fff;border:3px solid var(--sky);border-radius:20px;padding:10px 16px;margin-top:6px}summary{font-weight:600;color:var(--sky-d);cursor:pointer}
+details p,details li{font-size:16px}details ul{margin:6px 0 6px 20px}
+@media(max-width:520px){body{font-size:17px}h1{font-size:28px}.trait{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/sci/hadley">← Science</a><div class="title">Mammal Meadow</div><div style="display:flex;gap:6px"><button class="back" id="pgb" style="cursor:pointer">Pages ▾</button><a class="back" id="modeLink" href="#">Mom view</a></div></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <main id="stage"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function speak(t){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.88;u.pitch=1.15;window.speechSynthesis.speak(u);}catch(e){}}
+function spk(t){return '<button class="say" aria-label="Read to me" onclick="speak(this.dataset.t)" data-t="'+esc(t)+'">🔊</button>';}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mochi(text){return '<div class="mochi"><div class="who">🦉</div><div class="bubble">'+text+'</div>'+spk(text.replace(/<[^>]+>/g,''))+'</div>';}
+
+/* ===== art (original cartoon animals) ===== */
+const ST='#7A5C96';
+function eyes(x1,x2,y,r){r=r||3.4;return [x1,x2].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#4A3560"/><circle cx="'+(x-.9)+'" cy="'+(y-1)+'" r="'+(r*.33)+'" fill="#fff"/>').join('');}
+function blush(x1,x2,y){return [x1,x2].map(x=>'<ellipse cx="'+x+'" cy="'+y+'" rx="4.2" ry="2.6" fill="#FF8FB5" opacity=".6"/>').join('');}
+function smile(x,y,w){return '<path d="M'+(x-w)+' '+y+'q'+w+' '+(w*.9)+' '+(2*w)+' 0" fill="none" stroke="#4A3560" stroke-width="2.2" stroke-linecap="round"/>';}
+const sw=' stroke="'+ST+'" stroke-width="2.5" stroke-linejoin="round"';
+const ART={
+ rabbit:()=>'<ellipse cx="36" cy="26" rx="8" ry="21" fill="#fff"'+sw+'/><ellipse cx="36" cy="27" rx="3.5" ry="13" fill="#FFB8D3"/><ellipse cx="64" cy="26" rx="8" ry="21" fill="#fff"'+sw+'/><ellipse cx="64" cy="27" rx="3.5" ry="13" fill="#FFB8D3"/><circle cx="50" cy="64" r="29" fill="#fff"'+sw+'/>'+eyes(40,60,60)+blush(33,67,70)+'<ellipse cx="50" cy="68" rx="3.4" ry="2.4" fill="#FF8FB5"/>'+smile(50,72,5)+'<g stroke="'+ST+'" stroke-width="1.5"><path d="M30 68l-12-2M30 72l-12 3M70 68l12-2M70 72l12 3"/></g>',
+ elephant:()=>'<ellipse cx="20" cy="54" rx="14" ry="20" fill="#A7B6C9"'+sw+'/><ellipse cx="80" cy="54" rx="14" ry="20" fill="#A7B6C9"'+sw+'/><circle cx="50" cy="52" r="26" fill="#BDCAD9"'+sw+'/><path d="M50 62q-1 24-14 26" fill="none" stroke="'+ST+'" stroke-width="14" stroke-linecap="round"/><path d="M50 62q-1 24-14 26" fill="none" stroke="#BDCAD9" stroke-width="10" stroke-linecap="round"/>'+eyes(40,60,48)+blush(34,66,58)+'<path d="M32 70q-4 10 2 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M68 70q4 10-2 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+ dolphin:()=>'<path d="M8 62Q26 26 62 34Q82 38 92 14Q94 52 70 68Q38 88 8 62Z" fill="#8EC5E8"'+sw+'/><path d="M16 66Q40 80 66 64Q40 70 16 66Z" fill="#E3F4FF"/><path d="M42 36l8-18 8 20z" fill="#7AB4DA"'+sw+'/><path d="M50 66l-6 14 14-8z" fill="#7AB4DA"'+sw+'/>'+eyes(30,30,52,3.6)+'<path d="M12 62q8 3 16 0" fill="none" stroke="#4A3560" stroke-width="2" stroke-linecap="round"/>'+blush(40,40,60)+'<circle cx="84" cy="80" r="3" fill="#fff" stroke="#A9DDFF"/><circle cx="90" cy="72" r="2" fill="#fff" stroke="#A9DDFF"/>',
+ owl:()=>'<path d="M26 34l8-18 12 14z" fill="#B7957A"'+sw+'/><path d="M74 34l-8-18-12 14z" fill="#B7957A"'+sw+'/><ellipse cx="50" cy="58" rx="29" ry="32" fill="#B7957A"'+sw+'/><ellipse cx="50" cy="68" rx="18" ry="20" fill="#F3E3D0"/><g fill="none" stroke="#CDB09A" stroke-width="2" stroke-linecap="round"><path d="M42 66q3 3 6 0M52 66q3 3 6 0M44 76q3 3 6 0M54 76q3 3 6 0"/></g><circle cx="38" cy="46" r="12" fill="#fff"'+sw+'/><circle cx="62" cy="46" r="12" fill="#fff"'+sw+'/><circle cx="38" cy="47" r="5.5" fill="#4A3560"/><circle cx="62" cy="47" r="5.5" fill="#4A3560"/><circle cx="36.5" cy="45" r="1.8" fill="#fff"/><circle cx="60.5" cy="45" r="1.8" fill="#fff"/><path d="M45 54l5 9 5-9z" fill="#FFC7A0"'+sw+'/><ellipse cx="42" cy="91" rx="7" ry="3.5" fill="#FFC7A0"/><ellipse cx="58" cy="91" rx="7" ry="3.5" fill="#FFC7A0"/>',
+ penguin:()=>'<ellipse cx="22" cy="62" rx="7" ry="18" fill="#4A5A78"'+sw+' transform="rotate(14 22 62)"/><ellipse cx="78" cy="62" rx="7" ry="18" fill="#4A5A78"'+sw+' transform="rotate(-14 78 62)"/><ellipse cx="50" cy="56" rx="27" ry="36" fill="#4A5A78"'+sw+'/><ellipse cx="50" cy="64" rx="18" ry="27" fill="#fff"/>'+eyes(41,59,38,3.6)+'<path d="M44 44l6 9 6-9z" fill="#FFC7A0"'+sw+'/>'+blush(36,64,48)+'<ellipse cx="40" cy="92" rx="9" ry="4" fill="#FFC7A0"'+sw+'/><ellipse cx="60" cy="92" rx="9" ry="4" fill="#FFC7A0"'+sw+'/>',
+ duck:()=>'<path d="M14 62q-4-10 4-14l8 12z" fill="#FFE070"'+sw+'/><ellipse cx="46" cy="66" rx="32" ry="22" fill="#FFE98A"'+sw+'/><ellipse cx="44" cy="68" rx="15" ry="10" fill="#FFDA5E"'+sw+'/><circle cx="66" cy="36" r="17" fill="#FFE98A"'+sw+'/><ellipse cx="84" cy="42" rx="11" ry="5.5" fill="#FFB27A"'+sw+'/>'+eyes(70,70,32,3.4)+blush(62,62,42)+'<path d="M32 88q-2 6 4 6M52 88q-2 6 4 6" fill="none" stroke="#FFB27A" stroke-width="4" stroke-linecap="round"/>',
+ turtle:()=>'<ellipse cx="28" cy="74" rx="9" ry="7" fill="#A8EBD0"'+sw+'/><ellipse cx="64" cy="74" rx="9" ry="7" fill="#A8EBD0"'+sw+'/><path d="M12 72q0-42 36-42t36 42z" fill="#7FCDA8"'+sw+'/><g fill="none" stroke="'+ST+'" stroke-width="2" opacity=".6"><path d="M48 32v40M24 72q4-24 24-26M72 72q-4-24-24-26M30 54h36"/></g><circle cx="86" cy="60" r="11" fill="#A8EBD0"'+sw+'/>'+eyes(88,88,57,2.8)+smile(89,64,4)+blush(84,84,64)+'<path d="M12 70l-8 4 10 2z" fill="#A8EBD0"'+sw+'/>',
+ snake:()=>'<path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="'+ST+'" stroke-width="18" stroke-linecap="round"/><path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="#7FCDA8" stroke-width="13" stroke-linecap="round"/><path d="M18 82Q6 60 32 58Q60 56 54 40Q50 28 70 28" fill="none" stroke="#4DBF92" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="78" cy="28" r="13" fill="#7FCDA8"'+sw+'/>'+eyes(74,84,24,3.2)+blush(72,86,32)+'<path d="M90 30l8 2m-8-2l8-5" stroke="#F06A8A" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+ lizard:()=>'<path d="M26 60Q8 62 10 80Q12 86 20 84" fill="none" stroke="'+ST+'" stroke-width="11" stroke-linecap="round"/><path d="M26 60Q8 62 10 80Q12 86 20 84" fill="none" stroke="#9EDB85" stroke-width="7" stroke-linecap="round"/><g stroke="'+ST+'" stroke-width="9" stroke-linecap="round"><path d="M38 64l-8 14M62 64l8 14M40 54l-8-14M64 54l6-14"/></g><g stroke="#9EDB85" stroke-width="5" stroke-linecap="round"><path d="M38 64l-8 14M62 64l8 14M40 54l-8-14M64 54l6-14"/></g><ellipse cx="50" cy="58" rx="27" ry="12" fill="#9EDB85"'+sw+'/><circle cx="80" cy="54" r="12" fill="#9EDB85"'+sw+'/>'+eyes(84,84,50,3)+smile(84,60,4)+'<g fill="#6FB85A"><circle cx="40" cy="57" r="3"/><circle cx="52" cy="62" r="3"/><circle cx="62" cy="56" r="3"/></g>',
+ frog:()=>'<circle cx="50" cy="62" r="30" fill="#8EDB8E"'+sw+'/><ellipse cx="50" cy="74" rx="17" ry="12" fill="#D4F4C8"/><circle cx="32" cy="36" r="12" fill="#8EDB8E"'+sw+'/><circle cx="68" cy="36" r="12" fill="#8EDB8E"'+sw+'/><circle cx="32" cy="36" r="8" fill="#fff"/><circle cx="68" cy="36" r="8" fill="#fff"/><circle cx="33" cy="37" r="4.5" fill="#4A3560"/><circle cx="67" cy="37" r="4.5" fill="#4A3560"/><circle cx="31.5" cy="35" r="1.4" fill="#fff"/><circle cx="65.5" cy="35" r="1.4" fill="#fff"/>'+blush(30,70,62)+'<path d="M32 62Q50 78 68 62" fill="none" stroke="#4A3560" stroke-width="2.4" stroke-linecap="round"/><circle cx="46" cy="52" r="1.4" fill="#4A3560"/><circle cx="54" cy="52" r="1.4" fill="#4A3560"/>',
+ salamander:()=>'<g stroke="'+ST+'" stroke-width="9" stroke-linecap="round"><path d="M34 62l-10 12M58 66l-8 12M40 50l-10-10M62 54l-6-12"/></g><g stroke="#FFA66E" stroke-width="5" stroke-linecap="round"><path d="M34 62l-10 12M58 66l-8 12M40 50l-10-10M62 54l-6-12"/></g><path d="M90 74Q78 58 56 60Q34 62 24 52" fill="none" stroke="'+ST+'" stroke-width="16" stroke-linecap="round"/><path d="M90 74Q78 58 56 60Q34 62 24 52" fill="none" stroke="#FFA66E" stroke-width="11" stroke-linecap="round"/><circle cx="20" cy="50" r="13" fill="#FFA66E"'+sw+'/>'+eyes(15,25,46,3.2)+smile(20,56,4)+blush(12,28,53)+'<g fill="#FFE0A0"><circle cx="46" cy="60" r="2.6"/><circle cx="62" cy="62" r="2.6"/><circle cx="76" cy="64" r="2.6"/></g>',
+ toad:()=>'<ellipse cx="22" cy="82" rx="12" ry="5" fill="#A9B98A"'+sw+'/><ellipse cx="78" cy="82" rx="12" ry="5" fill="#A9B98A"'+sw+'/><ellipse cx="50" cy="62" rx="33" ry="26" fill="#B8C795"'+sw+'/><g fill="#98A878"><circle cx="30" cy="62" r="3.5"/><circle cx="68" cy="58" r="3.5"/><circle cx="58" cy="74" r="3.5"/><circle cx="38" cy="74" r="3"/><circle cx="74" cy="70" r="3"/></g><circle cx="34" cy="38" r="10" fill="#B8C795"'+sw+'/><circle cx="66" cy="38" r="10" fill="#B8C795"'+sw+'/><circle cx="34" cy="38" r="6.5" fill="#fff"/><circle cx="66" cy="38" r="6.5" fill="#fff"/><circle cx="35" cy="39" r="3.8" fill="#4A3560"/><circle cx="65" cy="39" r="3.8" fill="#4A3560"/><path d="M30 64Q50 78 70 64" fill="none" stroke="#4A3560" stroke-width="2.4" stroke-linecap="round"/>'+blush(28,72,60),
+ goldfish:()=>'<path d="M70 52L94 32Q88 52 94 72z" fill="#FF9A5E"'+sw+'/><path d="M38 34Q52 14 64 36z" fill="#FF9A5E"'+sw+'/><ellipse cx="46" cy="54" rx="30" ry="22" fill="#FFA96B"'+sw+'/><g fill="none" stroke="#E8895A" stroke-width="1.8"><path d="M44 42q6 6 0 12M54 44q6 6 0 12M64 48q5 4 0 10"/></g><path d="M48 62q8 14 0 18q-8-4 0-18z" fill="#FF9A5E"'+sw+'/><circle cx="28" cy="48" r="6" fill="#fff"/><circle cx="27" cy="49" r="3.4" fill="#4A3560"/>'+smile(24,60,4)+'<circle cx="8" cy="30" r="4" fill="#fff" stroke="#A9DDFF" stroke-width="2"/><circle cx="14" cy="18" r="2.6" fill="#fff" stroke="#A9DDFF" stroke-width="2"/>',
+ shark:()=>'<path d="M8 56Q38 26 76 46L94 28L90 54L96 78L74 66Q40 84 8 56Z" fill="#9FB4CC"'+sw+'/><path d="M14 60Q40 76 70 64Q40 64 14 60Z" fill="#E9F0F7"/><path d="M42 40L52 14L62 44z" fill="#8CA3BE"'+sw+'/><path d="M50 66l-8 14 16-8z" fill="#8CA3BE"'+sw+'/>'+eyes(24,24,50,3.4)+'<g stroke="'+ST+'" stroke-width="1.8" stroke-linecap="round"><path d="M44 52q3 5 0 10M50 52q3 5 0 10"/></g><path d="M12 60q12 8 24 0" fill="none" stroke="#4A3560" stroke-width="2.2" stroke-linecap="round"/><path d="M18 62l2 4 2-4M24 64l2 4 2-4M30 64l2 4 2-4" fill="#fff"/>'+blush(30,30,56),
+ seahorse:()=>'<path d="M46 34Q30 50 44 66Q58 80 46 90Q40 94 36 88" fill="none" stroke="'+ST+'" stroke-width="18" stroke-linecap="round"/><path d="M46 34Q30 50 44 66Q58 80 46 90Q40 94 36 88" fill="none" stroke="#FFC7A0" stroke-width="13" stroke-linecap="round"/><g stroke="#E8955A" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M38 48h10M36 58h10M40 68h10"/></g><path d="M62 50q16 6 6 22q-8-6-6-22z" fill="#CDB8FF"'+sw+'/><circle cx="46" cy="24" r="14" fill="#FFC7A0"'+sw+'/><path d="M56 22l20 3q2 5-1 8l-19 0z" fill="#FFC7A0"'+sw+'/><path d="M36 14l4-8 4 6 5-8 3 9" fill="#CDB8FF"'+sw+'/>'+eyes(46,46,22,3.2)+blush(40,40,30)+'<circle cx="84" cy="14" r="4" fill="#fff" stroke="#A9DDFF" stroke-width="2"/>'
+};
+function art(id){
+  return '<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true">'+ART[id]()+'</svg>'
+   +'<img alt="" src="img/mammals/'+id+'.jpg" onload="this.parentNode.classList.add(\'ph\')" onerror="photoErr(this)"></div>';
+}
+function photoErr(im){
+  if(!im.dataset.t){im.dataset.t=1;im.src=im.src.replace(/\.jpg$/,'.png');}
+  else if(im.dataset.t==='1'){im.dataset.t=2;im.src=im.src.replace(/\.png$/,'.jpeg');}
+  else im.remove();
+}
+
+/* ===== new cartoon mammals ===== */
+function eyesL(x1,x2,y,r){r=r||4.4;return [x1,x2].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.62)+'" fill="#3B2A4D"/><circle cx="'+(x-.8)+'" cy="'+(y-1)+'" r="'+(r*.22)+'" fill="#fff"/>').join('');}
+function whisk(x,y,l){return '<g stroke="#7A5C96" stroke-width="1.4" stroke-linecap="round"><path d="M'+(x-6)+' '+y+'l-'+l+' -2M'+(x-6)+' '+(y+3)+'l-'+l+' 3M'+(x+6)+' '+y+'l'+l+' -2M'+(x+6)+' '+(y+3)+'l'+l+' 3"/></g>';}
+Object.assign(ART,{
+ dog:()=>'<ellipse cx="22" cy="50" rx="11" ry="23" fill="#B9824F"'+sw+' transform="rotate(10 22 50)"/><ellipse cx="78" cy="50" rx="11" ry="23" fill="#B9824F"'+sw+' transform="rotate(-10 78 50)"/><circle cx="50" cy="50" r="29" fill="#F0C48C"'+sw+'/><ellipse cx="50" cy="65" rx="15" ry="12" fill="#FFF1DC"/>'+eyes(40,60,45)+'<ellipse cx="50" cy="59" rx="5.5" ry="3.8" fill="#3B2A4D"/><path d="M50 63v4" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"/><path d="M42 67q8 7 16 0" fill="none" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="50" cy="73" rx="4.5" ry="4" fill="#FF8FB5"/>'+blush(32,68,58),
+ bat:()=>'<path d="M50 48Q30 18 5 32Q15 42 9 58Q22 50 28 66Q38 56 50 62Z" fill="#7C6A96"'+sw+'/><path d="M50 48Q70 18 95 32Q85 42 91 58Q78 50 72 66Q62 56 50 62Z" fill="#7C6A96"'+sw+'/><path d="M36 30l3-18 11 13z" fill="#8F7DAA"'+sw+'/><path d="M64 30l-3-18-11 13z" fill="#8F7DAA"'+sw+'/><path d="M39 28l2-10 5 7z" fill="#FFB8D3"/><path d="M61 28l-2-10-5 7z" fill="#FFB8D3"/><ellipse cx="50" cy="50" rx="18" ry="21" fill="#9A88B4"'+sw+'/><ellipse cx="50" cy="58" rx="11" ry="12" fill="#C7BAD8"/>'+eyesL(43,57,44,4.2)+'<ellipse cx="50" cy="52" rx="3" ry="2.2" fill="#FF8FB5"/>'+smile(50,56,4)+blush(38,62,53),
+ whale:()=>'<path d="M6 64Q6 32 44 30Q80 30 88 56Q92 42 98 30Q99 60 90 72Q60 92 24 84Q7 80 6 64Z" fill="#7FB2DE"'+sw+'/><path d="M14 74Q44 90 82 72Q50 82 14 74Z" fill="#E3F4FF"/><path d="M44 30q-4-14-14-16M44 30q4-14 14-16M44 30v-16" fill="none" stroke="#A9DDFF" stroke-width="3.4" stroke-linecap="round"/>'+eyes(24,24,58,3.8)+blush(34,34,66)+'<path d="M10 66q10 6 22 0" fill="none" stroke="#4A3560" stroke-width="2.2" stroke-linecap="round"/>',
+ deer:()=>'<path d="M36 26l-8-14M28 12l-8 3M28 12l2-7M64 26l8-14M72 12l8 3M72 12l-2-7" stroke="#8B5E3C" stroke-width="3.6" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="40" rx="13" ry="7.5" fill="#C28A5B"'+sw+' transform="rotate(-25 19 40)"/><ellipse cx="81" cy="40" rx="13" ry="7.5" fill="#C28A5B"'+sw+' transform="rotate(25 81 40)"/><ellipse cx="19" cy="40" rx="7" ry="3.4" fill="#FFB8D3" transform="rotate(-25 19 40)"/><ellipse cx="81" cy="40" rx="7" ry="3.4" fill="#FFB8D3" transform="rotate(25 81 40)"/><ellipse cx="50" cy="56" rx="23" ry="30" fill="#C28A5B"'+sw+'/><ellipse cx="50" cy="75" rx="12" ry="10" fill="#FFF1DC"/>'+eyesL(40,60,48,4)+'<ellipse cx="50" cy="71" rx="5" ry="3.4" fill="#3B2A4D"/>'+smile(50,78,4)+blush(33,67,62),
+ bear:()=>'<circle cx="26" cy="30" r="13" fill="#4F4350"'+sw+'/><circle cx="74" cy="30" r="13" fill="#4F4350"'+sw+'/><circle cx="26" cy="30" r="6" fill="#9A859C"/><circle cx="74" cy="30" r="6" fill="#9A859C"/><circle cx="50" cy="54" r="31" fill="#5F5362"'+sw+'/><ellipse cx="50" cy="67" rx="15" ry="12" fill="#D9B48C"/>'+eyesL(38,62,48,4.4)+'<ellipse cx="50" cy="61" rx="6" ry="4.2" fill="#3B2A4D"/>'+smile(50,70,5)+blush(30,70,62),
+ raccoon:()=>'<path d="M24 40l3-24 17 15z" fill="#8E93A3"'+sw+'/><path d="M76 40l-3-24-17 15z" fill="#8E93A3"'+sw+'/><path d="M30 28l1-8 8 6z" fill="#FFB8D3"/><path d="M70 28l-1-8-8 6z" fill="#FFB8D3"/><circle cx="50" cy="56" r="30" fill="#A7ACBA"'+sw+'/><path d="M21 50Q50 36 79 50Q82 66 64 63Q50 56 36 63Q18 66 21 50Z" fill="#43405A"/>'+eyesL(38,62,52,4.6)+'<ellipse cx="50" cy="73" rx="15" ry="11" fill="#fff"/><ellipse cx="50" cy="67" rx="5" ry="3.6" fill="#3B2A4D"/>'+smile(50,75,5)+blush(28,72,70),
+ squirrel:()=>'<path d="M70 86Q100 66 92 32Q84 10 64 20Q88 34 76 58Q68 72 58 82Z" fill="#C2C5D2"'+sw+'/><ellipse cx="44" cy="68" rx="24" ry="26" fill="#A6A9B8"'+sw+'/><ellipse cx="40" cy="76" rx="13" ry="15" fill="#F2F0F5"/><circle cx="38" cy="38" r="21" fill="#A6A9B8"'+sw+'/><circle cx="26" cy="22" r="7.5" fill="#A6A9B8"'+sw+'/><circle cx="50" cy="20" r="7.5" fill="#A6A9B8"'+sw+'/>'+eyesL(30,46,38,4)+'<ellipse cx="38" cy="47" rx="4.2" ry="3" fill="#3B2A4D"/>'+smile(38,51,4)+blush(24,52,46)+'<path d="M34 53v6h8v-6" fill="#fff" stroke="#7A5C96" stroke-width="1.5"/>',
+ opossum:()=>'<circle cx="25" cy="34" r="12" fill="#F4B9CF"'+sw+'/><circle cx="75" cy="34" r="12" fill="#F4B9CF"'+sw+'/><path d="M25 46Q50 14 75 46Q82 70 57 90Q50 97 43 90Q18 70 25 46Z" fill="#EDEAF2"'+sw+'/><path d="M50 22q-3 20 0 46" fill="none" stroke="#C7BAD8" stroke-width="5" stroke-linecap="round"/>'+eyesL(36,64,52,4.2)+'<ellipse cx="50" cy="86" rx="5.5" ry="4.2" fill="#FF8FB5"/><path d="M42 80q8 4 16 0" fill="none" stroke="#7A5C96" stroke-width="1.8" stroke-linecap="round"/>'+whisk(50,82,12),
+ bobcat:()=>'<path d="M23 42l1-28 19 15z" fill="#D2A66B"'+sw+'/><path d="M77 42l-1-28-19 15z" fill="#D2A66B"'+sw+'/><path d="M24 14l-1-5M76 14l1-5" stroke="#4A3560" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="56" r="30" fill="#E0B97E"'+sw+'/><path d="M20 66l-12 4M22 74l-12 9M80 66l12 4M78 74l12 9" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/><g stroke="#8B5E3C" stroke-width="2.6" stroke-linecap="round"><path d="M32 42l8 3M68 42l-8 3M38 36l3 6M62 36l-3 6M50 34v8"/></g><circle cx="30" cy="62" r="2" fill="#8B5E3C"/><circle cx="70" cy="62" r="2" fill="#8B5E3C"/>'+eyesL(39,61,52,4.2)+'<path d="M45 62h10l-5 6z" fill="#FF8FB5"'+sw+'/>'+smile(50,70,5)+whisk(50,66,12),
+ otter:()=>'<circle cx="25" cy="38" r="7.5" fill="#8A5E3C"'+sw+'/><circle cx="75" cy="38" r="7.5" fill="#8A5E3C"'+sw+'/><ellipse cx="50" cy="56" rx="31" ry="28" fill="#9C6B45"'+sw+'/><ellipse cx="50" cy="69" rx="20" ry="14" fill="#E9CDA6"/>'+eyesL(37,63,49,4.4)+'<ellipse cx="50" cy="62" rx="5.5" ry="3.8" fill="#3B2A4D"/>'+smile(50,70,6)+whisk(50,70,13)+'<circle cx="86" cy="26" r="3.6" fill="#fff" stroke="#A9DDFF" stroke-width="2"/><circle cx="92" cy="38" r="2.6" fill="#fff" stroke="#A9DDFF" stroke-width="2"/>',
+ armadillo:()=>'<path d="M80 74Q94 72 96 82" fill="none" stroke="#8C7A94" stroke-width="6" stroke-linecap="round"/><ellipse cx="56" cy="56" rx="38" ry="28" fill="#B5A5B8"'+sw+'/><path d="M34 34Q56 26 78 36M28 44Q56 36 84 46M26 56Q56 48 86 58M30 68Q56 62 82 70" fill="none" stroke="#8C7A94" stroke-width="3"/><ellipse cx="24" cy="62" rx="19" ry="15" fill="#DCCBDF"'+sw+'/><path d="M30 48l4-14 9 12z" fill="#DCCBDF"'+sw+'/>'+eyes(24,24,58,3.4)+'<ellipse cx="8" cy="66" rx="5" ry="3.8" fill="#FF8FB5"/>'+smile(20,70,3.6)+blush(32,32,66)+'<ellipse cx="40" cy="86" rx="8" ry="4.5" fill="#DCCBDF"'+sw+'/><ellipse cx="74" cy="86" rx="8" ry="4.5" fill="#DCCBDF"'+sw+'/>'
+});
+/* ===== data ===== */
+const FEATS=[
+ {k:'fur',em:'🧸',t:'Hair or fur',body:'Every mammal has some hair or fur. Bears have thick fur. People have hair. Even whales have a few hairs!',ex:'Try it: feel the hair on your own head. You are a mammal too.'},
+ {k:'milk',em:'🍼',t:'Born alive, drink milk',body:'Most mammal babies are born alive, not hatched from eggs. Mammal mothers make milk, and the babies drink it.',ex:'A calf drinks milk. So does a baby bat.'},
+ {k:'warm',em:'🌡️',t:'Warm-blooded',body:'A mammal\'s body stays about the same warm, in cold weather and in hot weather.',ex:'warm'},
+ {k:'air',em:'🫁',t:'Breathes air',body:'Mammals breathe air with lungs, even the ones that live in the sea. Whales come up to breathe.',ex:'A dolphin has to come to the top for air.'}
+];
+const MQ=[ /* fur, milk, warm, air */
+ {id:'dog',n:'Dog',m:1,f:[1,1,1,1],why:'A dog has fur, its puppies drink milk, it is warm-blooded, and it breathes air. All four. That makes it a mammal.'},
+ {id:'shark',n:'Shark',m:0,f:[0,0,0,0],why:'A shark has no fur, no milk, is cold-blooded, and breathes with gills. It is a fish, not a mammal.',hint:'Look for fur. Does a shark have any?'},
+ {id:'rabbit',n:'Rabbit',m:1,f:[1,1,1,1],why:'A rabbit has soft fur, its babies drink milk, and it is warm-blooded. It is a mammal.'},
+ {id:'owl',n:'Owl',m:0,f:[0,0,1,1],why:'An owl is warm-blooded and breathes air, but it has feathers, not fur, and it lays eggs. It is a bird. A mammal needs all four things.',hint:'Feathers or fur?'},
+ {id:'dolphin',n:'Dolphin',m:1,f:[1,1,1,1],why:'A dolphin lives in the sea, but it breathes air, is warm-blooded, and feeds its baby milk. It has a few hairs when it is born. It is a mammal.',hint:'It lives in water. But does it breathe air? Does the mother feed milk?'},
+ {id:'frog',n:'Frog',m:0,f:[0,0,0,1],why:'A frog has smooth, wet skin, is cold-blooded, and lays jelly-like eggs. It is an amphibian.',hint:'Smooth wet skin, or fur?'},
+ {id:'elephant',n:'Elephant',m:1,f:[1,1,1,1],why:'An elephant has a little hair, is warm-blooded, and its calf drinks milk. It is a mammal.'},
+ {id:'snake',n:'Snake',m:0,f:[0,0,0,1],why:'A snake has dry scales and is cold-blooded. It is a reptile.',hint:'Scales or fur?'},
+ {id:'penguin',n:'Penguin',m:0,f:[0,0,1,1],why:'A penguin cannot fly, but it has feathers and lays eggs. It is a bird, not a mammal.',hint:'Feathers or fur? Does it lay eggs?'},
+ {id:'rabbit2',n:'Cat',m:1,f:[1,1,1,1],why:'A cat has fur, its kittens drink milk, and it is warm-blooded. It is a mammal.',skip:1}
+].filter(x=>!x.skip);
+const FR=['Hair or fur','Babies drink milk','Warm-blooded','Breathes air'];
+
+const GA=[
+ {id:'deer',n:'White-tailed deer',clue:'It has antlers and big ears.',fact:'Its babies are called fawns and have white spots. It lifts its white tail like a flag when it is scared.'},
+ {id:'bear',n:'Black bear',clue:'It is big and dark with round ears.',fact:'Black bears live mostly in the mountains of north Georgia. They eat berries, nuts and bugs.'},
+ {id:'raccoon',n:'Raccoon',clue:'It wears a black mask.',fact:'A raccoon uses its clever front paws like hands. It is mostly awake at night.'},
+ {id:'squirrel',n:'Gray squirrel',clue:'It has a big bushy tail.',fact:'It buries acorns and finds many of them later. Its bushy tail helps it balance.'},
+ {id:'opossum',n:'Opossum',clue:'It has a pointy pink nose.',fact:'Baby opossums ride on their mother\'s back. When it is scared, an opossum may play dead.'},
+ {id:'bobcat',n:'Bobcat',clue:'It is a wild cat with tufted ears and spots.',fact:'A bobcat is about twice as big as a house cat. It has a short "bobbed" tail and hunts at dusk and dawn.'},
+ {id:'otter',n:'River otter',clue:'It has whiskers and loves the water.',fact:'A river otter is a great swimmer with thick fur that keeps it dry and warm. Otters slide down muddy banks to play.'},
+ {id:'armadillo',n:'Armadillo',clue:'It has bands of bony armor.',fact:'An armadillo digs for bugs. Its bony bands work like armor.'}
+];
+const MB=[ /* mother id, baby word, mother name */
+ {id:'deer',b:'fawn',n:'Deer'},{id:'bear',b:'cub',n:'Bear'},{id:'dog',b:'puppy',n:'Dog'},
+ {id:'rabbit',b:'bunny',n:'Rabbit'},{id:'elephant',b:'calf',n:'Elephant'},{id:'otter',b:'pup',n:'Otter'}
+];
+const CHK=[
+ {q:'Which one is something a mammal has?',o:['Fur or hair','Feathers','Scales','Gills'],a:0,why:'Mammals have hair or fur.'},
+ {q:'A baby mammal drinks ___ from its mother.',o:['milk','seawater','nothing'],a:0,why:'Mammal mothers make milk for their babies.'},
+ {q:'A whale lives in the water. Is it a fish?',o:['No. It is a mammal. It breathes air and drinks milk.','Yes, because it swims.','Yes, because it lives in the sea.'],a:0,why:'Fish breathe with gills. A whale breathes air through a blowhole and feeds its baby milk.'},
+ {q:'A bat can fly. Is it a bird?',o:['Yes, because it flies.','No. It has fur and feeds its babies milk. It is a mammal.','No. It is a fish.'],a:1,why:'Birds have feathers. A bat has fur and feeds its babies milk.'},
+ {q:'Which mammal lives in Georgia?',o:['Raccoon','Penguin','Zebra'],a:0,why:'Raccoons, deer, black bears and opossums all live in Georgia.'},
+ {q:'"Warm-blooded" means...',o:['Its body stays about the same warm temperature.','It only lives in warm places.','It feels hot all the time.'],a:0,why:'Mammals stay about the same warm all year.'}
+];
+
+/* ===== flow ===== */
+const ST_=[{k:'welcome',t:'Welcome'},{k:'feat',t:'The four features'},{k:'isit',t:'Mammal or not?'},{k:'bw',t:'Bat and whale'},{k:'ga',t:'Georgia mammals'},{k:'mb',t:'Mama and baby'},{k:'chk',t:'Mammal check'},{k:'done',t:'Done'}];
+let I=0;const SC={a:0,c:0,g:0,m:0};
+const SAVEKEY='wc-mammalmeadow-hadley-w5';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({I:I}));}catch(e){}}
+function go(i){I=i;$('bar').style.width=Math.round(I/(ST_.length-1)*100)+'%';R[ST_[I].k]();window.scrollTo(0,0);save();}
+function next(){go(Math.min(I+1,ST_.length-1));}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+ST_.map((s,i)=>'<button class="btn ghost" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:6px 0'+(i===I?';border-color:var(--pink-d)':'')+'">'+(i+1)+'. '+esc(s.t)+(i===I?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';go(Number(b.dataset.i));});}
+function togglePages(){const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';}
+
+function ctn(h){return '<div class="center" style="margin-top:12px">'+h+'</div>';}
+const R={
+welcome(){
+  $('stage').innerHTML='<div class="card center"><div style="display:flex;justify-content:center;gap:8px;margin:0 auto 8px;max-width:520px">'+['deer','bear','raccoon','dog','otter','rabbit'].map(a=>'<div style="flex:1">'+art(a)+'</div>').join('')+'</div>'
+   +'<h1>Mammal Meadow!</h1><p>You are a <b>mammal</b>! So are dogs, deer, bears, bats and whales. Today you will find out what makes an animal a mammal, and meet some mammals that live right here in <b>Georgia</b>.</p>'
+   +'<p class="small">About 25 minutes. Tap 🔊 to hear any words read out loud.</p>'+ctn('<button class="btn" onclick="next()">Let\'s explore!</button>')+'</div>'
+   +'<details><summary>For Mom</summary><p><b>Science week 5 · Mammals.</b> Covers the four mammal features, mammal or not, why a bat and a whale are mammals, Georgia mammals, and mothers and babies.</p><ul><li>Practice only. It does not change mastery or the test-out.</li><li>Real photos: put files like <b>deer.jpg</b> in <b>lessons/img/mammals/</b>. They replace the cartoon automatically. See Mom view.</li></ul></details>';
+},
+feat(){
+  const seen=new Set();
+  $('stage').innerHTML='<div class="card lav"><h2>Four mammal features</h2>'+mochi('All mammals have the same <b>four things</b>. Tap each card to find out.')+'<div class="gk" id="fg"></div><div class="fb" id="ff"></div><div id="fn"></div></div>';
+  function warmEx(){return '<div style="display:flex;gap:10px;justify-content:center;margin-top:6px"><div style="text-align:center"><div style="font-size:30px">❄️</div><b>Winter</b><div style="font-size:26px;color:#E0709F;font-weight:700">98°</div></div><div style="text-align:center"><div style="font-size:30px">☀️</div><b>Summer</b><div style="font-size:26px;color:#E0709F;font-weight:700">98°</div></div></div><div class="small center">You are about 98 degrees in winter and in summer!</div>';}
+  $('fg').innerHTML=FEATS.map((f,i)=>'<button class="gcard" data-i="'+i+'" style="border-color:#FFA6C9;background:#FFF0F7;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer"><div style="font-size:42px">'+f.em+'</div><h3>'+f.t+'</h3><div class="fx small">Tap to find out</div></button>').join('');
+  $('fg').querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{const f=FEATS[b.dataset.i];seen.add(f.k);b.style.background='#fff';b.style.borderColor='#CDB8FF';
+    b.querySelector('.fx').innerHTML='<span style="font-size:17px;color:var(--ink)">'+f.body+'</span>'+(f.ex==='warm'?warmEx():'<div class="small" style="margin-top:6px"><b>'+f.ex+'</b></div>')+'<div style="margin-top:4px">'+spk(f.t+'. '+f.body)+'</div>';
+    $('ff').textContent=seen.size>=4?'You found all four!':'Found '+seen.size+' of 4.';
+    if(seen.size>=4)$('fn').innerHTML='<div class="rule">A mammal needs <b>all four</b>: fur or hair, born alive and drinks milk, warm-blooded, and breathes air.</div>'+ctn('<button class="btn lav" onclick="next()">Next: is it a mammal?</button>');});
+},
+isit(){
+  const list=shuffle(MQ);let i=0,good=0,tries=0;
+  $('stage').innerHTML='<div class="card"><h2>Is it a mammal?</h2><div id="iq"></div></div>';
+  function show(){
+    if(i>=list.length){SC.a=good;$('iq').innerHTML='<h3>'+good+' of '+list.length+' on the first try</h3><div class="rule">Lots of animals breathe air or are warm-blooded. Only mammals have <b>all four</b> things, including <b>fur</b> and <b>milk for babies</b>.</div>'+ctn('<button class="btn lav" onclick="next()">Next: bat and whale</button>');return;}
+    const a=list[i];tries=0;
+    $('iq').innerHTML='<div class="small">Animal '+(i+1)+' of '+list.length+'</div><div style="max-width:210px;margin:6px auto">'+art(a.id)+'</div><h3 class="center" style="font-size:28px;color:var(--ink)">'+a.n+'</h3>'
+     +mochi('Think about the four mammal features. Is the <b>'+a.n.toLowerCase()+'</b> a mammal?')+'<div class="opts"><button class="opt" data-v="1" style="border-color:#FFA6C9">🐻 Mammal</button><button class="opt" data-v="0" style="border-color:#A9DDFF">Not a mammal</button></div><div class="fb" id="ifb"></div><div id="inx" class="center"></div>';
+    $('iq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=Number(b.dataset.v);
+      if(v===a.m){if(!tries)good++;$('iq').querySelectorAll('.opt').forEach(x=>{x.disabled=true;});b.classList.add('right');
+        $('ifb').className='fb good pop';$('ifb').innerHTML='Yes! '+esc(a.why);
+        $('inx').innerHTML='<table class="k" style="margin:8px 0"><tr><th>Feature</th><th>'+a.n+'</th></tr>'+FR.map((f,k)=>'<tr><td>'+f+'</td><td>'+(a.f[k]?'✅ yes':'❌ no')+'</td></tr>').join('')+'</table><button class="btn lav" id="ix">'+(i+1<list.length?'Next animal':'Finish')+'</button>';
+        $('ix').onclick=()=>{i++;show();};}
+      else{tries++;b.classList.add('wob');b.disabled=true;$('ifb').className='fb bad';$('ifb').innerHTML='Not quite. '+esc(a.hint||'Check the four features.')+' Try the other one.';}});
+  }
+  show();
+},
+bw(){
+  const checked={};let n=0;const who={bat:{n:'Bat',say:'"A bat flies, so it is a bird!"',art:'bat',f:['A bat has soft fur on its body.','A bat mother feeds her baby milk.','A bat is warm-blooded.','A bat breathes air with lungs.'],end:'A bat is a <b>mammal</b>. It has fur and feeds milk. Birds have feathers!'},
+    whale:{n:'Whale',say:'"A whale swims, so it is a fish!"',art:'whale',f:['A whale has a few hairs on its body.','A whale mother feeds her calf milk.','A whale is warm-blooded.','A whale breathes air through a blowhole.'],end:'A whale is a <b>mammal</b>. It breathes air and feeds milk. Fish use gills!'}};
+  $('stage').innerHTML='<div class="card sky"><h2>The bat and whale mystery</h2>'+mochi('A bat <b>flies</b>. A whale <b>swims</b>. A friend says the bat is a bird and the whale is a fish. Let\'s check the <b>four features</b> and find out who is right!')
+   +'<div class="gk">'+['bat','whale'].map(k=>'<div class="gcard" style="border-color:#A9DDFF;background:#EEF8FF"><div class="row1"><div style="width:90px;flex:none">'+art(who[k].art)+'</div><div><h3>'+who[k].n+'</h3><div class="small">'+who[k].say+'</div></div></div><div id="f-'+k+'" style="margin-top:8px"></div><div class="fb" id="e-'+k+'"></div></div>').join('')+'</div><div class="fb" id="bwf"></div><div id="bwn"></div></div>';
+  ['bat','whale'].forEach(k=>{$('f-'+k).innerHTML=FR.map((f,i)=>'<button class="opt" style="width:100%;margin:4px 0;font-size:17px;border-color:#A9DDFF" data-k="'+k+'" data-i="'+i+'">Check: '+f+'?</button>').join('');});
+  document.querySelectorAll('#f-bat .opt,#f-whale .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=Number(b.dataset.i);if(checked[k+i])return;checked[k+i]=1;n++;b.classList.add('right');b.innerHTML='✅ '+who[k].f[i];b.style.textAlign='left';
+    const cnt=[0,1,2,3].filter(x=>checked[k+x]).length;if(cnt===4)$('e-'+k).innerHTML=who[k].end;
+    if(n>=8){$('bwf').className='fb good pop';$('bwf').textContent='Both are mammals!';$('bwn').innerHTML='<div class="rule">How an animal <b>moves</b> does not decide its group. <b>Fur or feathers? Milk or eggs?</b> Those are the clues.</div>'+ctn('<button class="btn lav" onclick="next()">Next: Georgia mammals</button>');}
+    else{$('bwf').className='fb';$('bwf').textContent='Checked '+n+' of 8.';}});
+},
+ga(){
+  const names=shuffle(GA.map(a=>a.id));let sel=null,left=GA.length,tries={};
+  $('stage').innerHTML='<div class="card mint"><h2>Georgia mammal field guide</h2><div id="gm"></div><div class="tray" id="gt"></div><div class="tray" id="gs"></div><div class="fb" id="gf"></div><div id="gn" class="center"></div></div>';
+  function msg(t){$('gm').innerHTML=mochi(t);}
+  msg('These mammals all live in <b>Georgia</b>! Tap a <b>name</b>. Then tap the <b>animal</b> it belongs to. Read the clue on the animal to help you.');
+  function names_(){$('gt').innerHTML=names.map(id=>{const a=GA.find(x=>x.id===id);return '<button class="cd'+(sel===id?' sel':'')+'" data-id="'+id+'" style="padding:14px 6px">'+a.n+'</button>';}).join('');
+    $('gt').querySelectorAll('.cd').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const a=GA.find(x=>x.id===sel);msg('Which animal is the <b>'+a.n.toLowerCase()+'</b>? Clue: '+esc(a.clue));names_();});}
+  $('gs').innerHTML=shuffle(GA.map(a=>a.id)).map(id=>{const a=GA.find(x=>x.id===id);return '<button class="cd" data-s="'+id+'" id="s-'+id+'" style="border-color:#A8EBD0">'+art(id)+'<span class="small" id="sl-'+id+'" style="display:block;color:var(--ink)">'+esc(a.clue)+'</span></button>';}).join('');
+  $('gs').querySelectorAll('.cd').forEach(b=>b.onclick=()=>{
+    if(b.dataset.done)return;if(!sel){$('gf').className='fb bad';$('gf').textContent='Tap a name first.';return;}
+    const a=GA.find(x=>x.id===sel),s=b.dataset.s;
+    if(s===a.id){b.dataset.done=1;b.style.borderColor='#3BB98A';$('sl-'+s).innerHTML='<b>'+a.n+'</b><br>'+esc(a.fact);names.splice(names.indexOf(a.id),1);sel=null;left--;$('gf').className='fb good pop';$('gf').textContent='Yes!';names_();
+      if(!left){SC.g=GA.filter(x=>!tries[x.id]).length;msg('You found all 8 Georgia mammals!');$('gn').innerHTML='<div class="rule">Tell Mom <b>five</b> Georgia mammals you can name.</div>'+ctn('<button class="btn lav" onclick="next()">Next: mama and baby</button>');}}
+    else{tries[a.id]=(tries[a.id]||0)+1;b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),450);$('gf').className='fb bad';
+      if(tries[a.id]>=2){const t=document.getElementById('s-'+a.id);$('gf').innerHTML='Look at the one that says: <b>'+esc(a.clue)+'</b>';t.style.outline='4px solid #E0709F';setTimeout(()=>t.style.outline='',2200);}
+      else $('gf').innerHTML='Not that one. Read the clue again: '+esc(a.clue);}
+  });
+  names_();
+},
+mb(){
+  const babies=shuffle(MB.map(x=>x.b));let sel=null,left=MB.length,tries={};
+  $('stage').innerHTML='<div class="card"><h2>Mama and baby</h2><div id="mm"></div><div class="tray" id="mt"></div><div class="tray" id="mj"></div><div class="fb" id="mf"></div><div id="mn" class="center"></div></div>';
+  function msg(t){$('mm').innerHTML=mochi(t);}
+  msg('Every mammal mother feeds her babies <b>milk</b>. Tap a <b>mother</b>, then tap her <b>baby\'s</b> name.');
+  function mom_(){$('mt').innerHTML=MB.filter(x=>babies.includes(x.b)).map(x=>'<button class="cd'+(sel===x.id?' sel':'')+'" data-id="'+x.id+'">'+art(x.id)+x.n+'</button>').join('');
+    $('mt').querySelectorAll('.cd').forEach(b=>b.onclick=()=>{sel=b.dataset.id;const x=MB.find(y=>y.id===sel);msg('What is a baby <b>'+x.n.toLowerCase()+'</b> called?');mom_();});}
+  function baby_(){$('mj').innerHTML=babies.map(w=>'<button class="cd" data-b="'+w+'" style="padding:14px 6px;font-size:22px;border-color:#FFA6C9">'+w+'</button>').join('');
+    $('mj').querySelectorAll('.cd').forEach(b=>b.onclick=()=>{if(!sel){$('mf').className='fb bad';$('mf').textContent='Tap a mother first.';return;}
+      const x=MB.find(y=>y.id===sel),w=b.dataset.b;
+      if(w===x.b){$('mf').className='fb good pop';$('mf').innerHTML='Yes! A baby '+x.n.toLowerCase()+' is a <b>'+x.b+'</b>. A '+x.b+' drinks milk from its mother.';babies.splice(babies.indexOf(w),1);sel=null;left--;mom_();baby_();
+        if(!left){SC.m=MB.filter(y=>!tries[y.id]).length;msg('Every baby drinks milk!');$('mn').innerHTML=ctn('<button class="btn lav" onclick="next()">Next: mammal check</button>');}}
+      else{tries[x.id]=(tries[x.id]||0)+1;b.classList.add('wob');setTimeout(()=>b.classList.remove('wob'),450);$('mf').className='fb bad';$('mf').textContent=tries[x.id]>=2?'A baby '+x.n.toLowerCase()+' is called a '+x.b+'. Tap "'+x.b+'".':'Not that one. Try again.';}});}
+  mom_();baby_();
+},
+chk(){
+  const list=shuffle(CHK);let i=0,good=0;
+  $('stage').innerHTML='<div class="card lav"><h2>Mammal check</h2><div id="cq"></div></div>';
+  function show(){
+    if(i>=list.length){SC.c=good;$('cq').innerHTML='<h3>'+good+' of '+list.length+' on the first try</h3>'+ctn('<button class="btn lav" onclick="next()">Finish</button>');return;}
+    const c=list[i];let first=true;
+    $('cq').innerHTML='<div class="small">Question '+(i+1)+' of '+list.length+'</div>'+mochi(esc(c.q))+'<div class="opts" style="grid-template-columns:1fr">'+c.o.map((o,k)=>'<button class="opt" data-k="'+k+'" style="border-color:#CDB8FF;text-align:left">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="cf"></div><div id="cn" class="center"></div>';
+    $('cq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=Number(b.dataset.k);
+      if(k===c.a){if(first)good++;$('cq').querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('right');$('cf').className='fb good pop';$('cf').innerHTML='Yes! '+esc(c.why);$('cn').innerHTML='<button class="btn lav" id="cx">'+(i+1<list.length?'Next question':'Finish')+'</button>';$('cx').onclick=()=>{i++;show();};}
+      else{first=false;b.classList.add('wrong');b.disabled=true;$('cf').className='fb bad';$('cf').textContent='Not quite. Try another one.';}});
+  }
+  show();
+},
+done(){
+  const tot=SC.a+SC.g+SC.m+SC.c,max=MQ.length+GA.length+MB.length+CHK.length;
+  $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">Mammal Explorer</span></div><h1>You know mammals!</h1><div class="stars">⭐ '+tot+' / '+max+'</div>'
+   +'<table class="k" style="margin-top:10px"><tr><th>Part</th><th>First try</th></tr><tr><td>Mammal or not?</td><td>'+SC.a+' of '+MQ.length+'</td></tr><tr><td>Georgia mammals</td><td>'+SC.g+' of '+GA.length+'</td></tr><tr><td>Mama and baby</td><td>'+SC.m+' of '+MB.length+'</td></tr><tr><td>Mammal check</td><td>'+SC.c+' of '+CHK.length+'</td></tr></table>'
+   +'<p class="small">Stars are for answers right on the first try.</p></div>'
+   +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Tell Mom the <b>four things</b> every mammal has. Then name <b>five</b> mammals, and tell why a <b>bat</b> is not a bird.')+ctn('<button class="btn" onclick="SC.a=SC.g=SC.m=SC.c=0;go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
+}
+};
+
+function momView(){
+  let h='<div class="card lav"><h2>Mom view</h2><p>The whole activity with every answer. Nothing is scored or saved. Click Student view to give it to Hadley.</p><p class="small"><b>Science week 5 · Mammals.</b> The four features, mammal or not, bat and whale, Georgia mammals, mothers and babies.</p></div>';
+  h+='<div class="card lav"><h2>The four features</h2>'+FEATS.map(f=>'<div style="padding:6px 0;border-top:1px solid #eee"><b>'+f.em+' '+f.t+'</b><div class="small">'+esc(f.body)+'</div></div>').join('')+'</div>';
+  h+='<div class="card"><h2>Mammal or not (answer key)</h2>'+MQ.map(a=>'<div style="display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:6px 0"><div style="width:70px;flex:none">'+art(a.id)+'</div><div><b>'+a.n+'</b>: <b style="color:#3BB98A">'+(a.m?'Mammal':'Not a mammal')+'</b><div class="small">'+esc(a.why)+'</div></div></div>').join('')+'</div>';
+  h+='<div class="card sky"><h2>Bat and whale</h2><p>Both are mammals. The bat has fur and feeds its babies milk, so it is not a bird. The whale breathes air through a blowhole and feeds its calf milk, so it is not a fish. Moving (flying or swimming) does not decide the group.</p></div>';
+  h+='<div class="card mint"><h2>Georgia mammals (answer key)</h2>'+GA.map(a=>'<div style="display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:6px 0"><div style="width:70px;flex:none">'+art(a.id)+'</div><div><b>'+a.n+'</b> <span class="small">(clue: '+esc(a.clue)+')</span><div class="small">'+esc(a.fact)+'</div></div></div>').join('')+'</div>';
+  h+='<div class="card"><h2>Mothers and babies</h2><p>'+MB.map(x=>'<b>'+x.n+'</b> → '+x.b).join(' · ')+'</p></div>';
+  h+='<div class="card"><h2>Mammal check (answer key)</h2>'+CHK.map((c,i)=>'<div style="padding:6px 0;border-top:1px solid #eee"><b>'+(i+1)+'.</b> '+esc(c.q)+' <b style="color:#3BB98A">'+esc(c.o[c.a])+'</b><div class="small">'+esc(c.why)+'</div></div>').join('')+'</div>';
+  h+='<div class="card"><h2>Add real photos</h2><p>Each animal shows a cartoon until a photo is added. Put a photo in <b>lessons/img/mammals/</b> named exactly like this (jpg, png or jpeg), and it shows up instead:</p><p class="small">'+[...new Set([...MQ.map(a=>a.id),...GA.map(a=>a.id),...MB.map(a=>a.id),'bat','whale'])].map(id=>'<b>'+id+'</b>.jpg').join(' · ')+'</p><p class="small">Use square or near-square photos. Photos you take yourself, or free ones from Wikimedia Commons, are good choices. You can also attach photos in chat and I will add them.</p></div>';
+  h+='<div class="card"><h2>Check her out loud</h2><ul class="qlist"><li>Tell me the four things every mammal has.</li><li>Name five mammals. Which ones live in Georgia?</li><li>A bat flies. Why is it not a bird?</li><li>A whale lives in water. Why is it not a fish?</li><li>Why do mammal babies drink milk? Who makes it?</li></ul></div>';
+  $('stage').innerHTML=h;$('bar').style.width='100%';
+}
+const MOM=/[?&]mom=1/.test(location.search);
+(function(){const ml=$('modeLink');
+  if(MOM){ml.textContent='Student view';ml.href=location.pathname;$('pgb').style.display='none';momView();return;}
+  ml.href=location.pathname+'?mom=1';$('pgb').onclick=togglePages;
+  let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  go(s&&s.I>0&&s.I<ST_.length?s.I:0);
+})();
+</script>
+</body>
+</html>
