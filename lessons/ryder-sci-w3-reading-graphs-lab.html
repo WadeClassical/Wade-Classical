@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryder · Science Week 3 · Reading Data Graphs</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--parch);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 80px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--teal);border-radius:10px;padding:6px 12px;background:#fff;white-space:nowrap}
+.title{font-weight:700;font-size:20px;color:var(--teal-d);flex:1;text-align:center}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:30px;line-height:1.15;color:var(--teal-d)}
+h2{font-size:23px;line-height:1.2;color:var(--teal-d);margin-bottom:6px}
+h3{font-size:17px;color:var(--teal-d);margin:14px 0 6px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--muted)}
+.rule{background:var(--tint);border-left:5px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.btn{font-family:inherit;font-weight:600;font-size:17px;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;color:#fff;background:var(--teal);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.sm{font-size:15px;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.nav .sn{font-size:14px;color:var(--muted);text-align:center;flex:1}
+input.num{font:600 22px Jost,sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:150px;background:#fff;color:var(--ink)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--teal)}
+textarea{font:500 17px Jost,sans-serif;width:100%;min-height:90px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:500 17px Jost,sans-serif;padding:10px 12px;margin:6px 0;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:#EEF7F1}.opt.wrong{border-color:var(--bad);background:#FAEBEC}
+.opt.inline{display:inline-block;width:auto;margin-right:8px}
+.fb{margin-top:8px;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.note{color:var(--teal-d)}
+.qt{font-weight:600;font-size:20px;margin:4px 0 8px}
+table.t{border-collapse:collapse;width:100%;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left;background:#fff}
+table.t th{background:var(--tint);color:var(--teal-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;flex:1 1 170px}
+.chip b{display:block;color:var(--teal-d)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.flip{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:14px;cursor:pointer;min-height:130px}
+.flip .ff b{font-size:30px;color:var(--teal-d);display:block}
+.flip .ff span{font-size:14px;color:var(--muted)}
+.flip .fk{display:none;font-size:16px}
+.flip.on .fk{display:block}.flip.on .ff span{display:none}.flip.on{background:var(--tint)}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ctrl button{font:600 16px Jost,sans-serif;padding:7px 12px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.ctrl button:hover{border-color:var(--teal)}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.read div{background:#fff;border:2px solid var(--teal);border-radius:12px;text-align:center;padding:8px 4px}
+.read b{display:block;font-size:24px;color:var(--teal-d);word-break:break-all}
+.read span{font-size:14px;color:var(--muted)}
+.task{display:flex;gap:8px;align-items:center;margin:4px 0;font-weight:500}
+.task i{display:inline-block;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;background:#fff;text-align:center;line-height:18px;font-style:normal;color:#fff;font-weight:700}
+.task.ok i{background:var(--ok);border-color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--teal);height:34px}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:10px 0}
+.ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ucard svg{max-width:300px;margin:0 auto 6px}
+.ucard>b{font-size:19px;color:var(--teal-d);display:block}
+.ucard span{display:block;font-size:16px}
+.ex{background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:16px}
+@media(max-width:520px){.read{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sbin{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:8px;min-height:110px;cursor:pointer;text-align:center}
+.sbin b{display:block;color:var(--teal-d);font-size:18px}
+.sbin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.sbin .got span{background:var(--tint);border-radius:8px;padding:2px 8px;font-size:14px;font-weight:500}
+.sitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sitem{font:500 16px Jost,sans-serif;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.sitem.sel{border-color:var(--teal);background:var(--tint);font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stp b.lb{min-width:96px;font-weight:600}
+.stp button{width:40px;height:40px;border-radius:10px;border:2px solid var(--teal);background:#fff;font:700 22px Jost,sans-serif;color:var(--teal);cursor:pointer}
+.stp span.v{min-width:34px;text-align:center;font:700 24px Jost,sans-serif;color:var(--teal-d)}
+.ptw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.pt{display:grid;grid-template-columns:repeat(18,34px);gap:2px;min-width:640px}
+.pt .tl{height:40px;border:2px solid var(--line);border-radius:6px;background:#fff;font:700 14px Jost,sans-serif;text-align:center;cursor:pointer;color:var(--ink);line-height:1.05;padding:3px 0}
+.pt .tl small{display:block;font-weight:500;font-size:9px;color:var(--muted)}
+.pt .tl.m{background:#CFE8F2;border-color:#4A90B0}.pt .tl.n{background:#FFE7B8;border-color:#D79A2B}.pt .tl.x{background:#E3D4F4;border-color:#8E63B8}
+.pt .tl.bad{outline:3px solid var(--bad)}
+.legend span{display:inline-block;margin-right:12px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:4px;vertical-align:-2px}
+.osteps{counter-reset:o;margin:8px 0}.osteps>div{background:var(--tint);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:500}
+.osteps>div:before{counter-increment:o;content:counter(o)'. ';font-weight:700;color:var(--teal-d)}
+.bw{height:18px;border-radius:9px;background:var(--tint);overflow:hidden;margin:4px 0}.bw i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .2s}
+.mol{font:700 30px Jost,sans-serif;color:var(--teal-d);text-align:center;margin:6px 0}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/3">← Lesson</a><div class="title">Reading Data Graphs</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
+  <div class="prog"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <div class="nav"><button class="btn alt" id="bk">← Back</button><div class="sn" id="sn"></div><button class="btn" id="nx">Continue →</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parse(s){s=String(s==null?'':s).replace(/,/g,'').replace(/[a-zA-Z°³]+/g,'').trim();if(s===''||isNaN(Number(s)))return NaN;return Number(s);}
+function near(a,b,t){return Math.abs(a-b)<=(t==null?0.001:t)+1e-9;}
+function fmt(n){if(!isFinite(n))return '';return (+(+n).toFixed(6)).toLocaleString('en-US',{maximumFractionDigits:6});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+
+let cur=0;const done={};const SC={};const SR={};const REDO={};let snap='{}';
+let SAVEKEY='';
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC,SR:SR}));}catch(e){}}
+function stepDiff(){const o={},b=JSON.parse(snap||'{}');Object.keys(SC).forEach(k=>{const v=SC[k];if(k==='_rep'||(typeof v!=='string'&&typeof v!=='number'))return;if(JSON.stringify(b[k])!==JSON.stringify(v))o[k]=v;});return o;}
+function fin(){done[cur]=true;SR[cur]=stepDiff();save();updNav();}
+function showSummary(i){
+  const r=SR[i]||{},ks=Object.keys(r);
+  const rows=ks.map(k=>{const v=r[k],nm=(typeof PN!=='undefined'&&PN&&PN[k])||k;return '<tr><td>'+esc(nm)+'</td><td>'+(typeof v==='number'?(v===1?'right on the first try':'took '+v+' tries'):esc(v))+'</td></tr>';}).join('');
+  stage.innerHTML='<div class="card"><h2>'+esc(STEPS[i].t)+' ✓</h2><p>You already finished this section.</p>'+(rows?'<table class="t"><tr><th>Part</th><th>Result</th></tr>'+rows+'</table>':'')+'<p class="small">Use Continue to move on, or redo it for practice.</p><div style="margin-top:10px"><button class="btn alt" id="redo">Redo this section</button></div></div>';
+  $('redo').onclick=()=>{REDO[i]=true;go(i);};
+}
+function updNav(){
+  $('nx').disabled=!done[cur];
+  $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  $('bk').style.visibility=cur===0?'hidden':'visible';
+  $('sn').textContent=(cur+1)+' of '+STEPS.length+' · '+STEPS[cur].t;
+  $('bar').style.width=(((cur+(done[cur]?1:0))/STEPS.length)*100)+'%';
+}
+function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
+$('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
+function go(i){cur=i;stage.innerHTML='';if(done[i]&&!REDO[i]&&SR[i]&&i>0&&i<STEPS.length-1){showSummary(i);}else{snap=JSON.stringify(SC);STEPS[i].f();}updNav();save();window.scrollTo(0,0);}
+$('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
+$('bk').onclick=()=>{if(cur>0)go(cur-1);};
+
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+/* ---------- generic quiz runner (one try each, then the answer is shown) ---------- */
+function runQuiz(host,items,cb){
+  let i=0;const res=[];
+  function show(){
+    if(i>=items.length){cb(res);return;}
+    const it=items[i];
+    host.innerHTML='<div class="small">Question '+(i+1)+' of '+items.length+'</div><div class="qt">'+it.q+'</div><div id="qa"></div><div id="qf"></div><div id="qn" style="margin-top:10px"></div>';
+    const qa=host.querySelector('#qa'),qf=host.querySelector('#qf'),qn=host.querySelector('#qn');
+    function next(){qn.innerHTML='<button class="btn" id="qnx">'+(i+1<items.length?'Next question →':'Finish')+'</button>';qn.firstChild.onclick=()=>{i++;show();};}
+    if(it.t==='mc'){
+      it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+        b.onclick=()=>{[...qa.children].forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'right':'wrong');if(!ok)qa.children[it.a].classList.add('right');
+          res.push({q:it.q,ok:ok,given:o,ans:it.o[it.a]});
+          qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+esc(it.o[it.a])+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();};
+        qa.appendChild(b);});
+    }else if(it.t==='num'){
+      qa.innerHTML='<div class="row"><input class="num" id="qi" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(it.unit||'')+'</span><button class="btn" id="qc">Check</button></div>';
+      const inp=qa.querySelector('#qi'),btn=qa.querySelector('#qc');
+      function chk(){const v=parse(inp.value);if(isNaN(v)){qf.innerHTML='<div class="fb bad">Type a number.</div>';return;}
+        const ok=near(v,it.a,it.tol);inp.disabled=true;btn.disabled=true;
+        res.push({q:it.q,ok:ok,given:inp.value,ans:fmt(it.a)+(it.unit?' '+it.unit:'')});
+        qf.innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'Right.':'Not quite. The answer is '+fmt(it.a)+(it.unit?' '+it.unit:'')+'.')+'</div>'+(it.why?'<div class="small" style="margin-top:4px">'+it.why+'</div>':'');next();}
+      btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};inp.focus();
+    }else{
+      qa.innerHTML='<textarea id="qx" placeholder="Type your explanation in full sentences."></textarea><div style="margin-top:8px"><button class="btn" id="qc" disabled>Save my answer</button></div>';
+      const ta=qa.querySelector('#qx'),btn=qa.querySelector('#qc');
+      ta.oninput=()=>{btn.disabled=ta.value.trim().length<15;};
+      btn.onclick=()=>{ta.disabled=true;btn.disabled=true;res.push({q:it.q,ex:true,given:ta.value.trim(),model:it.m});
+        qf.innerHTML='<div class="fb note">Saved. Mom reads this one and checks it against the model answer.</div>';next();};
+    }
+  }
+  show();
+}
+
+
+/* ---------- shared pieces ---------- */
+function selHTML(id,opts,ph){return '<select id="'+id+'" style="font:500 16px Jost,sans-serif;padding:8px;border:2px solid var(--line);border-radius:10px;background:#fff;max-width:100%"><option value="">'+(ph||'choose...')+'</option>'+opts.map((o,i)=>'<option value="'+i+'">'+esc(o)+'</option>').join('')+'</select>';}
+function mcBlock(host,q,opts,ans,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div id="mo"></div><div id="mf"></div>';
+  const mo=host.querySelector('#mo'),mf=host.querySelector('#mf');let tries=0,fin_=false;
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=o;
+    b.onclick=()=>{if(fin_)return;tries++;
+      if(k===ans){fin_=true;b.classList.add('right');[...mo.children].forEach(x=>x.disabled=true);mf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+      else{b.classList.add('wrong');b.disabled=true;mf.innerHTML='<div class="fb bad">Not quite. Try another one.</div>';}};
+    mo.appendChild(b);});
+}
+function numBlock(host,q,unit,ans,tol,why,cb){
+  host.innerHTML='<div class="qt">'+q+'</div><div class="row"><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="type it"><span class="small">'+(unit||'')+'</span><button class="btn" id="nc">Check</button></div><div id="nf"></div>';
+  const inp=host.querySelector('#ni'),btn=host.querySelector('#nc'),nf=host.querySelector('#nf');let tries=0;
+  function chk(){const v=parse(inp.value);if(isNaN(v)){nf.innerHTML='<div class="fb bad">Type a number.</div>';return;}tries++;
+    if(near(v,ans,tol)){inp.disabled=true;btn.disabled=true;nf.innerHTML='<div class="fb good">Right.</div>'+(why?'<div class="small" style="margin-top:4px">'+why+'</div>':'');cb&&cb(tries);}
+    else nf.innerHTML='<div class="fb bad">Not quite'+(tries>=2&&why?'. Hint: '+why:'. Try again.')+'</div>';}
+  btn.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk();};
+}
+function seq(host,stages,done_){ // run stages one after another, each stage = function(slot,next)
+  let i=0;function run(){if(i>=stages.length){done_&&done_();return;}
+    const d=document.createElement('div');d.className='card';host.appendChild(d);
+    stages[i](d,()=>{i++;setTimeout(run,250);});if(i>0)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  run();}
+
+
+/* ---------- extra helpers ---------- */
+function flipCards(host,W,onAll){
+  const seen=new Set(),n=W.length;
+  host.innerHTML='<div class="flips">'+W.map((w,i)=>'<div class="flip" data-i="'+i+'"><div class="ff"><b>'+w[0]+'</b><span>tap to flip</span></div><div class="fk">'+w[1]+(w[2]?'<br><i class="small">Example: '+w[2]+'</i>':'')+'</div></div>').join('')+'</div><div class="small" id="fcn">Flip all '+n+' to continue.</div>';
+  host.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{f.classList.toggle('on');seen.add(f.dataset.i);host.querySelector('#fcn').textContent=seen.size>=n?'Good. Continue when you are ready.':'Flipped '+seen.size+' of '+n+'.';if(seen.size>=n)onAll();});
+}
+function sorter(host,items,bins,cb){
+  let sel=null,left=items.length,tries={},list=shuffle(items.map((x,i)=>i));
+  host.innerHTML='<div class="sitems" id="si"></div><div class="sg" id="sb"></div><div id="sf"></div>';
+  const si=host.querySelector('#si'),sb=host.querySelector('#sb'),sf=host.querySelector('#sf');
+  function drawItems(){si.innerHTML=list.map(i=>'<button class="sitem'+(sel===i?' sel':'')+'" data-i="'+i+'">'+items[i].n+'</button>').join('');
+    si.querySelectorAll('.sitem').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);drawItems();sf.innerHTML='<div class="fb note">Now tap its box.</div>';});}
+  sb.innerHTML=bins.map(b=>'<div class="sbin" data-k="'+b.k+'"><b>'+b.n+'</b><div class="small">'+(b.d||'')+'</div><div class="got" id="g-'+b.k+'"></div></div>').join('');
+  sb.querySelectorAll('.sbin').forEach(bx=>bx.onclick=()=>{
+    if(sel===null){sf.innerHTML='<div class="fb bad">Tap an item first.</div>';return;}
+    const it=items[sel],k=bx.dataset.k;
+    function place(){host.querySelector('#g-'+it.bin).insertAdjacentHTML('beforeend','<span>'+it.n+'</span>');list=list.filter(x=>x!==sel);sel=null;left--;drawItems();
+      if(!left){const first=items.filter((x,i)=>!tries[i]).length;sf.innerHTML+='<div class="fb good">All sorted. '+first+' of '+items.length+' on the first try.</div>';cb&&cb(first,items.length);}}
+    if(k===it.bin){sf.innerHTML='<div class="fb good">Right. '+(it.why||'')+'</div>';place();}
+    else{tries[sel]=(tries[sel]||0)+1;
+      if(tries[sel]>=2){const bn=bins.find(b=>b.k===it.bin);sf.innerHTML='<div class="fb bad">It goes in <b>'+bn.n+'</b>. '+(it.why||'')+'</div>';place();}
+      else sf.innerHTML='<div class="fb bad">Not quite. '+(it.hint||'Think about what it is made of.')+' Try again.</div>';}
+  });
+  drawItems();
+}
+function orderGame(host,steps,cb){
+  let k=0,bad=0;const shown=shuffle(steps.map((x,i)=>i));
+  host.innerHTML='<div class="osteps" id="od"></div><div id="op"></div><div id="of"></div>';
+  const od=host.querySelector('#od'),op=host.querySelector('#op'),of=host.querySelector('#of');
+  function draw(){op.innerHTML='';shown.forEach(i=>{const b=document.createElement('button');b.className='opt';b.innerHTML=steps[i].s;b.onclick=()=>{
+      if(i===k){od.insertAdjacentHTML('beforeend','<div>'+steps[i].s+'<div class="small" style="font-weight:400">'+(steps[i].r||'')+'</div></div>');shown.splice(shown.indexOf(i),1);k++;of.innerHTML='<div class="fb good">Right.</div>';
+        if(k>=steps.length){op.innerHTML='';of.innerHTML='<div class="fb good">That is the full plan.</div>';cb&&cb(bad);}else draw();}
+      else{bad++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);of.innerHTML='<div class="fb bad">Not yet. '+(steps[k].h||'Think about what has to happen first.')+'</div>';}};op.appendChild(b);});}
+  draw();
+}
+function stepQuiz(title,intro,items,key){
+  return function(){
+    stage.innerHTML='<div class="card"><h2>'+title+'</h2><p class="small">'+intro+'</p><div id="qz"></div></div>';
+    runQuiz($('qz'),items,res=>{const g=res.filter(r=>!r.ex),ok=g.filter(r=>r.ok).length;SC[key]=ok+'/'+g.length;SC[key+'Miss']=g.filter(r=>!r.ok);const ex=res.find(r=>r.ex);if(ex)SC.explain=ex;
+      $('qz').innerHTML='<h2>'+ok+' of '+g.length+'</h2><p>'+(ok===g.length?'No misses. Nice work.':'Every miss is listed for Mom on the last page.')+'</p>';fin();});
+  };
+}
+function finalPage(o){
+  return function(){
+    if(o.parts&&!SC._rep){SC._rep=1;save();setTimeout(()=>reportLab(o.id,'ryder',o.parts()),0);}
+    const miss=SC.labMiss||[],ex=SC.explain;
+    stage.innerHTML='<div class="card"><h1>'+o.title+' done</h1><p>'+o.can+'</p><h3>Summary for Mom</h3><table class="t"><tr><th>Part</th><th>Result</th></tr>'
+     +o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(r[1]()||'-')+'</td></tr>').join('')+'<tr><td><b>Lab check</b></td><td><b>'+(SC.lab||'-')+'</b></td></tr></table>'
+     +(miss.length?'<h3>Missed on the lab check</h3>'+miss.map(m=>'<div class="ex">'+m.q+'<br><b>Answer:</b> '+esc(m.ans)+' &nbsp;<span class="small">(he picked '+esc(m.given)+')</span></div>').join(''):'<p><b>No misses on the auto-scored questions.</b></p>')
+     +(ex?'<h3>For Mom: the explain-it answer</h3><div class="ex"><b>His answer:</b><br>'+esc(ex.given)+'</div><div class="ex"><b>Model answer:</b><br>'+esc(ex.model)+'</div>':'')
+     +'<p class="small" style="margin-top:12px">This page does not change mastery or the test-out.</p>'
+     +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/'+o.week+'">Back to the lesson</a> <button class="btn alt" onclick="location.href=location.pathname+\'?restart=1\'">Do it again</button></div></div>';
+    fin();
+  };
+}
+function stepper(host,defs,onChange){
+  host.innerHTML=defs.map(d=>'<div class="stp"><b class="lb">'+d.l+'</b><button data-k="'+d.k+'" data-d="-1">−</button><span class="v" id="v-'+d.k+'">0</span><button data-k="'+d.k+'" data-d="1">+</button></div>').join('');
+  const S={};defs.forEach(d=>S[d.k]=d.v||0);
+  function show(){defs.forEach(d=>host.querySelector('#v-'+d.k).textContent=S[d.k]);onChange(S);}
+  host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=defs.find(x=>x.k===b.dataset.k);S[d.k]=Math.max(d.min,Math.min(d.max,S[d.k]+Number(b.dataset.d)));show();});
+  show();return S;
+}
+function taskList(host,tasks){host.innerHTML=tasks.map((t,i)=>'<div class="task" id="tk'+i+'"><i>✓</i><span>'+t.t+'</span></div>').join('');}
+function boot(key,steps){
+  SAVEKEY='wc-'+key;window.STEPS=steps;
+  let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});Object.assign(SR,s.SR||{});go(s.cur);}else go(0);
+}
+
+/* ---------- send the lab result to Mom's page ---------- */
+const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
+var PN={led1:'Lemonade ledger',led2:'Game account ledger',build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+function autoParts(SCo,numKeys,excl){
+  const out=[];numKeys=numKeys||[];excl=excl||[];
+  Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
+    if(numKeys.indexOf(k)>=0){if(v!=null&&v!=='')out.push({p:PN[k]||k,g:parseInt(v,10)===1?1:0,m:1});}
+    else if(typeof v==='string'&&(m=v.match(/^(\d+)\s*(?:\/|of)\s*(\d+)/)))out.push({p:PN[k]||k,g:+m[1],m:+m[2]});});
+  return out;
+}
+function labSend(job){
+  const url=LAB_DB+job.kid+'/'+job.id+'.json';
+  return fetch(url).then(r=>r.json()).then(old=>{
+    const rec=job.rec,best=(old&&old.best&&old.best.pct>=rec.pct)?old.best:rec;
+    return fetch(url,{method:'PUT',body:JSON.stringify({last:rec,best:best,count:((old&&old.count)||0)+1})}).then(r=>{if(!r.ok)throw new Error('put');});
+  });
+}
+function labPendList(){try{return JSON.parse(localStorage.getItem('wc-labpend')||'[]');}catch(e){return [];}}
+function labPendSave(l){try{localStorage.setItem('wc-labpend',JSON.stringify(l));}catch(e){}}
+function labFlush(){const l=labPendList();if(!l.length)return;labPendSave([]);l.forEach(j=>labSend(j).catch(()=>labPendSave(labPendList().concat([j]))));}
+function reportLab(id,kid,parts,open){
+  parts=parts.filter(x=>x.m>0);if(!parts.length)return;
+  const g=parts.reduce((a,x)=>a+x.g,0),m=parts.reduce((a,x)=>a+x.m,0);
+  const rec={ts:Date.now(),got:g,max:m,pct:Math.round(g/m*100),parts:parts};
+  if(open&&open.length)rec.open=open.map(o=>({q:String(o.q).slice(0,300),a:String(o.a).slice(0,1200),m:String(o.m||'').slice(0,400)}));
+  const job={id:id,kid:kid,rec:rec};
+  const st=document.createElement('div');st.className='card';st.innerHTML='<div class="small" id="rptmsg">Sending your result to Mom...</div>';
+  const host=document.getElementById('stage');host&&host.appendChild(st);
+  const msg=st.querySelector('#rptmsg');
+  function ok(){msg.innerHTML='Your result was sent to Mom: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>.';}
+  function fail(){labPendSave(labPendList().concat([job]));msg.innerHTML='Result: <b>'+g+' of '+m+' ('+rec.pct+'%)</b>. It could not be sent right now. It will send the next time a lab is opened with internet.';}
+  labSend(job).then(ok).catch(fail);
+}
+labFlush();
+
+/* ===== Reading Data Graphs (digital worksheet) ===== */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const INV={A:[31,35,47,43,49,31,49,43,36,49,31,37],B:[55,43,45,42,43,53,47,53,42,45,56,52],C:[79,76,64,61,85,74,62,68,65,77,62,82]};
+const INVC={A:'#1f6fb2',B:'#e8833a',C:'#2f7d4f'};
+const GRO=[['Apples',[30,32,40]],['Milk',[30,33,40]],['Bread',[19,15,20]],['Sugar',[45,39,55]]];
+const SHC=['#1f6fb2','#e8833a','#2f7d4f'];
+const HIST=[18,12,12,20,15],HLAB=['74 to 108.6','108.6 to 143.2','143.2 to 177.8','177.8 to 212.4','212.4 to 247'];
+const CARS=[['Monday',118],['Tuesday',50],['Wednesday',83],['Thursday',107],['Friday',114],['Saturday',90],['Sunday',60]];
+const ICE=[['January',120,'#1b75bb','#fff'],['February',150,'#3f3590','#fff'],['March',90,'#0ea08c','#fff'],['April',90,'#a8e0fa','#222'],['May',50,'#6b5fb5','#fff'],['June',20,'#4cc9bd','#222']];
+const TX='font-family="system-ui,sans-serif" fill="#222"';
+function plain(h){return String(h).replace(/<[^>]*>/g,'');}
+function svg(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;background:#fff;border:1px solid #ddd;border-radius:10px">'+inner+'</svg>';}
+function axisY(x0,x1,y0,y1,vmin,vmax,step,fmt){let o='';for(let v=vmin;v<=vmax;v+=step){const y=y1-(v-vmin)/(vmax-vmin)*(y1-y0);o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#e3e3e3"/><text x="'+(x0-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" '+TX+'>'+(fmt?fmt(v):v)+'</text>';}
+  return o+'<line x1="'+x0+'" x2="'+x0+'" y1="'+y0+'" y2="'+y1+'" stroke="#222"/><line x1="'+x0+'" x2="'+x1+'" y1="'+y1+'" y2="'+y1+'" stroke="#222"/>';}
+function legend(items,x,y){let o='',cx=x;items.forEach(it=>{o+='<rect x="'+cx+'" y="'+y+'" width="14" height="14" fill="'+it[1]+'"/><text x="'+(cx+20)+'" y="'+(y+12)+'" font-size="13" '+TX+'>'+it[0]+'</text>';cx+=it[0].length*8+50;});return o;}
+function lineChart(zero){
+  const W=640,H=360,L=46,R=30,T=14,B=96,vmin=zero?0:25,vmax=zero?100:95,step=zero?20:10;
+  let o=axisY(L,W-R,T,H-B,vmin,vmax,step);
+  const xs=i=>L+14+i*((W-R-L-28)/11),ys=v=>(H-B)-(v-vmin)/(vmax-vmin)*(H-B-T);
+  MON.forEach((m,i)=>{o+='<text transform="translate('+(xs(i)+4)+','+(H-B+10)+') rotate(-60)" font-size="12" text-anchor="end" '+TX+'>'+m+'</text>';});
+  ['A','B','C'].forEach(k=>{o+='<polyline fill="none" stroke="'+INVC[k]+'" stroke-width="3" points="'+INV[k].map((v,i)=>xs(i)+','+ys(v)).join(' ')+'"/>'
+    +'<text x="'+(xs(11)+8)+'" y="'+(ys(INV[k][11])+4)+'" font-size="14" font-weight="700" fill="'+INVC[k]+'">'+k+'</text>';});
+  o+=legend([['A',INVC.A],['B',INVC.B],['C',INVC.C]],W/2-90,H-22);
+  return svg(W,H,o);
+}
+function groupBars(){
+  const W=640,H=340,L=46,R=14,T=14,B=64;let o=axisY(L,W-R,T,H-B,0,60,10,v=>'$'+v);
+  const gw=(W-L-R)/4;
+  GRO.forEach((g,i)=>{g[1].forEach((v,j)=>{const x=L+i*gw+gw*0.12+j*gw*0.25,h=v/60*(H-B-T);o+='<rect x="'+x+'" y="'+(H-B-h)+'" width="'+(gw*0.23)+'" height="'+h+'" fill="'+SHC[j]+'"/>';});
+    o+='<text x="'+(L+i*gw+gw/2)+'" y="'+(H-B+18)+'" font-size="14" text-anchor="middle" '+TX+'>'+g[0]+'</text>';});
+  o+=legend([['Shop 1',SHC[0]],['Shop 2',SHC[1]],['Shop 3',SHC[2]]],W/2-130,H-26);
+  return svg(W,H,o);
+}
+function histChart(){
+  const W=640,H=330,L=46,R=14,T=14,B=64;let o=axisY(L,W-R,T,H-B,0,25,5);const bw=(W-L-R)/5;
+  HIST.forEach((v,i)=>{const h=v/25*(H-B-T);o+='<rect x="'+(L+i*bw+2)+'" y="'+(H-B-h)+'" width="'+(bw-4)+'" height="'+h+'" fill="#0b61a0"/><text x="'+(L+i*bw+bw/2)+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" '+TX+'>'+HLAB[i].replace(' to ',' – ')+'</text>';});
+  o+='<text x="'+(W/2)+'" y="'+(H-12)+'" font-size="13" text-anchor="middle" '+TX+'>Weight of an apple (grams)</text>';
+  return svg(W,H,o);
+}
+function carsChart(zero){
+  const W=640,H=340,L=46,R=14,T=14,B=44,vmin=zero?0:40,vmax=130;let o=axisY(L,W-R,T,H-B,vmin,vmax,10);const bw=(W-L-R)/7;
+  CARS.forEach((c,i)=>{const h=(c[1]-vmin)/(vmax-vmin)*(H-B-T);o+='<rect x="'+(L+i*bw+8)+'" y="'+(H-B-h)+'" width="'+(bw-16)+'" height="'+h+'" fill="#0b61a0"/><text x="'+(L+i*bw+bw/2)+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" '+TX+'>'+c[0]+'</text>';});
+  o+='<text x="'+(W/2)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" '+TX+'>Red cars</text>';
+  return svg(W,H,o);
+}
+function pieChart(){
+  const W=640,H=420,cx=W/2,cy=190,r=165;const tot=ICE.reduce((a,x)=>a+x[1],0);let a0=-Math.PI/2,o='';
+  ICE.forEach(s=>{const a1=a0+s[1]/tot*2*Math.PI,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),big=(a1-a0)>Math.PI?1:0;
+    o+='<path d="M'+cx+','+cy+' L'+x0+','+y0+' A'+r+','+r+' 0 '+big+' 1 '+x1+','+y1+' Z" fill="'+s[2]+'" stroke="#fff" stroke-width="2"/>';
+    const m=(a0+a1)/2;o+='<text x="'+(cx+r*0.68*Math.cos(m))+'" y="'+(cy+r*0.68*Math.sin(m)+8)+'" font-size="24" font-weight="700" text-anchor="middle" fill="'+s[3]+'">'+s[1]+'</text>';a0=a1;});
+  o+=legend(ICE.map(s=>[s[0],s[2]]),24,H-30);
+  return svg(W,H,o);
+}
+function barBuilder(host,cb){
+  host.innerHTML='<div class="qt">Redraw the pie chart as a <b>bar graph</b>. Type how many ice creams were sold each month. Your bars grow as you type.</div><div id="bbg"></div><div id="bbi" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0"></div><button class="btn" id="bbc">Check my graph</button><div id="bbf"></div>';
+  const inp=host.querySelector('#bbi'),g=host.querySelector('#bbg'),f=host.querySelector('#bbf');let tries=0;
+  inp.innerHTML=ICE.map((s,i)=>'<label class="small"><b>'+s[0]+'</b><input class="num" inputmode="numeric" data-i="'+i+'" style="width:100%" placeholder="0"></label>').join('');
+  function draw(){const W=640,H=320,L=46,R=14,T=14,B=44;let o=axisY(L,W-R,T,H-B,0,160,20);const bw=(W-L-R)/6;
+    ICE.forEach((s,i)=>{const v=Math.max(0,Math.min(160,parseFloat(inp.querySelector('[data-i="'+i+'"]').value)||0)),h=v/160*(H-B-T);o+='<rect x="'+(L+i*bw+10)+'" y="'+(H-B-h)+'" width="'+(bw-20)+'" height="'+h+'" fill="#0b61a0"/><text x="'+(L+i*bw+bw/2)+'" y="'+(H-B+18)+'" font-size="12" text-anchor="middle" '+TX+'>'+s[0]+'</text>';});
+    g.innerHTML=svg(W,H,o+'<text x="14" y="12" font-size="12" '+TX+'>Sales</text>');}
+  inp.oninput=draw;draw();
+  host.querySelector('#bbc').onclick=()=>{tries++;const bad=ICE.filter((s,i)=>parseFloat(inp.querySelector('[data-i="'+i+'"]').value)!==s[1]).map(s=>s[0]);
+    if(!bad.length){f.innerHTML='<div class="fb good">Right. Every bar matches the pie chart.</div>';host.querySelector('#bbc').disabled=true;cb(tries);}
+    else f.innerHTML='<div class="fb bad">Not yet. Check these months against the pie chart: '+bad.join(', ')+'.</div>';};
+}
+function textBlock(host,q,key,model,cb){
+  SC.open=SC.open||{};const prev=SC.open[key]&&SC.open[key].a||'';
+  host.innerHTML='<div class="qt">'+q+'</div><textarea id="ta" rows="3" style="width:100%;font:inherit;padding:10px;border:2px solid #cfd6df;border-radius:10px" placeholder="Write your answer in a sentence or two">'+esc(prev)+'</textarea><div style="margin-top:8px"><button class="btn" id="tb">Save my answer</button></div><div id="tf"></div>';
+  host.querySelector('#tb').onclick=()=>{const v=host.querySelector('#ta').value.trim();if(v.length<3){host.querySelector('#tf').innerHTML='<div class="fb bad">Write your answer first.</div>';return;}
+    SC.open[key]={q:plain(q),a:v,m:model};save();host.querySelector('#tb').disabled=true;host.querySelector('#ta').disabled=true;host.querySelector('#tf').innerHTML='<div class="fb good">Saved. Mom will read this one.</div>';cb();};
+}
+Object.assign(PN,{i_e:'Investments: best month for C',i_f:'Investments: lowest return',i_g:'Investments: similar firms',g_a:'Groceries: cheapest item',g_b:'Groceries: costliest item',g_c:'Groceries: costliest shop',g_d1:'Groceries: Shop 1 total',g_d2:'Groceries: Shop 2 total',g_d3:'Groceries: Shop 3 total',h_a:'Apples: type of chart',h_b:'Apples: most common',h_c:'Apples: least common',h_d:'Apples: lowest weight',h_e:'Apples: highest weight',h_f:'Apples: last group',c_b:'Red cars: type of graph',c_c:'Red cars: the axis',c_e:'Red cars: fewest',c_f:'Red cars: most',p_a:'Ice cream: most',p_b:'Ice cream: least',p_e:'Ice cream: same sales',p_g:'Ice cream: bar graph'});
+const RG_KEYS=['i_e','i_f','i_g','g_a','g_b','g_c','g_d1','g_d2','g_d3','h_a','h_b','h_c','h_d','h_e','h_f','c_b','c_c','c_e','c_f','p_a','p_b','p_e','p_g'];
+const tg=(key,s)=>x=>{SC[key]=x;s();};
+function withToggle(draw,note){let z=false;const gx=$('gx'),gt=$('gt');function d(){gx.innerHTML=draw(z);gt.textContent=z?'Show the graph as printed':'Try starting the axis at 0';}gt.onclick=()=>{z=!z;d();};d();}
+function r0(){
+  stage.innerHTML='<div class="card"><h1>Reading Data Graphs</h1><p>Five graphs. For each one, read it carefully and answer the questions. Some questions have one right answer and some ask what <b>you</b> think. Write those in your own words. Mom will read them.</p><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out.</p></div><div class="card"><h2>1. Investment returns</h2><p>This graph came from an investment firm\'s brochure. Three firms, A, B and C, show their returns over the past year.</p><div id="gx"></div><div style="margin-top:8px"><button class="btn alt sm" id="gt"></button></div></div><div class="card"><div id="q"></div></div>';
+  withToggle(lineChart);
+  seq($('q'),[
+   (d,n)=>textBlock(d,'Why do you think the investment firm started the axis at <b>25</b> instead of zero?','i_a','To make their investment (line C) look much better than the other two, which look really low next to it.',n),
+   (d,n)=>textBlock(d,'Which investment do you think the firm will claim as its own? Why?','i_b','Line C, because it looks the best in the market.',n),
+   (d,n)=>textBlock(d,'Why do you think the firm showed the data this way?','i_c','It makes their option look best, with the biggest gap from the other two.',n),
+   (d,n)=>textBlock(d,'How would you change the graph to show the data more fairly?','i_d','Start the axis at zero.',n),
+   (d,n)=>mcBlock(d,'Which month had the <b>highest</b> return for firm C?',['January','March','May','December'],2,'Firm C peaks at about 85 in May.',tg('i_e',n)),
+   (d,n)=>mcBlock(d,'Which firm had the <b>lowest</b> return in one month?',['Firm A','Firm B','Firm C'],0,'Firm A dips to about 31.',tg('i_f',n)),
+   (d,n)=>mcBlock(d,'Which two firms have a very similar return rate?',['A and C','B and C','A and B'],2,'The A and B lines stay close together all year.',tg('i_g',n)),
+   (d,n)=>{d.innerHTML='<div class="fb good">Graph 1 done.</div>';fin();n();}]);
+}
+function r1(){
+  stage.innerHTML='<div class="card"><h2>2. Grocery prices</h2><p>Prices for four grocery items at three different shops.</p><div class="small"><b>The prices of various groceries at 3 different stores</b></div>'+groupBars()+'</div><div class="card"><div id="q"></div></div>';
+  seq($('q'),[
+   (d,n)=>mcBlock(d,'Which item is the <b>cheapest</b> at any of the stores?',['Apples','Milk','Bread','Sugar'],2,'Bread at Shop 2 is the lowest bar.',tg('g_a',n)),
+   (d,n)=>mcBlock(d,'Which item is the <b>most expensive</b> at any of the stores?',['Sugar','Apples','Milk','Bread'],0,'Sugar at Shop 3 is the tallest bar.',tg('g_b',n)),
+   (d,n)=>mcBlock(d,'Which shop is the <b>most expensive</b> of the three?',['Shop 1','Shop 2','Shop 3'],2,'Shop 3 is the tallest in every group.',tg('g_c',n)),
+   (d,n)=>numBlock(d,'About how much would all four items cost at <b>Shop 1</b>? (Within $5 is fine.)','$',124,5,'30 + 30 + 19 + 45 = 124.',tg('g_d1',n)),
+   (d,n)=>numBlock(d,'About how much at <b>Shop 2</b>? (Within $5 is fine.)','$',119,5,'32 + 33 + 15 + 39 = 119.',tg('g_d2',n)),
+   (d,n)=>numBlock(d,'About how much at <b>Shop 3</b>? (Within $5 is fine.)','$',155,5,'40 + 40 + 20 + 55 = 155.',tg('g_d3',n)),
+   (d,n)=>textBlock(d,'If you could redraw this bar graph, what would you change?','g_e','Add dollar signs ($) to the vertical axis, and a clearer title or axis labels.',n),
+   (d,n)=>{d.innerHTML='<div class="fb good">Graph 2 done.</div>';fin();n();}]);
+}
+function r2(){
+  stage.innerHTML='<div class="card"><h2>3. Weights of apples</h2><p>This chart shows the weights of the apples at a farm, in grams. Each bar is a group of weights.</p><div class="small"><b>Weights of apples (grams)</b></div>'+histChart()+'</div><div class="card"><div id="q"></div></div>';
+  seq($('q'),[
+   (d,n)=>mcBlock(d,'What type of data chart is this?',['Histogram','Pie chart','Line graph','Pictograph'],0,'A histogram groups numbers into intervals, and the bars touch.',tg('h_a',n)),
+   (d,n)=>mcBlock(d,'Which weight group has the <b>most</b> apples?',['74 to 108.6','108.6 to 143.2','177.8 to 212.4','212.4 to 247'],2,'It is the tallest bar, at 20.',tg('h_b',n)),
+   (d,n)=>mcBlock(d,'Which two groups have the <b>fewest</b> apples?',['74 to 108.6 and 212.4 to 247','108.6 to 143.2 and 143.2 to 177.8','143.2 to 177.8 and 177.8 to 212.4','108.6 to 143.2 and 212.4 to 247'],1,'Both of those bars are at 12.',tg('h_c',n)),
+   (d,n)=>numBlock(d,'What is the <b>lowest weight</b> the graph shows? (The left edge of the first bar.)','grams',74,0,'The first group starts at 74 grams.',tg('h_d',n)),
+   (d,n)=>numBlock(d,'What is the <b>highest weight</b> the graph shows? (The right edge of the last bar.)','grams',247,0,'The last group ends at 247 grams.',tg('h_e',n)),
+   (d,n)=>numBlock(d,'How many apples weigh between <b>212.4</b> and <b>247</b> grams?','apples',15,0,'The last bar reaches 15.',tg('h_f',n)),
+   (d,n)=>textBlock(d,'If you were to redraw the graph, what would you change?','h_g','Use smaller intervals so there are more bars.',n),
+   (d,n)=>textBlock(d,'If we changed the number of intervals, how do you think the graph would change?','h_h','With more intervals the bars would be shorter and the data would look more spread out.',n),
+   (d,n)=>{d.innerHTML='<div class="fb good">Graph 3 done.</div>';fin();n();}]);
+}
+function r3(){
+  stage.innerHTML='<div class="card"><h2>4. Red cars</h2><p>This graph shows how many red cars park at a busy mall each day of the week.</p><div class="small"><b>Red Cars</b></div><div id="gx"></div><div style="margin-top:8px"><button class="btn alt sm" id="gt"></button></div></div><div class="card"><div id="q"></div></div>';
+  withToggle(carsChart);
+  seq($('q'),[
+   (d,n)=>textBlock(d,'Rewrite the title (<b>Red Cars</b>) so it explains the graph better.','c_a','The number of red cars at a busy mall on each day of the week.',n),
+   (d,n)=>mcBlock(d,'What type of graph is this?',['Line graph','Bar graph','Pie chart','Histogram'],1,'Separate bars compare separate days.',tg('c_b',n)),
+   (d,n)=>mcBlock(d,'How has the axis been changed?',['It counts backward','It starts at 40 instead of 0','It skips some days','It has no numbers'],1,'The bottom of the graph is 40, not 0. That makes the differences look bigger.',tg('c_c',n)),
+   (d,n)=>textBlock(d,'What could be a reason the graph was drawn with the axis like this?','c_d','To make the difference between Monday and Tuesday look much bigger than it really is.',n),
+   (d,n)=>mcBlock(d,'Which day has the <b>fewest</b> red cars?',['Monday','Tuesday','Sunday','Saturday'],1,'Tuesday, at 50.',tg('c_e',n)),
+   (d,n)=>mcBlock(d,'Which day has the <b>most</b> red cars?',['Friday','Thursday','Monday','Wednesday'],2,'Monday, at about 118.',tg('c_f',n)),
+   (d,n)=>textBlock(d,'Based on the red cars, which day do you think is the busiest for <b>all</b> cars? What would you need to assume? What if the mall held a red car show on that day?','c_g','Monday, if we assume red cars are the same share of all cars every day. A red car show on Monday would change the answer.',n),
+   (d,n)=>textBlock(d,'What would you change on this graph to make it better or more accurate?','c_h','Start the axis at zero.',n),
+   (d,n)=>{d.innerHTML='<div class="fb good">Graph 4 done.</div>';fin();n();}]);
+}
+function r4(){
+  stage.innerHTML='<div class="card"><h2>5. Ice cream sales</h2><p>This pie chart shows ice cream sales at a school store from January to June. This store is in the Southern Hemisphere, where January is summer and June is winter.</p><div class="small"><b>Sales</b></div>'+pieChart()+'</div><div class="card"><div id="q"></div></div>';
+  seq($('q'),[
+   (d,n)=>mcBlock(d,'In which month did the store sell the <b>most</b> ice cream?',['January','February','March','May'],1,'February, with 150.',tg('p_a',n)),
+   (d,n)=>mcBlock(d,'In which month did it sell the <b>least</b>?',['May','April','June','March'],2,'June, with 20.',tg('p_b',n)),
+   (d,n)=>textBlock(d,'Does this data make sense? Why do you think so?','p_c','Yes. January and February are summer, so lots of ice cream sells. May and June are winter, so far less sells.',n),
+   (d,n)=>textBlock(d,'When would you expect to sell the most ice cream?','p_d','In the summer months: January, February and March.',n),
+   (d,n)=>mcBlock(d,'Which two months have the <b>same</b> number of sales?',['January and February','March and April','April and May','February and March'],1,'March and April both sold 90.',tg('p_e',n)),
+   (d,n)=>textBlock(d,'Why would the store sell the fewest ice creams in June?','p_f','June is winter, so it is too cold for most people to eat ice cream.',n),
+   (d,n)=>barBuilder(d,tg('p_g',n)),
+   (d,n)=>{d.innerHTML='<div class="fb good">Graph 5 done.</div>';fin();n();}]);
+}
+function r5(){
+  const open=Object.keys(SC.open||{}).map(k=>SC.open[k]);
+  if(!SC._rep){SC._rep=1;save();setTimeout(()=>reportLab('reading-graphs-lab','ryder',autoParts(SC,RG_KEYS),open),0);}
+  const sec=[['1. Investments',['i_e','i_f','i_g']],['2. Groceries',['g_a','g_b','g_c','g_d1','g_d2','g_d3']],['3. Apple weights',['h_a','h_b','h_c','h_d','h_e','h_f']],['4. Red cars',['c_b','c_c','c_e','c_f']],['5. Ice cream',['p_a','p_b','p_e','p_g']]];
+  stage.innerHTML='<div class="card"><h1>Reading Data Graphs done</h1><p>You read five graphs and spotted how a graph can be made to look different from the data.</p><h3>Summary for Mom</h3><table class="t"><tr><th>Graph</th><th>Tries on each question</th></tr>'
+   +sec.map(s=>'<tr><td>'+s[0]+'</td><td>'+s[1].map(k=>SC[k]||'-').join(' / ')+'</td></tr>').join('')+'</table>'
+   +'<h3>Written answers, for Mom</h3>'+(open.length?open.map(o=>'<div class="ex">'+esc(o.q)+'<br><b>His answer:</b> '+esc(o.a)+'<br><span class="small"><b>Model answer:</b> '+esc(o.m)+'</span></div>').join(''):'<p>None.</p>')
+   +'<div class="small" style="margin-top:12px">Printed key note: the original answer sheet says January sold the most ice cream, but the pie chart shows February (150) is larger than January (120). The bar-graph step and question here use the chart as drawn. The grocery and apple charts were redrawn with rounded values.</div><p class="small">This page does not change mastery or the test-out.</p>'
+   +'<div style="margin-top:10px"><a class="btn" href="../wade-math-home.html#/mom/lesson/ryder/3">Back to the lesson</a> <button class="btn alt" onclick="location.href=location.pathname+\'?restart=1\'">Do it again</button></div></div>';
+  fin();
+}
+boot('readgraphs-ryder-w3',[{t:'Investments',f:r0},{t:'Groceries',f:r1},{t:'Apple weights',f:r2},{t:'Red cars',f:r3},{t:'Ice cream',f:r4},{t:'Done',f:r5}]);
+
+</script>
+</body>
+</html>

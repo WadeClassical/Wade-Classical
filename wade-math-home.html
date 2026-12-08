@@ -1356,6 +1356,7 @@ const LABS=[
  {id:'money-lab',subj:'math',kid:'ryder',n:4,f:'lessons/ryder-w4-money-lab.html',t:'Money Lab',d:'An interactive extension on negative balances: run a bank account, a money number line, make-it-zero puzzles, which-is-worse, and two ledgers. About 20 minutes. It does not change mastery or the test-out.'},
  {id:'unlike-denominators',subj:'math',kid:'ryder',n:15,f:'lessons/ryder-w15-unlike-denominators.html',t:'Unlike Denominators',d:'A step-by-step extension past the Grade 4 ladder: adding and subtracting fractions with different bottoms, including mixed numbers and borrowing. Watch the worked examples, then practice. About 25 minutes. It does not change mastery or the test-out.'},
  {id:'mean-range-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-mean-range-lab.html',t:'Mean, Median, Mode and Range',d:'A teach-first lesson with worked examples and practice that changes every time: range, mean (average, with a cube-sharing animation), median, mode, finding a missing value, and what each one tells you. About 40 minutes. It does not change mastery or the test-out.'},
+ {id:'reading-graphs-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-reading-graphs-lab.html',t:'Reading Data Graphs',d:'Five graphs to read on the tablet: line, grouped bars, histogram, bar graph and pie chart. Some questions score themselves and some ask for his own reasoning, which you read here. Includes spotting graphs with a cut-off axis. About 30 minutes. It does not change mastery or the test-out.'},
  {id:'data-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-data-lab.html',t:'Data Lab',d:'A guided, hands-on lesson that teaches the whole week: build a data table, choose bar or line, draw and label a graph, find mean and range, describe patterns, and run a cooling experiment. About 45 minutes. It does not change mastery or the test-out.'},
  {id:'atoms-lab',subj:'sci',kid:'ryder',n:6,f:'lessons/ryder-sci-w6-atoms-lab.html',t:'Atoms and Elements Lab',d:'Build atoms with protons, neutrons and electrons, label the top of the periodic table, and learn the element symbols. About 30 minutes. It does not change mastery or the test-out.'},
  {id:'compounds-lab',subj:'sci',kid:'ryder',n:7,f:'lessons/ryder-sci-w7-compounds-lab.html',t:'Compounds and Mixtures Lab',d:'Sort kitchen items, build and read chemical formulas, compare a compound with a mixture, and identify mystery substances by their properties. About 30 minutes. It does not change mastery or the test-out.'},
@@ -1378,7 +1379,8 @@ function labScoreHTML(kid,id){
   const word=l.pct>=90?'Strong':l.pct>=70?'Good':'Worth another go';
   return '<div class="small" style="margin-top:3px"><b style="color:'+col+'">'+l.got+' of '+l.max+' ('+l.pct+'%) · '+word+'</b> · finished '+dt(l.ts)
    +(r.count>1?' · '+r.count+' tries, best '+r.best.pct+'%':'')+'</div>'
-   +'<details class="small" style="margin-top:2px"><summary style="cursor:pointer">Score by part</summary>'+(l.parts||[]).map(p=>'<div>'+esc(p.p)+': '+p.g+' of '+p.m+'</div>').join('')+'<div class="muted">First-try answers only. Written explain-it answers are not graded.</div></details>';
+   +'<details class="small" style="margin-top:2px"><summary style="cursor:pointer">Score by part</summary>'+(l.parts||[]).map(p=>'<div>'+esc(p.p)+': '+p.g+' of '+p.m+'</div>').join('')+'<div class="muted">First-try answers only. Written explain-it answers are not graded.</div></details>'
+   +(l.open&&l.open.length?'<details class="small" style="margin-top:2px"><summary style="cursor:pointer">His written answers ('+l.open.length+')</summary>'+l.open.map(o=>'<div style="margin-top:6px"><b>'+esc(o.q)+'</b><br>'+esc(o.a)+(o.m?'<br><span class="muted">Model: '+esc(o.m)+'</span>':'')+'</div>').join('')+'</details>':'');
 }
 function labsBlock(subj,kid,n){
   const L=labsFor(subj,kid,n);if(!L.length)return '';
@@ -1389,7 +1391,8 @@ function labsBlock(subj,kid,n){
 }
 function KIDS_CLS(kid){return (KIDS[kid]&&KIDS[kid].cls)||(SCI[kid]&&SCI[kid].cls)||'';}
 /* printable worksheets Mom can give to a kid's Today list */
-const SWORK=[{id:'mpg-stats',kid:'ryder',n:3,t:'MPG: mean, median, mode and range',f:'lessons/worksheets/ryder-sci-w3-mpg-mean-median-mode-range.pdf',d:'One page, three cars. Find the mean, median, mode and range for each. Print it, or work on paper.'}];
+const SWORK=[{id:'mpg-stats',kid:'ryder',n:3,t:'MPG: mean, median, mode and range',f:'lessons/worksheets/ryder-sci-w3-mpg-mean-median-mode-range.pdf',d:'One page, three cars. Find the mean, median, mode and range for each. Print it, or work on paper.'},
+ {id:'reading-graphs',kid:'ryder',n:3,t:'Reading Data Graphs (on the tablet)',f:'lessons/ryder-sci-w3-reading-graphs-lab.html',d:'The digital version of the Reading Data Graphs sheet. He does it on the tablet and the score and his written answers come to you.'}];
 function sciWorksheets(kid,n){
   const L=SWORK.filter(x=>x.kid===kid&&x.n===n);if(!L.length)return '';
   let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Worksheets</h3><div class="small muted">Tap Give to put it on '+esc(SCI[kid].name)+'\'s Today list. It opens the PDF.</div>';
