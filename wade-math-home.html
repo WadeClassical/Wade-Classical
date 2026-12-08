@@ -555,8 +555,9 @@ function ansText(q){
 function giveQuiz(kid,n,kind){
   kind=kind||'test';
   if(weekStatus(kid,n)==='mastered'){toast('Week '+n+' is already mastered, so there is nothing to give');return;}
-  const dup=assignList(kid).some(a=>a.quiz===n&&(a.qk||'test')===kind&&!a.done);
-  if(dup){toast('That is already on '+KIDS[kid].name+'\'s list');return;}
+  const olds=assignList(kid).filter(a=>a.quiz===n&&(a.qk||'test')===kind&&!a.done);
+  if(olds.some(a=>a.date===todayKey())){toast('That is already on '+KIDS[kid].name+'\'s Today');return;}
+  if(olds.length){const o=getIn('assign/'+kid+'/'+olds[0].id);if(o){put('assign/'+kid+'/'+olds[0].id,Object.assign({},o,{date:todayKey()}));toast('Moved to '+KIDS[kid].name+'\'s Today');return;}}
   const w=weekObj(kid,n);
   const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   put('assign/'+kid+'/'+id,{title:'Week '+n+' '+(kind==='test'?'test-out':'quiz')+': '+w[1],link:'',date:todayKey(),done:false,grade:'',note:'',quiz:n,qk:kind,ts:Date.now()});
@@ -1076,7 +1077,9 @@ function sciScore(kid,n,a){
   return {right:right,pending:pending,marks:marks,ans:ans,qs:qs};
 }
 function sciGiveTest(kid,n){
-  if(assignList(kid).some(a=>a.sciq===n&&!a.done)){toast('That is already on '+SCI[kid].name+'\'s list');return;}
+  const tk=todayKey();const old=assignList(kid).filter(a=>a.sciq===n&&!a.done);
+  if(old.some(a=>a.date===tk)){toast('That is already on '+SCI[kid].name+'\'s Today');return;}
+  if(old.length){const o=getIn('assign/'+kid+'/'+old[0].id);if(o){put('assign/'+kid+'/'+old[0].id,Object.assign({},o,{date:tk}));toast('Test-out moved to '+SCI[kid].name+'\'s Today');return;}}
   const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   put('assign/'+kid+'/'+id,{title:'Science week '+n+' test-out: '+sciW(kid,n)[1],link:'',date:todayKey(),done:false,grade:'',note:'',sciq:n,ts:Date.now()});
   toast('Test-out added to '+SCI[kid].name+'\'s Today');
@@ -1429,7 +1432,7 @@ function sciReset(kid,n){
 function sciTestCard(kid,n){
   if(!sciHasTest(kid,n))return '';
   const at=sciAttempts(kid,n),g=getIn('sci/grade/'+kid+'/w'+n),last=at[at.length-1];
-  const onList=assignList(kid).some(a=>a.sciq===n&&!a.done);
+  const onList=assignList(kid).some(a=>a.sciq===n&&!a.done&&a.date===todayKey());
   let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Test-out</h3><div class="small muted">15 questions · 13 to pass. Passing counts as an A and masters the week. Explain-it questions wait for you to mark them.</div>';
   if(last){
     const r=sciScore(kid,n,last);
