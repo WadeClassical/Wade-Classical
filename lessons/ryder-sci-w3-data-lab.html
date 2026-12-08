@@ -90,10 +90,17 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 
-let cur=0;const done={};const SC={};
+let cur=0;const done={};const SC={};const SR={};const REDO={};let snap='{}';
 const SAVEKEY='wc-datalab-ryder-w3';
-function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC}));}catch(e){}}
-function fin(){done[cur]=true;save();updNav();}
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({cur:cur,done:done,SC:SC,SR:SR}));}catch(e){}}
+function stepDiff(){const o={},b=JSON.parse(snap||'{}');Object.keys(SC).forEach(k=>{const v=SC[k];if(k==='_rep'||(typeof v!=='string'&&typeof v!=='number'))return;if(JSON.stringify(b[k])!==JSON.stringify(v))o[k]=v;});return o;}
+function fin(){done[cur]=true;SR[cur]=stepDiff();save();updNav();}
+function showSummary(i){
+  const r=SR[i]||{},ks=Object.keys(r);
+  const rows=ks.map(k=>{const v=r[k],nm=(typeof PN!=='undefined'&&PN&&PN[k])||k;return '<tr><td>'+esc(nm)+'</td><td>'+(typeof v==='number'?(v===1?'right on the first try':'took '+v+' tries'):esc(v))+'</td></tr>';}).join('');
+  stage.innerHTML='<div class="card"><h2>'+esc(STEPS[i].t)+' ✓</h2><p>You already finished this section.</p>'+(rows?'<table class="t"><tr><th>Part</th><th>Result</th></tr>'+rows+'</table>':'')+'<p class="small">Use Continue to move on, or redo it for practice.</p><div style="margin-top:10px"><button class="btn alt" id="redo">Redo this section</button></div></div>';
+  $('redo').onclick=()=>{REDO[i]=true;go(i);};
+}
 function updNav(){
   $('nx').disabled=!done[cur];
   $('nx').style.visibility=cur===STEPS.length-1?'hidden':'visible';
@@ -104,7 +111,7 @@ function updNav(){
 function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS.map((s,i)=>'<button class="btn alt" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0'+(i===cur?';border-color:var(--teal);font-weight:700':'')+'">'+(done[i]?'✓ ':'')+(i+1)+'. '+esc(s.t)+(i===cur?' (you are here)':'')+'</button>').join('');
   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';$('pgb').setAttribute('aria-expanded','false');go(Number(b.dataset.i));});}
 $('pgb').onclick=()=>{const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';$('pgb').setAttribute('aria-expanded',open);};
-function go(i){cur=i;stage.innerHTML='';STEPS[i].f();updNav();save();window.scrollTo(0,0);}
+function go(i){cur=i;stage.innerHTML='';if(done[i]&&!REDO[i]&&SR[i]&&i>0&&i<STEPS.length-1){showSummary(i);}else{snap=JSON.stringify(SC);STEPS[i].f();}updNav();save();window.scrollTo(0,0);}
 $('nx').onclick=()=>{if(done[cur]&&cur<STEPS.length-1)go(cur+1);};
 $('bk').onclick=()=>{if(cur>0)go(cur-1);};
 
@@ -450,10 +457,10 @@ function s8(){
 
 const STEPS=[{t:'Why graph?',f:s0},{t:'Data table',f:s1},{t:'Bar or line',f:s2},{t:'Draw a graph',f:s3},{t:'Mean and range',f:s4},{t:'Describe it',f:s5},{t:'Cooling lab',f:s6},{t:'Lab check',f:s7},{t:'Done',f:s8}];
 (function(){let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
-  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});go(s.cur);}else go(0);})();
+  if(s&&s.cur>0&&s.cur<STEPS.length){Object.assign(done,s.done||{});Object.assign(SC,s.SC||{});Object.assign(SR,s.SR||{});go(s.cur);}else go(0);})();
 /* ---------- send the lab result to Mom's page ---------- */
 const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
-const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+var PN={led1:'Lemonade ledger',led2:'Game account ledger',build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
 function autoParts(SCo,numKeys,excl){
   const out=[];numKeys=numKeys||[];excl=excl||[];
   Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;

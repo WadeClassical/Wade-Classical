@@ -214,7 +214,7 @@ Object.assign(ART,{
 
 /* ---------- send the lab result to Mom's page ---------- */
 const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
-const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+var PN={led1:'Lemonade ledger',led2:'Game account ledger',build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
 function autoParts(SCo,numKeys,excl){
   const out=[];numKeys=numKeys||[];excl=excl||[];
   Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
@@ -247,12 +247,19 @@ function reportLab(id,kid,parts){
 labFlush();
 
 /* ===== shared engine for the animal labs ===== */
-let CFG,I=0;const SC={};let SAVEKEY='';
+let CFG,I=0;const SC={},D={},HR={};let SAVEKEY='';
 function ctn(h){return '<div class="center" style="margin-top:12px">'+h+'</div>';}
 function STEPS_(){return [{t:'Welcome',type:'welcome'}].concat(CFG.steps).concat([{t:'Done',type:'done'}]);}
-function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({I:I}));}catch(e){}}
-function go(i){I=i;$('bar').style.width=Math.round(I/(STEPS_().length-1)*100)+'%';const st=STEPS_()[I];(RT[st.type]||RT.custom)(st,I);window.scrollTo(0,0);save();}
-function next(){go(Math.min(I+1,STEPS_().length-1));}
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({I:I,SC:SC,D:D}));}catch(e){}}
+function mxOf(s){return s.items?s.items.length:s.pairs?s.pairs.length:s.qs?s.qs.length:s.max||0;}
+function hsum(st,i){
+  const mx=mxOf(st),g=SC[i]==null?0:SC[i];
+  $('stage').innerHTML='<div class="card mint center"><h2>'+esc(st.t)+' ✓</h2>'+mochi('You already finished this part! You got <b>'+g+' of '+mx+'</b> on the first try.')+ctn('<button class="btn lav" onclick="next()">Next</button> <button class="btn ghost" id="redo">Do it again</button>')+'</div>';
+  $('redo').onclick=()=>{HR[i]=true;go(i);};
+}
+function go(i){I=i;$('bar').style.width=Math.round(I/(STEPS_().length-1)*100)+'%';const st=STEPS_()[I];
+  if(D[I]&&!HR[I]&&SC[I]!=null&&/^(bin|name2art|art2word|order|quiz|custom)$/.test(st.type))hsum(st,I);else (RT[st.type]||RT.custom)(st,I);window.scrollTo(0,0);save();}
+function next(){D[I]=true;go(Math.min(I+1,STEPS_().length-1));}
 function pagesMenu(){const m=$('pgs');m.innerHTML='<div class="small" style="margin-bottom:6px">Jump to any page:</div>'+STEPS_().map((s,i)=>'<button class="btn ghost" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:6px 0'+(i===I?';border-color:var(--pink-d)':'')+'">'+(i+1)+'. '+esc(s.t)+(i===I?' (you are here)':'')+'</button>').join('');
   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.style.display='none';go(Number(b.dataset.i));});}
 function togglePages(){const m=$('pgs');const open=m.style.display==='none';if(open)pagesMenu();m.style.display=open?'block':'none';}
@@ -363,10 +370,10 @@ custom(st,idx){
 done(){
   const sc=[];STEPS_().forEach((s,i)=>{if(s.type==='bin'||s.type==='name2art'||s.type==='art2word'||s.type==='order'||s.type==='quiz'||(s.type==='custom'&&s.max)){const mx=s.items?s.items.length:s.pairs?s.pairs.length:s.qs?s.qs.length:s.max;sc.push({t:s.t,got:SC[i]||0,max:mx});}});
   const tot=sc.reduce((a,x)=>a+x.got,0),mx=sc.reduce((a,x)=>a+x.max,0);
-  if(Object.keys(SC).length&&!window._rep){window._rep=1;setTimeout(()=>reportLab(CFG.labId,'hadley',sc.map(x=>({p:x.t,g:x.got,m:x.max}))),0);}
+  if(Object.keys(SC).length&&!SC._rep){SC._rep=1;save();setTimeout(()=>reportLab(CFG.labId,'hadley',sc.map(x=>({p:x.t,g:x.got,m:x.max}))),0);}
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">'+CFG.badge+'</span></div><h1>'+CFG.doneTitle+'</h1><div class="stars">⭐ '+tot+' / '+mx+'</div>'
    +'<table class="k" style="margin-top:10px"><tr><th>Part</th><th>First try</th></tr>'+sc.map(x=>'<tr><td>'+esc(x.t)+'</td><td>'+x.got+' of '+x.max+'</td></tr>').join('')+'</table><p class="small">Stars are for answers right on the first try.</p></div>'
-   +'<div class="card mint"><h2>Show Mom</h2>'+mochi(CFG.momPrompt)+ctn('<button class="btn" onclick="for(const k in SC)delete SC[k];window._rep=0;go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
+   +'<div class="card mint"><h2>Show Mom</h2>'+mochi(CFG.momPrompt)+ctn('<button class="btn" onclick="for(const k in SC)delete SC[k];for(const k in D)delete D[k];for(const k in HR)delete HR[k];go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
 }
 };
 
@@ -393,7 +400,7 @@ function startLab(cfg){
   if(MOM){ml.textContent='Student view';ml.href=location.pathname;$('pgb').style.display='none';momView();return;}
   ml.href=location.pathname+'?mom=1';$('pgb').onclick=togglePages;
   let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
-  go(s&&s.I>0&&s.I<STEPS_().length?s.I:0);
+  if(s&&s.I>0&&s.I<STEPS_().length){Object.assign(SC,s.SC||{});Object.assign(D,s.D||{});go(s.I);}else go(0);
 }
 
 function ids_(steps){const s=new Set();steps.forEach(t=>{(t.items||t.pairs||t.cards||[]).forEach(x=>{if(x.id&&ART[x.id])s.add(x.id);});});return [...s];}

@@ -283,11 +283,11 @@ chk(){
 },
 done(){
   const tot=SC.a+SC.g+SC.m+SC.c,max=MQ.length+GA.length+MB.length+CHK.length;
-  if(!window._rep){window._rep=1;setTimeout(()=>reportLab('mammal-meadow','hadley',[{p:'Mammal or not',g:SC.a,m:MQ.length},{p:'Georgia mammals',g:SC.g,m:GA.length},{p:'Mama and baby',g:SC.m,m:MB.length},{p:'Mammal check',g:SC.c,m:CHK.length}]),0);}
+  if(!SC._rep){SC._rep=1;hSave();setTimeout(()=>reportLab('mammal-meadow','hadley',[{p:'Mammal or not',g:SC.a,m:MQ.length},{p:'Georgia mammals',g:SC.g,m:GA.length},{p:'Mama and baby',g:SC.m,m:MB.length},{p:'Mammal check',g:SC.c,m:CHK.length}]),0);}
   $('stage').innerHTML='<div class="card center"><div style="margin-bottom:8px"><span class="badge">Mammal Explorer</span></div><h1>You know mammals!</h1><div class="stars">⭐ '+tot+' / '+max+'</div>'
    +'<table class="k" style="margin-top:10px"><tr><th>Part</th><th>First try</th></tr><tr><td>Mammal or not?</td><td>'+SC.a+' of '+MQ.length+'</td></tr><tr><td>Georgia mammals</td><td>'+SC.g+' of '+GA.length+'</td></tr><tr><td>Mama and baby</td><td>'+SC.m+' of '+MB.length+'</td></tr><tr><td>Mammal check</td><td>'+SC.c+' of '+CHK.length+'</td></tr></table>'
    +'<p class="small">Stars are for answers right on the first try.</p></div>'
-   +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Tell Mom the <b>four things</b> every mammal has. Then name <b>five</b> mammals, and tell why a <b>bat</b> is not a bird.')+ctn('<button class="btn" onclick="SC.a=SC.g=SC.m=SC.c=0;window._rep=0;go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
+   +'<div class="card mint"><h2>Show Mom</h2>'+mochi('Tell Mom the <b>four things</b> every mammal has. Then name <b>five</b> mammals, and tell why a <b>bat</b> is not a bird.')+ctn('<button class="btn" onclick="SC.a=SC.g=SC.m=SC.c=0;SC._rep=0;for(const k in HD)delete HD[k];go(0)">Play again</button> <a class="btn lav" href="../wade-math-home.html#/mom/sci/hadley">Back to Science</a>')+'</div>';
 }
 };
 
@@ -303,16 +303,29 @@ function momView(){
   h+='<div class="card"><h2>Check her out loud</h2><ul class="qlist"><li>Tell me the four things every mammal has.</li><li>Name five mammals. Which ones live in Georgia?</li><li>A bat flies. Why is it not a bird?</li><li>A whale lives in water. Why is it not a fish?</li><li>Why do mammal babies drink milk? Who makes it?</li></ul></div>';
   $('stage').innerHTML=h;$('bar').style.width='100%';
 }
+const HMAP={isit:['a',MQ.length,'Mammal or not?'],ga:['g',GA.length,'Georgia mammals'],mb:['m',MB.length,'Mama and baby'],chk:['c',CHK.length,'Mammal check']};
+/* ---------- remember finished parts ---------- */
+const HD={},HR2={};
+function hSave(){try{localStorage.setItem(SAVEKEY,JSON.stringify({I:I,SC:SC,HD:HD}));}catch(e){}}
+const _go=go;
+go=function(i){const k=ST_[i].k,m=HMAP[k];
+  if(m&&HD[k]&&!HR2[k]&&SC[m[0]]!=null){I=i;$('bar').style.width=Math.round(I/(ST_.length-1)*100)+'%';
+    $('stage').innerHTML='<div class="card mint center"><h2>'+esc(m[2])+' ✓</h2>'+mochi('You already finished this part! You got <b>'+SC[m[0]]+' of '+m[1]+'</b> on the first try.')+ctn('<button class="btn lav" onclick="next()">Next</button> <button class="btn ghost" id="redo">Do it again</button>')+'</div>';
+    $('redo').onclick=()=>{HR2[k]=true;go(i);};hSave();window.scrollTo(0,0);return;}
+  _go(i);hSave();};
+const _next=next;
+next=function(){const k=ST_[I].k;if(HMAP[k])HD[k]=true;_next();};
+function hRestore(s){if(s&&s.I>0&&s.I<ST_.length){Object.assign(SC,s.SC||{});Object.assign(HD,s.HD||{});go(s.I);}else go(0);}
 const MOM=/[?&]mom=1/.test(location.search);
 (function(){const ml=$('modeLink');
   if(MOM){ml.textContent='Student view';ml.href=location.pathname;$('pgb').style.display='none';momView();return;}
   ml.href=location.pathname+'?mom=1';$('pgb').onclick=togglePages;
   let s=null;try{if(/[?&]restart=1/.test(location.search))localStorage.removeItem(SAVEKEY);else s=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
-  go(s&&s.I>0&&s.I<ST_.length?s.I:0);
+  hRestore(s);
 })();
 /* ---------- send the lab result to Mom's page ---------- */
 const LAB_DB='https://wade-classical-default-rtdb.firebaseio.com/home/labresults/';
-const PN={build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
+var PN={led1:'Lemonade ledger',led2:'Game account ledger',build:'Atom/formula builder',ident:'Atomic and mass number',table:'Table or periodic table',groups:'Groups and periods',sym1:'Symbols (first ten)',sym2:'Symbols from Latin',lab:'Lab check',labScore:'Lab check',sort:'Kitchen sort',read1:'Reading formulas 1',read2:'Reading formulas 2',read3:'Reading formulas 3',read4:'Reading formulas 4',read5:'Reading formulas 5',sep:'Compound or mixture 1',fixed:'Compound or mixture 2',air:'Compound or mixture 3',nacl:'Compound or mixture 4',mys0:'Mystery A',mys1:'Mystery B',mys2:'Mystery C',mys3:'Mystery D',mys4:'Mystery E',s1:'Solute and solvent 1',s2:'Solute and solvent 2',s3:'Solute and solvent 3',s4:'Solute and solvent 4',s5:'Solute and solvent 5',t1:'Temperature question 1',t2:'Temperature question 2',t3:'Temperature question 3',t4:'Temperature question 4',t5:'Temperature question 5',method:'Choosing a method',orderT:'Separation challenge',kind:'Solution, suspension, colloid',roots:'Prefix roots',units:'Sensible units',drill:'Converting',cyl:'Cylinder',therm:'Thermometer',graphChoice:'Choosing a graph',labels:'Labeling axes',sentence:'Graph sentence',meanRange:'Mean and range',cool:'Cooling experiment',zero:'Make it zero',worse:'Getting worse'};
 function autoParts(SCo,numKeys,excl){
   const out=[];numKeys=numKeys||[];excl=excl||[];
   Object.keys(SCo).forEach(k=>{if(excl.indexOf(k)>=0)return;const v=SCo[k];let m;
