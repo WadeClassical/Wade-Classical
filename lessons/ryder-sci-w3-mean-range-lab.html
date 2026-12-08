@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ryder · Science Week 3 · Mean and Range</title>
+<title>Ryder · Science Week 3 · Mean, Median, Mode and Range</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--parch:#C8D0D8;--card:#F6F8FB;--ink:#1E2A24;--muted:#55604F;--line:#C3CCD7;--teal:#17607A;--teal-d:#0F4A5F;--ok:#2E7D4F;--bad:#A8323A;--tint:#E3F0F4;--water:#7db4cb}
@@ -97,7 +97,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:34px}
 </style></head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/3">← Lesson</a><div class="title">Mean and Range</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
+  <div class="top"><a class="back" href="../wade-math-home.html#/mom/lesson/ryder/3">← Lesson</a><div class="title">Mean, Median, Mode and Range</div><button class="back" id="pgb" aria-expanded="false" style="font-family:inherit;cursor:pointer">Pages ▾</button></div>
   <div id="pgs" class="card" style="display:none;padding:10px 14px"></div>
   <div class="prog"><i id="bar"></i></div>
   <div id="stage"></div>
@@ -313,8 +313,8 @@ const J=a=>a.map(x=>x<0?'−'+(-x):x).join(', ');
 Object.assign(PN,{rng1:'Range 1',rng2:'Range 2',rng3:'Range 3',rng4:'Range 4',rng5:'Range 5',hi:'Find the highest',lo:'Find the lowest',mn1:'Mean 1',mn2:'Mean 2',mn3:'Mean 3',mn4:'Mean 4',mn5:'Mean 5',hf1:'Mean with a half 1',hf2:'Mean with a half 2',ms1:'Missing value 1',ms2:'Missing value 2',wch:'Which measure 1',wc2:'Which measure 2',wc3:'Which measure 3',wc4:'Which measure 4',lab:'Lab check'});
 
 function m0(){
-  stage.innerHTML='<div class="card"><h1>Mean and Range</h1><p>Scientists collect lots of numbers. Two quick tools help you describe a whole set of numbers: the <b>range</b> tells you how <b>spread out</b> it is, and the <b>mean</b> tells you a <b>fair-share</b> value for the whole set. <b>Mean is just the math word for the average</b>, the same average you hear about in test scores, batting averages and average height.</p><div class="rule">Range = highest − lowest.<br>Mean = total ÷ how many numbers.<br>Mean = average.</div><p class="small">About 30 minutes. Practice only. It does not change mastery or the test-out. Numbers change every time you do it.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
-  flipCards($('fl'),[['data set','A group of numbers you collected.','Heights of 5 plants'],['highest / lowest','The biggest and smallest numbers in the set.','In 4, 9, 6: highest 9, lowest 4'],['range','Highest minus lowest. It tells how spread out the data is.','9 − 4 = 5'],['sum / total','All the numbers added together.','4 + 9 + 6 = 19'],['mean (average)','Mean and average mean the same thing. Add everything up, then divide by how many numbers there are.','19 ÷ 3 ≈ 6.3'],['fair share','If everyone got the same amount, the mean is how much each gets.','Stacks of cubes leveled out'],['outlier','A value far from the rest.','A plant that is 55 cm when the others are about 12']],fin);
+  stage.innerHTML='<div class="card"><h1>Mean, Median, Mode and Range</h1><p>Scientists collect lots of numbers. Four quick tools help you describe a whole set of numbers: the <b>range</b> tells you how <b>spread out</b> it is, the <b>mean</b> tells you a <b>fair-share</b> value, the <b>median</b> is the <b>middle</b> number, and the <b>mode</b> is the <b>most common</b> number. <b>Mean is just the math word for the average</b>, the same average you hear about in test scores, batting averages and average height.</p><div class="rule">Range = highest − lowest.<br>Mean = total ÷ how many numbers.<br>Mean = average.<br>Median = middle number (in order).<br>Mode = most common number.</div><p class="small">About 40 minutes. Practice only. It does not change mastery or the test-out. Numbers change every time you do it.</p></div><div class="card"><h2>Words you will use</h2><p class="small">Tap each card to flip it.</p><div id="fl"></div></div>';
+  flipCards($('fl'),[['data set','A group of numbers you collected.','Heights of 5 plants'],['highest / lowest','The biggest and smallest numbers in the set.','In 4, 9, 6: highest 9, lowest 4'],['range','Highest minus lowest. It tells how spread out the data is.','9 − 4 = 5'],['sum / total','All the numbers added together.','4 + 9 + 6 = 19'],['mean (average)','Mean and average mean the same thing. Add everything up, then divide by how many numbers there are.','19 ÷ 3 ≈ 6.3'],['median','The middle number once the data is in order. With two middle numbers, find the number halfway between them.','4, 6, 9, 10: (6 + 9) ÷ 2 = 7.5'],['mode','The number that appears most often. There can be none, or two.','In 3, 5, 5, 8: the mode is 5'],['fair share','If everyone got the same amount, the mean is how much each gets.','Stacks of cubes leveled out'],['outlier','A value far from the rest.','A plant that is 55 cm when the others are about 12']],fin);
 }
 function barsSVG(a,hi,lo){
   const mx=Math.max.apply(null,a)+2,W=360,bw=Math.min(50,Math.floor(300/a.length)),gap=14;let g='';
@@ -361,6 +361,45 @@ function m2(){
   stages.push((d,n)=>{d.innerHTML='<div class="fb good">Mean done.</div>';fin();n();});
   seq($('q'),stages);
 }
+const srt=a=>a.slice().sort((x,y)=>x-y);
+const medOf=a=>{const b=srt(a),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;};
+function medSet(n){let a;do{a=gset(n,5,60);}while(new Set(a).size<n);return a;}
+function modeSet(n,lo,hi){let a,c,mx,k;let g=0;do{a=gset(n,lo,hi);c={};a.forEach(x=>c[x]=(c[x]||0)+1);mx=Math.max.apply(null,Object.values(c));k=Object.values(c).filter(v=>v===mx).length;g++;}while(g<800&&!(mx>=2&&k===1));return a;}
+const modeOf=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);let b=a[0];a.forEach(x=>{if(c[x]>c[b])b=x;});return b;};
+Object.assign(PN,{cm1:'Name the measure 1',cm2:'Name the measure 2',cm3:'Name the measure 3',cm4:'Name the measure 4',md1:'Median 1',md2:'Median 2',md3:'Median 3',me1:'Median, even count 1',me2:'Median, even count 2',me3:'Median, even count 3',mo1:'Mode 1',mo2:'Mode 2',mo3:'Mode 3',mo4:'Mode 4',cmp:'Which measure 5'});
+function m2b(){
+  stage.innerHTML='<div class="card"><h2>The median: the middle number</h2><p>The <b>median</b> is the number in the <b>middle</b> when you line the numbers up from smallest to largest. Think of the median strip down the middle of a road.</p>'
+   +'<div class="ex"><b>Worked example (odd count)</b>: MPG of 5 cars: 33, 40, 31, 35, 42<br>Step 1. <b>Put them in order</b>: 31, 33, <b>35</b>, 40, 42.<br>Step 2. Find the <b>middle</b>. Two numbers on each side, so the middle one is <b>35</b>.<br>The median is <b>35</b>.</div>'
+   +'<div class="ex"><b>Worked example (even count)</b>: 6 cars: 33, 31, 42, 35, 40, 35<br>Step 1. <b>Order</b> them: 31, 33, <b>35</b>, <b>35</b>, 40, 42.<br>Step 2. There is no single middle, so there are <b>two</b> middle numbers: 35 and 35.<br>Step 3. Find the number halfway between them: (35 + 35) ÷ 2 = <b>35</b>.<br>Another set: 4, 6, 9, 10. Middle two are 6 and 9. (6 + 9) ÷ 2 = <b>7.5</b>.</div>'
+   +'<div class="rule">Always <b>order first</b>. One middle number: that is the median. Two middle numbers: add them and divide by 2.</div><div class="small">Common mistake: picking the middle of the list <i>without</i> ordering it first.</div></div><div class="card"><h3 style="margin-top:0">Your turn</h3><div id="q"></div></div>';
+  const st=[(d,n)=>mcBlock(d,'What is the very first thing to do when you look for the median?',['Put the numbers in order','Add them all up','Find the most common number','Subtract lowest from highest'],0,'Order the numbers from smallest to largest first.',x=>{SC.md0=x;n();})];
+  for(let i=1;i<=3;i++){const a=medSet(i===3?7:5);st.push((d,n)=>numBlock(d,'Find the <b>median</b> of: <b>'+J(a)+'</b>','',medOf(a),0,'In order: '+J(srt(a))+'. The middle number is '+medOf(a)+'.',x=>{SC['md'+i]=x;n();}));}
+  st.push((d,n)=>{d.innerHTML='<div class="fb good">Now an even count: two middle numbers, so find the number halfway between them.</div>';setTimeout(n,200);});
+  for(let i=1;i<=3;i++){const a=medSet(i===3?8:6);st.push((d,n)=>numBlock(d,'Find the <b>median</b> of: <b>'+J(a)+'</b>','',medOf(a),0,'In order: '+J(srt(a))+'. The middle two are '+srt(a)[a.length/2-1]+' and '+srt(a)[a.length/2]+'. Halfway between is '+medOf(a)+'.',x=>{SC['me'+i]=x;n();}));}
+  st.push((d,n)=>{d.innerHTML='<div class="fb good">Median done.</div>';fin();n();});
+  seq($('q'),st);
+}
+function m2c(){
+  stage.innerHTML='<div class="card"><h2>The mode: the most common number</h2><p>The <b>mode</b> is the number that shows up the <b>most often</b>. Think of "mode" as "most". It is the most popular number.</p>'
+   +'<div class="ex"><b>Worked example</b>: MPG of 6 cars: 33, 31, 42, 35, 40, 35<br>Step 1. <b>Order</b> them so repeats sit together: 31, 33, <b>35, 35</b>, 40, 42.<br>Step 2. <b>Count</b> each one. 35 appears <b>2</b> times. Every other number appears 1 time.<br>The mode is <b>35</b>.</div>'
+   +'<div class="rule">Mode = the number that appears most. You do <b>not</b> add or divide.</div>'
+   +'<div class="ex"><b>Two special cases</b><br>Every number appears once: <b>there is no mode</b> (write "none").<br>Two numbers tie for the most: there are <b>two modes</b> (both count). Example: 2, 2, 5, 5, 9 has modes 2 and 5.</div></div><div class="card"><h3 style="margin-top:0">Your turn</h3><div id="q"></div></div>';
+  const st=[(d,n)=>mcBlock(d,'Find the <b>mode</b> of: 4, 7, 7, 9, 12, 7, 4',['7','4','9','12'],0,'7 appears 3 times, more than any other number.',x=>{SC.mo0=x;n();}),
+   (d,n)=>mcBlock(d,'Find the <b>mode</b> of: 3, 5, 8, 11, 14',['There is no mode','3','8','14'],0,'Every number appears once, so there is no mode.',x=>{SC.mo5=x;n();}),
+   (d,n)=>mcBlock(d,'Find the <b>mode</b> of: 2, 2, 6, 6, 9',['2 and 6','2 only','6 only','9'],0,'2 and 6 tie for most often, so there are two modes.',x=>{SC.mo6=x;n();})];
+  for(let i=1;i<=4;i++){const a=modeSet(i>2?9:7,i>2?25:10,i>2?45:25);st.push((d,n)=>numBlock(d,'Find the <b>mode</b> of: <b>'+J(a)+'</b>','',modeOf(a),0,'In order: '+J(srt(a))+'. '+modeOf(a)+' appears most often.',x=>{SC['mo'+i]=x;n();}));}
+  st.push((d,n)=>{d.innerHTML='<div class="fb good">Mode done.</div>';fin();n();});
+  seq($('q'),st);
+}
+function m2d(){
+  stage.innerHTML='<div class="card"><h2>Which is which?</h2><p>Four tools now: <b>mean</b> (average), <b>median</b> (middle), <b>mode</b> (most common) and <b>range</b> (spread). Match each to what it does.</p></div><div class="card"><div id="q"></div></div>';
+  seq($('q'),[
+   (d,n)=>mcBlock(d,'Which one is <b>the middle</b> number after you put the data in order?',['Median','Mode','Mean','Range'],0,'The median is the middle.',x=>{SC.cm1=x;n();}),
+   (d,n)=>mcBlock(d,'Which one is the number that <b>appears most often</b>?',['Mode','Median','Mean','Range'],0,'The mode is the most common number.',x=>{SC.cm2=x;n();}),
+   (d,n)=>mcBlock(d,'Which measure do you have to <b>put the numbers in order</b> to find?',['Median','Mean','Total','Count'],0,'The median is the middle of the ordered list. The mean just needs a total and a count.',x=>{SC.cm3=x;n();}),
+   (d,n)=>mcBlock(d,'Data: 2, 3, 3, 4, 50. A very big outlier is in the set. Which measure does the outlier pull up the <b>most</b>?',['Mean','Median','Mode','None of them'],0,'The outlier raises the total, so the mean jumps. The median is still 3 and the mode is still 3.',x=>{SC.cm4=x;n();}),
+   (d,n)=>{d.innerHTML='<div class="fb good">Good. Now you have four tools: mean, median, mode and range.</div>';fin();n();}]);
+}
 function m3(){
   stage.innerHTML='<div class="card"><h2>Working backward: the missing value</h2><p>Sometimes you know the mean and need one missing number.</p><div class="ex"><b>Worked example</b>: Zoe wants a <b>mean of 8</b> on 5 quizzes. Her first four scores are 7, 9, 6, 11. What does she need on the fifth?<br>Step 1. Total she needs: mean × count = 8 × 5 = <b>40</b>.<br>Step 2. Total she has: 7 + 9 + 6 + 11 = <b>33</b>.<br>Step 3. Subtract: 40 − 33 = <b>7</b>.<br>She needs a <b>7</b>.</div><div class="rule">Missing value = (mean × count) − sum of the known values.</div></div><div class="card"><h3 style="margin-top:0">Your turn</h3><div id="q"></div></div>';
   const stages=[];
@@ -391,11 +430,15 @@ const LABQ_MR=[
  {t:'num',q:'The mean of 5 numbers is 10. Four of them are 8, 12, 9, 11. What is the fifth number?',a:10,why:'Total needed 10 × 5 = 50. Known 40. Missing 10.'},
  {t:'mc',q:'Plant heights: 10, 11, 12, 13, 14, then a new plant measures 80. What happens to the range?',o:['It gets much larger','It stays the same','It gets smaller','It becomes 0'],a:0,why:'The highest jumps from 14 to 80, so the range jumps too.'},
  {t:'mc',q:'Two classes both have a mean score of 80. Class A has a range of 5 and Class B has a range of 40. What is true?',o:['Class B scores are more spread out','Class A scores are more spread out','They are exactly the same','Class B has a higher mean'],a:0,why:'A bigger range means more spread.'},
- {t:'ex',q:'Explain how to find the mean and how to find the range of a set of numbers. Say what each one tells you.',m:'To find the mean, add up all the numbers and divide by how many numbers there are. It tells the fair-share value, what each would be if everything were leveled out. To find the range, subtract the lowest number from the highest number. It tells how spread out the data is.'}];
+ {t:'num',q:'Find the median: 21, 9, 15, 30, 12',a:15,why:'In order: 9, 12, 15, 21, 30. The middle is 15.'},
+ {t:'num',q:'Find the median: 8, 20, 12, 4, 16, 10',a:11,why:'In order: 4, 8, 10, 12, 16, 20. The middle two are 10 and 12, halfway is 11.'},
+ {t:'num',q:'Find the mode: 6, 9, 4, 9, 7, 9, 4',a:9,why:'9 appears 3 times.'},
+ {t:'mc',q:'Find the mode of: 3, 4, 8, 11, 15',o:['There is no mode','3','8','15'],a:0,why:'Every number appears once, so there is no mode.'},
+ {t:'ex',q:'Explain how to find the mean and how to find the range of a set of numbers. Say what each one tells you. Then say how to find the median and the mode.',m:'The median is found by putting the numbers in order and taking the middle one, or the number halfway between the two middle ones. The mode is the number that appears most often. To find the mean, add up all the numbers and divide by how many numbers there are. It tells the fair-share value, what each would be if everything were leveled out. To find the range, subtract the lowest number from the highest number. It tells how spread out the data is.'}];
 function m5(){stepQuiz('Lab check','No hints this time. One try on each. Then one question to explain in writing.',LABQ_MR,'lab')();}
-function m6(){finalPage({id:'mean-range-lab',parts:()=>autoParts(SC,['hi','lo','rng1','rng2','rng3','rng4','rng5','mn0','mn1','mn2','mn3','hf1','hf2','ms1','ms2','wch','wc2','wc3','wc4']),title:'Mean and Range',week:3,can:'You can find the range and the mean of a data set (including with negatives and decimals), find a missing value from a mean, and explain what each one tells you.',
- rows:[['Range practice (tries on each)',()=>['hi','lo','rng1','rng2','rng3','rng4','rng5'].map(k=>SC[k]||'-').join(' / ')],['Mean practice (tries on each)',()=>['mn0','mn1','mn2','mn3','hf1','hf2'].map(k=>SC[k]||'-').join(' / ')],['Missing value (tries)',()=>[SC.ms1,SC.ms2].map(x=>x||'-').join(' / ')],['What they tell you (tries)',()=>[SC.wch,SC.wc2,SC.wc3,SC.wc4].map(x=>x||'-').join(' / ')]]})();}
-boot('meanrange-ryder-w3',[{t:'Words',f:m0},{t:'Range',f:m1},{t:'Mean',f:m2},{t:'Missing value',f:m3},{t:'What they tell you',f:m4},{t:'Lab check',f:m5},{t:'Done',f:m6}]);
+function m6(){finalPage({id:'mean-range-lab',parts:()=>autoParts(SC,['hi','lo','rng1','rng2','rng3','rng4','rng5','mn0','mn1','mn2','mn3','hf1','hf2','ms1','ms2','wch','wc2','wc3','wc4','md1','md2','md3','me1','me2','me3','mo1','mo2','mo3','mo4','cm1','cm2','cm3','cm4']),title:'Mean, Median, Mode and Range',week:3,can:'You can find the range, mean, median and mode of a data set (including with negatives and decimals), find a missing value from a mean, and explain what each one tells you.',
+ rows:[['Range practice (tries on each)',()=>['hi','lo','rng1','rng2','rng3','rng4','rng5'].map(k=>SC[k]||'-').join(' / ')],['Mean practice (tries on each)',()=>['mn0','mn1','mn2','mn3','hf1','hf2'].map(k=>SC[k]||'-').join(' / ')],['Missing value (tries)',()=>[SC.ms1,SC.ms2].map(x=>x||'-').join(' / ')],['Median practice (tries)',()=>['md1','md2','md3','me1','me2','me3'].map(k=>SC[k]||'-').join(' / ')],['Mode practice (tries)',()=>['mo1','mo2','mo3','mo4'].map(k=>SC[k]||'-').join(' / ')],['Name the measure (tries)',()=>['cm1','cm2','cm3','cm4'].map(k=>SC[k]||'-').join(' / ')],['What they tell you (tries)',()=>[SC.wch,SC.wc2,SC.wc3,SC.wc4].map(x=>x||'-').join(' / ')]]})();}
+boot('meanrange-ryder-w3b',[{t:'Words',f:m0},{t:'Range',f:m1},{t:'Mean',f:m2},{t:'Median',f:m2b},{t:'Mode',f:m2c},{t:'Which is which',f:m2d},{t:'Missing value',f:m3},{t:'What they tell you',f:m4},{t:'Lab check',f:m5},{t:'Done',f:m6}]);
 
 </script>
 </body>

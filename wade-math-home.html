@@ -1355,7 +1355,7 @@ function sprBest(kid,n,s){
 const LABS=[
  {id:'money-lab',subj:'math',kid:'ryder',n:4,f:'lessons/ryder-w4-money-lab.html',t:'Money Lab',d:'An interactive extension on negative balances: run a bank account, a money number line, make-it-zero puzzles, which-is-worse, and two ledgers. About 20 minutes. It does not change mastery or the test-out.'},
  {id:'unlike-denominators',subj:'math',kid:'ryder',n:15,f:'lessons/ryder-w15-unlike-denominators.html',t:'Unlike Denominators',d:'A step-by-step extension past the Grade 4 ladder: adding and subtracting fractions with different bottoms, including mixed numbers and borrowing. Watch the worked examples, then practice. About 25 minutes. It does not change mastery or the test-out.'},
- {id:'mean-range-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-mean-range-lab.html',t:'Mean and Range',d:'A teach-first lesson with worked examples and practice that changes every time: range, mean (with a cube-sharing animation), finding a missing value, and what each one tells you. About 30 minutes. It does not change mastery or the test-out.'},
+ {id:'mean-range-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-mean-range-lab.html',t:'Mean, Median, Mode and Range',d:'A teach-first lesson with worked examples and practice that changes every time: range, mean (average, with a cube-sharing animation), median, mode, finding a missing value, and what each one tells you. About 40 minutes. It does not change mastery or the test-out.'},
  {id:'data-lab',subj:'sci',kid:'ryder',n:3,f:'lessons/ryder-sci-w3-data-lab.html',t:'Data Lab',d:'A guided, hands-on lesson that teaches the whole week: build a data table, choose bar or line, draw and label a graph, find mean and range, describe patterns, and run a cooling experiment. About 45 minutes. It does not change mastery or the test-out.'},
  {id:'atoms-lab',subj:'sci',kid:'ryder',n:6,f:'lessons/ryder-sci-w6-atoms-lab.html',t:'Atoms and Elements Lab',d:'Build atoms with protons, neutrons and electrons, label the top of the periodic table, and learn the element symbols. About 30 minutes. It does not change mastery or the test-out.'},
  {id:'compounds-lab',subj:'sci',kid:'ryder',n:7,f:'lessons/ryder-sci-w7-compounds-lab.html',t:'Compounds and Mixtures Lab',d:'Sort kitchen items, build and read chemical formulas, compare a compound with a mixture, and identify mystery substances by their properties. About 30 minutes. It does not change mastery or the test-out.'},
@@ -1388,6 +1388,25 @@ function labsBlock(subj,kid,n){
    +'</div></div></div>';
 }
 function KIDS_CLS(kid){return (KIDS[kid]&&KIDS[kid].cls)||(SCI[kid]&&SCI[kid].cls)||'';}
+/* printable worksheets Mom can give to a kid's Today list */
+const SWORK=[{id:'mpg-stats',kid:'ryder',n:3,t:'MPG: mean, median, mode and range',f:'lessons/worksheets/ryder-sci-w3-mpg-mean-median-mode-range.pdf',d:'One page, three cars. Find the mean, median, mode and range for each. Print it, or work on paper.'}];
+function sciWorksheets(kid,n){
+  const L=SWORK.filter(x=>x.kid===kid&&x.n===n);if(!L.length)return '';
+  let h='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Worksheets</h3><div class="small muted">Tap Give to put it on '+esc(SCI[kid].name)+'\'s Today list. It opens the PDF.</div>';
+  L.forEach(x=>{const on=assignList(kid).some(a=>a.ws===x.id&&!a.done&&a.date===todayKey());
+    h+='<div class="row" style="margin-top:8px"><div class="rt"><div class="t">'+esc(x.t)+'</div><div class="small muted">'+esc(x.d)+'</div><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn sm alt" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="'+x.f+'">Open PDF</a>'
+     +(on?'<span class="small muted">On '+esc(SCI[kid].name)+'\'s Today list</span>':'<button class="btn sm k" onclick="sciGiveWork(\''+kid+'\',\''+x.id+'\')">Give to '+esc(SCI[kid].name)+'</button>')+'</div></div></div>';});
+  return h+'</div>';
+}
+function sciGiveWork(kid,id){
+  const x=SWORK.find(y=>y.id===id&&y.kid===kid);if(!x)return;const tk=todayKey();
+  const old=assignList(kid).filter(a=>a.ws===id&&!a.done);
+  if(old.some(a=>a.date===tk)){toast('That is already on '+SCI[kid].name+'\'s Today');return;}
+  if(old.length){const o=getIn('assign/'+kid+'/'+old[0].id);if(o){put('assign/'+kid+'/'+old[0].id,Object.assign({},o,{date:tk}));toast('Moved to '+SCI[kid].name+'\'s Today');return;}}
+  const aid='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  put('assign/'+kid+'/'+aid,{title:'Science week '+x.n+' worksheet: '+x.t,link:x.f,date:tk,done:false,grade:'',note:'',ws:id,ts:Date.now()});
+  toast('Worksheet added to '+SCI[kid].name+'\'s Today');
+}
 function sciLessonCard(kid,n){
   if(!sciHasLesson(kid,n))return '';
   const P=SPRAC[kid]&&SPRAC[kid][n]||{};
@@ -1395,7 +1414,7 @@ function sciLessonCard(kid,n){
    +'<div style="margin-top:10px"><a class="btn sm k" style="text-decoration:none;display:inline-block" href="#/mom/lesson/'+kid+'/'+n+'">Open the lesson</a></div>';
   Object.keys(P).forEach(s=>{const b=sprBest(kid,n,s);
     h+='<div class="small" style="margin-top:8px">Day '+P[s].day+' · '+esc(P[s].title)+(b?' · best '+b.right+' of '+P[s].qs.length+(b.pending?' (explanations waiting)':''):' · not tried')+'</div>';});
-  return h+'</div>';
+  return h+'</div>'+sciWorksheets(kid,n);
 }
 function sciLessonView(kid,n){
   if(!sciHasLesson(kid,n))return '<div class="card"><h3>That lesson is not written yet.</h3><a class="btn k" style="text-decoration:none;display:inline-block;margin-top:8px" href="#/mom/sci/'+(SCI[kid]?kid:'ryder')+'">Back to the ladder</a></div>';
@@ -1403,7 +1422,7 @@ function sciLessonView(kid,n){
   let h='<div class="'+SCI[kid].cls+'"><div class="card" style="border-top:6px solid var(--kc)"><a class="small" href="#/mom/sci/'+kid+'" onclick="SSEL[\''+kid+'\']='+n+'">← Back to '+esc(SCI[kid].name)+'\'s ladder</a><div class="small muted" style="margin-top:8px">MOM VIEW · '+esc(SCI[kid].name.toUpperCase())+' SCIENCE · WEEK '+n+'</div><h2 style="font-size:28px">'+esc(w[1])+'</h2><div class="les">'+SLESSON[kid][n]+'</div></div>';
   h+='<div class="card" style="margin-top:12px"><h3 style="font-size:20px">Practice sets</h3><div class="small muted">Hand the device to '+esc(SCI[kid].name)+'. Multiple choice and fill-in score themselves. You mark the explain-it answers. She can try again any time.</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
   Object.keys(P).forEach(s=>{const b=sprBest(kid,n,s);h+='<button class="btn k" onclick="sprOpen(\''+kid+'\','+n+',\''+s+'\')">Day '+P[s].day+': Practice '+s+(b?' (best '+b.right+')':'')+'</button>';});
-  return h+'</div></div></div>';
+  return h+'</div></div>'+sciWorksheets(kid,n)+'</div>';
 }
 function sciPending(){
   const L=[];Object.keys(SCI).forEach(kid=>SCI[kid].weeks.forEach(w=>{if(!sciHasTest(kid,w[0]))return;
